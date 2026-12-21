@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { RouteLoading } from "@/components/foundations";
-import { StudentExamRunner } from "@/components/student/StudentExamRunner";
+import { StudentExam } from "@/components/student/exam/StudentExam";
 import { getStudentExamRunnerData } from "@/features/exams/queries";
 import { requireRole } from "@/lib/auth";
 
@@ -20,7 +20,7 @@ async function StudentExamContent({
     notFound();
   }
 
-  return <StudentExamRunner data={data} />;
+  return <StudentExam data={data} />;
 }
 
 export default function StudentExamPage(props: {

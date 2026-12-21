@@ -20,11 +20,15 @@ async function StudentTasksContent({
     getStudentExams(studentUser.id),
   ]);
 
+  const initialTab = STUDENT_TASKS_TABS.find((tabName) => tabName === tab);
+
+  // The key lets a link to the other tab win over the one that was open before.
   return (
     <StudentTasks
+      key={initialTab}
       tasks={tasks}
       exams={exams}
-      initialTab={STUDENT_TASKS_TABS.find((tabName) => tabName === tab)}
+      initialTab={initialTab}
     />
   );
 }

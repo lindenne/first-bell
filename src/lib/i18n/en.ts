@@ -719,6 +719,48 @@ export const enDictionary: Dictionary = {
     savedMessage: "School profile updated.",
   },
   exams: {
+    student: {
+      rulesTitle: "Before you start",
+      ruleTime:
+        "You have {minutes} minutes. The clock keeps running, even if you close this page.",
+      ruleStay:
+        "Stay on this page. If you switch tabs, open another app or leave fullscreen, the exam locks and your teacher is told.",
+      ruleOffline:
+        "If the internet drops, just keep going. Your answers stay on this device and are sent when it is back.",
+      closed: "This exam is closed.",
+      noQuestions: "This exam has no questions yet.",
+      startFailed: "The exam could not start. Check your internet and try again.",
+      submitOffline:
+        "No connection, so your exam is not submitted yet. Your answers are safe on this device. Try again when the internet is back.",
+      waitingForTeacher:
+        "Your answers are in. You will see your score after your teacher grades the essay questions.",
+      scoreLater: "Your answers are in. Your teacher will share the scores later.",
+      pointsEarned: "{earned} of {total} points",
+      lockedTitle: "Your exam is locked",
+      lockedWhy:
+        "You left the exam page, so it was locked and your teacher was told. Your answers are safe.",
+      lockedWhatNow:
+        "Raise your hand and ask your teacher to unlock it. This page continues by itself.",
+      lockedTime: "The clock is still running: {time} left",
+      answeredCount: "{count} of {total} answered",
+      questionNumber: "Question {number}",
+      answered: "answered",
+      notAnswered: "not answered",
+      questionOf: "Question {number} of {total}, {points} points",
+      previousQuestion: "Back",
+      nextQuestion: "Next",
+      allQuestions: "All questions",
+      submit: "Submit exam",
+      submitQuestion: "Submit your exam?",
+      submitFinal: "You cannot change your answers after this.",
+      missingAnswers: "Not answered yet: {count}",
+      keepWorking: "Keep working",
+      syncStates: {
+        saved: "Saved",
+        saving: "Saving",
+        offline: "Offline, kept on this device",
+      },
+    },
     teacher: {
       questions: "{count} questions",
       oneQuestion: "1 question",
@@ -770,7 +812,6 @@ export const enDictionary: Dictionary = {
     descriptionLabel: "Instructions (optional)",
     descriptionPlaceholder: "Read each question carefully before answering...",
     durationLabel: "Duration (minutes)",
-    minutesUnit: "min",
     startsAtLabel: "Open From (optional)",
     endsAtLabel: "Close At (optional)",
     shuffleLabel: "Shuffle question order per student",
@@ -791,47 +832,11 @@ export const enDictionary: Dictionary = {
       "Create an online quiz or exam with auto-graded multiple choice and essay questions.",
     noQuestionsDescription:
       "Add at least one multiple choice or essay question before publishing.",
-    questionsCountLabel: "questions",
-    pointsUnit: "pts",
     unlockAction: "Unlock",
     gradeEssayAction: "Grade Essay",
     reviewAnswersAction: "Review",
     violationsColumn: "Flags",
-    violationsCountLabel: "switches",
-    studentStartTitle: "Ready to Begin Exam",
-    strictRulesHeading: "Anti-Cheat Exam Rules",
-    strictRuleOne:
-      "The exam runs in fullscreen mode with a server-enforced countdown timer.",
-    strictRuleTwo:
-      "Switching browser tabs, opening another app, or exiting fullscreen immediately locks your exam and flags your teacher.",
-    strictRuleThree:
-      "If your Wi-Fi blinks, your answers stay buffered in the browser and sync automatically when reconnected.",
-    startExamAction: "Start Exam Now",
-    submitExamAction: "Submit Exam",
-    confirmSubmitTitle: "Submit your exam?",
-    confirmSubmitDescription:
-      "Once submitted, you cannot change your answers.",
-    unansweredWarning: "You still have unanswered questions.",
-    lockedTitle: "Exam Locked",
-    lockedDescription:
-      "Tab or app switching was detected. Your exam is paused and your teacher has been notified.",
-    lockedReasonLabel: "Reason",
-    lockedWaitingHint:
-      "Raise your hand and ask your teacher to unlock your exam. This screen resumes automatically once unlocked.",
-    submittedTitle: "Exam Submitted",
-    submittedPendingEssay:
-      "Your multiple-choice answers are saved. Final score will appear once your teacher grades the essay questions.",
-    submittedScoreHidden:
-      "Your answers have been recorded. Your teacher will release scores once grading is complete.",
-    yourScoreLabel: "Final Score",
-    questionMapTitle: "Questions",
-    savedStatus: "Saved",
-    savingStatus: "Saving...",
-    offlineStatus: "Offline draft saved",
     essayPlaceholder: "Write your answer clearly here...",
-    backToSubject: "Back to Subject",
-    examNotOpenYet: "This exam is not open yet.",
-    examWindowClosed: "This exam window has closed.",
     emptyAnswerLabel: "No answer written.",
     feedbackLabel: "Feedback (optional)",
   },

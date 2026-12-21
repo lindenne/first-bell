@@ -1,3 +1,4 @@
+export { AnswerChoices } from "./AnswerChoices";
 export { getRotatedAccent } from "./accent";
 export { Badge } from "./Badge";
 export { BrandScope } from "./BrandScope";

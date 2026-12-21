@@ -714,6 +714,48 @@ export const idDictionary: Dictionary = {
     savedMessage: "Profil sekolah tersimpan.",
   },
   exams: {
+    student: {
+      rulesTitle: "Sebelum mulai",
+      ruleTime:
+        "Waktumu {minutes} menit. Waktu tetap berjalan walau halaman ini ditutup.",
+      ruleStay:
+        "Tetap di halaman ini. Kalau kamu pindah tab, membuka aplikasi lain, atau keluar dari layar penuh, ujian terkunci dan gurumu diberi tahu.",
+      ruleOffline:
+        "Kalau internet putus, lanjutkan saja. Jawabanmu tersimpan di perangkat ini dan terkirim saat tersambung lagi.",
+      closed: "Ujian ini sudah ditutup.",
+      noQuestions: "Ujian ini belum ada soalnya.",
+      startFailed: "Ujian belum bisa dimulai. Periksa internetmu lalu coba lagi.",
+      submitOffline:
+        "Tidak ada koneksi, jadi ujianmu belum terkumpul. Jawabanmu aman di perangkat ini. Coba lagi saat internet kembali.",
+      waitingForTeacher:
+        "Jawabanmu sudah masuk. Nilai akan muncul setelah guru menilai soal esai.",
+      scoreLater: "Jawabanmu sudah masuk. Guru akan membagikan nilainya nanti.",
+      pointsEarned: "{earned} dari {total} poin",
+      lockedTitle: "Ujianmu terkunci",
+      lockedWhy:
+        "Kamu keluar dari halaman ujian, jadi ujian dikunci dan gurumu diberi tahu. Jawabanmu aman.",
+      lockedWhatNow:
+        "Angkat tangan dan minta guru membukanya. Halaman ini akan lanjut sendiri.",
+      lockedTime: "Waktu tetap berjalan: sisa {time}",
+      answeredCount: "{count} dari {total} dijawab",
+      questionNumber: "Soal {number}",
+      answered: "sudah dijawab",
+      notAnswered: "belum dijawab",
+      questionOf: "Soal {number} dari {total}, {points} poin",
+      previousQuestion: "Kembali",
+      nextQuestion: "Lanjut",
+      allQuestions: "Semua soal",
+      submit: "Kumpulkan",
+      submitQuestion: "Kumpulkan ujianmu?",
+      submitFinal: "Jawaban tidak bisa diubah setelah ini.",
+      missingAnswers: "Belum dijawab: {count}",
+      keepWorking: "Lanjut mengerjakan",
+      syncStates: {
+        saved: "Tersimpan",
+        saving: "Menyimpan",
+        offline: "Offline, tersimpan di perangkat ini",
+      },
+    },
     teacher: {
       questions: "{count} soal",
       oneQuestion: "1 soal",
@@ -765,7 +807,6 @@ export const idDictionary: Dictionary = {
     descriptionLabel: "Petunjuk Ujian (opsional)",
     descriptionPlaceholder: "Bacalah setiap soal dengan teliti sebelum menjawab...",
     durationLabel: "Durasi (menit)",
-    minutesUnit: "menit",
     startsAtLabel: "Mulai Dibuka (opsional)",
     endsAtLabel: "Ditutup Pada (opsional)",
     shuffleLabel: "Acak urutan soal tiap siswa",
@@ -786,47 +827,11 @@ export const idDictionary: Dictionary = {
       "Buat ujian atau kuis dengan soal pilihan ganda (nilai otomatis) dan esai.",
     noQuestionsDescription:
       "Tambahkan minimal 1 soal pilihan ganda atau esai sebelum menerbitkan ujian.",
-    questionsCountLabel: "soal",
-    pointsUnit: "poin",
     unlockAction: "Buka Kunci",
     gradeEssayAction: "Nilai Esai",
     reviewAnswersAction: "Rincian",
     violationsColumn: "Pelanggaran",
-    violationsCountLabel: "pindah tab",
-    studentStartTitle: "Siap Memulai Ujian",
-    strictRulesHeading: "Aturan Pengawasan Ujian",
-    strictRuleOne:
-      "Ujian berjalan dalam mode layar penuh dengan timer yang diatur langsung oleh server.",
-    strictRuleTwo:
-      "Berpindah tab, membuka aplikasi lain, atau keluar dari layar penuh akan langsung mengunci layar ujian dan memberi tanda ke guru.",
-    strictRuleThree:
-      "Jika Wi-Fi sempat putus, jawaban tetap tersimpan sementara di browser dan terkirim otomatis saat tersambung kembali.",
-    startExamAction: "Mulai Ujian",
-    submitExamAction: "Kumpulkan Ujian",
-    confirmSubmitTitle: "Kumpulkan jawaban ujian?",
-    confirmSubmitDescription:
-      "Setelah dikumpulkan, jawaban tidak dapat diubah lagi.",
-    unansweredWarning: "Masih ada soal yang belum dijawab.",
-    lockedTitle: "Ujian Terkunci",
-    lockedDescription:
-      "Terdeteksi perpindahan tab atau aplikasi. Ujian dijeda sementara dan guru telah diberi notifikasi.",
-    lockedReasonLabel: "Keterangan",
-    lockedWaitingHint:
-      "Angkat tangan dan minta guru membuka kunci ujian. Halaman ini akan otomatis terbuka kembali setelah disetujui guru.",
-    submittedTitle: "Ujian Terkumpul",
-    submittedPendingEssay:
-      "Jawaban pilihan ganda sudah tersimpan. Nilai akhir akan tampil setelah guru menilai soal esai.",
-    submittedScoreHidden:
-      "Jawaban sudah tersimpan. Nilai akan diumumkan oleh guru.",
-    yourScoreLabel: "Nilai Akhir",
-    questionMapTitle: "Daftar Soal",
-    savedStatus: "Tersimpan",
-    savingStatus: "Menyimpan...",
-    offlineStatus: "Tersimpan lokal (offline)",
     essayPlaceholder: "Tulis jawaban esai Anda di sini...",
-    backToSubject: "Kembali ke Mapel",
-    examNotOpenYet: "Waktu ujian belum dibuka.",
-    examWindowClosed: "Waktu ujian sudah berakhir.",
     emptyAnswerLabel: "Tidak dijawab.",
     feedbackLabel: "Catatan Guru (opsional)",
   },

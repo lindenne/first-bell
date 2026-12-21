@@ -43,9 +43,10 @@ export function StudentShell({ children }: StudentShellProps) {
     },
   ];
 
+  // A running exam marks itself with data-focus-mode, which takes the menu away.
   return (
-    <BrandScope className="flex min-h-screen flex-col bg-canvas text-ink-primary">
-      <header className="sticky top-0 z-20 border-b border-border-default bg-canvas/85 backdrop-blur-xl">
+    <BrandScope className="group/shell flex min-h-screen flex-col bg-canvas text-ink-primary">
+      <header className="group-has-data-focus-mode/shell:hidden sticky top-0 z-20 border-b border-border-default bg-canvas/85 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
           <div className="flex min-w-0 md:flex-1">
             <SchoolBrandLink href="/student" />
@@ -73,12 +74,12 @@ export function StudentShell({ children }: StudentShellProps) {
         </div>
       </header>
 
-      <main className="flex-1 pb-16 md:pb-0">{children}</main>
+      <main className="flex-1 pb-16 group-has-data-focus-mode/shell:pb-0 md:pb-0">{children}</main>
 
       {/* Students mostly use phones, so the menu sits where a thumb reaches. */}
       <nav
         aria-label={dictionary.teacher.menuLabel}
-        className="fixed inset-x-0 bottom-0 z-20 border-t border-border-default bg-canvas md:hidden"
+        className="group-has-data-focus-mode/shell:hidden fixed inset-x-0 bottom-0 z-20 border-t border-border-default bg-canvas md:hidden"
       >
         <div className="grid grid-cols-4 px-2">
           {navItems.map((navItem) => (

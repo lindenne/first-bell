@@ -123,6 +123,20 @@ export interface StudentExamQuestionView {
   options: StudentExamOptionView[];
 }
 
+export interface StudentExamAttempt {
+  attemptId: string;
+  startedAt: string;
+  expiresAt: string;
+  submittedAt: string | null;
+  isLocked: boolean;
+  violationCount: number;
+  lastViolationReason: string | null;
+  gradingStatus: ExamGradingStatus;
+  earnedPoints: number | null;
+  maxPoints: number | null;
+  score: number | null;
+}
+
 export interface StudentExamRunnerData {
   examId: string;
   classSubjectId: string;
@@ -139,19 +153,7 @@ export interface StudentExamRunnerData {
   totalPoints: number;
   hasEssayQuestions: boolean;
   serverNowIso: string;
-  attempt: {
-    attemptId: string;
-    startedAt: string;
-    expiresAt: string;
-    submittedAt: string | null;
-    isLocked: boolean;
-    violationCount: number;
-    lastViolationReason: string | null;
-    gradingStatus: ExamGradingStatus;
-    earnedPoints: number | null;
-    maxPoints: number | null;
-    score: number | null;
-  } | null;
+  attempt: StudentExamAttempt | null;
   questions: StudentExamQuestionView[];
   savedAnswers: Record<
     string,
