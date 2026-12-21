@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq, inArray, isNull } from "drizzle-orm";
+import { and, eq, inArray, isNull, max } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
 import {
@@ -344,6 +344,15 @@ export async function createAssignmentAction(input: {
   return { ok: true };
 }
 
+async function getHighestScore(assignmentId: string): Promise<number | null> {
+  const [result] = await db
+    .select({ highestScore: max(submissions.score) })
+    .from(submissions)
+    .where(eq(submissions.assignmentId, assignmentId));
+
+  return result?.highestScore ?? null;
+}
+
 export async function updateAssignmentAction(input: {
   assignmentId: string;
   title: string;
@@ -380,6 +389,16 @@ export async function updateAssignmentAction(input: {
 
   if (!canManage) {
     return { ok: false, error: "Not authorized to edit this assignment." };
+  }
+
+  // Averages are a share of the maximum, so a score may never end up above it.
+  const highestScore = await getHighestScore(assignmentId);
+
+  if (highestScore !== null && maxScore < highestScore) {
+    return {
+      ok: false,
+      error: `A student already has ${highestScore}, so the max score cannot be lower than ${highestScore}.`,
+    };
   }
 
   const [updatedAssignment] = await db

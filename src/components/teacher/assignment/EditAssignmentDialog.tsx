@@ -22,6 +22,7 @@ import {
 import type { TeacherAssignmentDetail } from "@/features/teacher/types";
 import { formatDateTimeInput } from "@/lib/date";
 import { useLocale } from "@/lib/i18n/context";
+import { fillCopy } from "@/lib/i18n/fill-copy";
 import { uploadFiles } from "@/lib/upload-client";
 
 interface EditAssignmentDialogProps {
@@ -38,6 +39,8 @@ export function EditAssignmentDialog({
   const teacherCopy = dictionary.teacher;
   const actionFailed = teacherCopy.classwork.actionFailed;
 
+  const highestScore = Math.max(0, ...detail.rows.map((row) => row.score ?? 0));
+
   const [title, setTitle] = useState(detail.title);
   const [description, setDescription] = useState(detail.description);
   const [dueAt, setDueAt] = useState(formatDateTimeInput(detail.dueAt));
@@ -50,6 +53,14 @@ export function EditAssignmentDialog({
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     setErrorMessage(null);
+
+    if (Number(maxScore) < highestScore) {
+      setErrorMessage(
+        fillCopy(teacherCopy.assignment.maxBelowScore, { score: highestScore }),
+      );
+
+      return;
+    }
 
     startTransition(async () => {
       const upload = await uploadFiles(files);

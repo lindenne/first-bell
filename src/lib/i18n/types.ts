@@ -197,6 +197,7 @@ export interface Dictionary {
   };
   teacher: {
     assignment: {
+      maxBelowScore: string;
       outOf: string;
       overview: string;
       filterLabel: string;

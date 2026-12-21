@@ -212,6 +212,8 @@ export const idDictionary: Dictionary = {
   },
   teacher: {
     assignment: {
+      maxBelowScore:
+        "Ada siswa yang sudah mendapat {score}, jadi nilai maksimal tidak boleh di bawah {score}.",
       outOf: "Nilai maksimal {max}",
       overview:
         "{waiting} perlu dinilai, {graded} dinilai, {missing} belum mengumpulkan",

@@ -215,6 +215,8 @@ export const enDictionary: Dictionary = {
   },
   teacher: {
     assignment: {
+      maxBelowScore:
+        "A student already has {score}, so the max score cannot be lower than {score}.",
       outOf: "Out of {max}",
       overview: "{waiting} to grade, {graded} graded, {missing} not turned in",
       filterLabel: "Filter students",
