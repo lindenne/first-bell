@@ -1,14 +1,14 @@
 import { Suspense } from "react";
-import { AdminAcademicYearsView } from "@/components/admin/AdminAcademicYearsView";
+import { AdminYears } from "@/components/admin/years/AdminYears";
 import { RouteLoading } from "@/components/foundations";
 import { getAdminAcademicYears } from "@/features/admin/queries";
 import { requireRole } from "@/lib/auth";
 
 async function AdminAcademicYearsContent() {
   await requireRole("admin");
-  const academicYears = await getAdminAcademicYears();
+  const years = await getAdminAcademicYears();
 
-  return <AdminAcademicYearsView academicYears={academicYears} />;
+  return <AdminYears years={years} />;
 }
 
 export default function AdminAcademicYearsPage() {

@@ -91,7 +91,9 @@ export interface AdminSubjectRow {
   id: string;
   code: string;
   name: string;
-  assignedClassesCount: number;
+  /** Classes of the current school year. */
+  classCount: number;
+  canDelete: boolean;
 }
 
 export type UserRole = "admin" | "teacher" | "student";
@@ -139,6 +141,8 @@ export interface AdminAcademicYearRow {
   name: string;
   isActive: boolean;
   classCount: number;
+  studentCount: number;
+  canDelete: boolean;
 }
 
 export interface AdminTeacherOption {

@@ -14,8 +14,6 @@ import {
 
 export async function updateSchoolProfileAction(input: {
   schoolName: string;
-  shortName: string;
-  tagline?: string;
   npsn?: string;
   address?: string;
 }): Promise<ActionResult> {
@@ -34,8 +32,7 @@ export async function updateSchoolProfileAction(input: {
     .values({
       id: SCHOOL_PROFILE_SINGLETON_ID,
       schoolName: parsed.data.schoolName,
-      shortName: parsed.data.shortName,
-      tagline: parsed.data.tagline,
+      shortName: DEFAULT_SCHOOL_PROFILE.shortName,
       npsn: parsed.data.npsn,
       address: parsed.data.address,
       updatedAt: new Date(),
@@ -44,8 +41,6 @@ export async function updateSchoolProfileAction(input: {
       target: schoolProfiles.id,
       set: {
         schoolName: parsed.data.schoolName,
-        shortName: parsed.data.shortName,
-        tagline: parsed.data.tagline,
         npsn: parsed.data.npsn,
         address: parsed.data.address,
         updatedAt: new Date(),

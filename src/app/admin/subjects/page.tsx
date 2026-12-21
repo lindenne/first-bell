@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { AdminSubjectsView } from "@/components/admin/AdminSubjectsView";
+import { AdminSubjects } from "@/components/admin/subjects/AdminSubjects";
 import { RouteLoading } from "@/components/foundations";
 import { getAdminSubjects } from "@/features/admin/queries";
 import { requireRole } from "@/lib/auth";
@@ -8,7 +8,7 @@ async function AdminSubjectsContent() {
   await requireRole("admin");
   const subjects = await getAdminSubjects();
 
-  return <AdminSubjectsView subjects={subjects} />;
+  return <AdminSubjects subjects={subjects} />;
 }
 
 export default function AdminSubjectsPage() {

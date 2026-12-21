@@ -11,6 +11,10 @@ const EXACT_MESSAGES: Record<string, string> = {
     "Sudah ada tahun ajaran dengan nama itu.",
   "A subject with that code already exists.":
     "Sudah ada mata pelajaran dengan kode itu.",
+  "This year is in use, so it cannot be deleted.":
+    "Tahun ajaran ini sudah dipakai, jadi tidak bisa dihapus.",
+  "This subject is taught in a class, so it cannot be deleted.":
+    "Mata pelajaran ini sudah dipakai di kelas, jadi tidak bisa dihapus.",
   "Create and activate an academic year first.":
     "Buat dan aktifkan tahun ajaran dulu.",
   "Current password is incorrect.": "Sandi saat ini salah.",
@@ -105,9 +109,6 @@ const EXACT_MESSAGES: Record<string, string> = {
   "School name must be at least 2 characters.": "Nama sekolah minimal 2 huruf.",
   "Select at least one class.": "Pilih minimal satu kelas.",
   "Select at least one class": "Pilih minimal satu kelas.",
-  "Short monogram is required.": "Singkatan masih kosong.",
-  "Short monogram must be 3 characters or fewer.":
-    "Singkatan paling panjang 3 huruf.",
   "Specify either a material post or an assignment.":
     "Belum berhasil. Silakan coba lagi.",
   "Title is required.": "Judul masih kosong.",

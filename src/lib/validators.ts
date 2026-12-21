@@ -87,7 +87,12 @@ export const gradeSubmissionSchema = z.object({
 
 export const createAcademicYearSchema = z.object({
   name: z.string().trim().min(3).max(80),
-  setActive: z.boolean().optional().default(false),
+  copy: z.enum(["everything", "teachers", "nothing"]),
+});
+
+export const renameAcademicYearSchema = z.object({
+  academicYearId: z.uuid(),
+  name: z.string().trim().min(3).max(80),
 });
 
 const classNameSchema = z.string().trim().min(1).max(40);
@@ -103,7 +108,8 @@ export const updateClassSchema = z.object({
   gradeLevel: z.coerce.number().int().min(7).max(9),
 });
 
-export const createSubjectSchema = z.object({
+export const saveSubjectSchema = z.object({
+  subjectId: z.uuid().optional(),
   code: z
     .string()
     .trim()
@@ -383,18 +389,6 @@ export const updateSchoolProfileSchema = z.object({
     .trim()
     .min(2, "School name must be at least 2 characters.")
     .max(100, "School name must be 100 characters or fewer."),
-  shortName: z
-    .string()
-    .trim()
-    .min(1, "Short monogram is required.")
-    .max(3, "Short monogram must be 3 characters or fewer.")
-    .transform((value) => value.toUpperCase()),
-  tagline: z
-    .string()
-    .trim()
-    .max(100)
-    .optional()
-    .transform((value) => (value && value.length > 0 ? value : null)),
   npsn: z
     .string()
     .trim()

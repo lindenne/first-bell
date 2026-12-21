@@ -361,6 +361,48 @@ export interface Dictionary {
     kkmLabel: string;
   };
   admin: {
+    yearList: {
+      lead: string;
+      add: string;
+      empty: string;
+      summary: string;
+      active: string;
+      inactive: string;
+      nameLabel: string;
+      namePlaceholder: string;
+      copyLabel: string;
+      copyChoices: {
+        everything: string;
+        teachers: string;
+        nothing: string;
+      };
+      copyHints: {
+        everything: string;
+        teachers: string;
+        nothing: string;
+      };
+      notActiveYet: string;
+      activate: string;
+      activateQuestion: string;
+      activateConfirm: string;
+      delete: string;
+      deleteQuestion: string;
+      deleteHint: string;
+    };
+    subjectList: {
+      add: string;
+      edit: string;
+      empty: string;
+      classCount: string;
+      notTaught: string;
+      nameLabel: string;
+      namePlaceholder: string;
+      codeLabel: string;
+      codeHint: string;
+      delete: string;
+      deleteQuestion: string;
+      deleteHint: string;
+    };
     importPeople: {
       title: string;
       lead: string;
@@ -624,7 +666,6 @@ export interface Dictionary {
     };
     actionFailed: string;
     noMatch: string;
-    kicker: string;
     academicYears: string;
     schoolSettings: string;
     announcements: string;
@@ -633,11 +674,7 @@ export interface Dictionary {
     classes: string;
     subjects: string;
     users: string;
-    addSubject: string;
-    createTerm: string;
     classColumn: string;
-    codeColumn: string;
-    nameColumn: string;
   };
   foundations: {
     kicker: string;
@@ -927,27 +964,21 @@ export interface Dictionary {
     historyDialogTitle: string;
   };
   schoolProfile: {
-    pageTitle: string;
-    pageSubtitle: string;
-    previewLabel: string;
-    logoCardTitle: string;
+    logoTitle: string;
+    noLogo: string;
+    addLogo: string;
+    replaceLogo: string;
+    chooseLogo: string;
     logoHint: string;
-    logoPickerLabel: string;
-    uploadLogoAction: string;
-    removeLogoAction: string;
-    logoUpdatedMessage: string;
-    logoRemovedMessage: string;
-    detailsCardTitle: string;
+    removeLogo: string;
+    removeLogoQuestion: string;
+    detailsTitle: string;
     schoolNameLabel: string;
+    schoolNameHint: string;
     schoolNamePlaceholder: string;
-    shortNameLabel: string;
-    shortNameHint: string;
-    taglineLabel: string;
-    taglinePlaceholder: string;
     npsnLabel: string;
-    npsnPlaceholder: string;
     addressLabel: string;
-    addressPlaceholder: string;
+    addressHint: string;
     saveAction: string;
     savedMessage: string;
   };

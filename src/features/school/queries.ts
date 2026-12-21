@@ -25,7 +25,6 @@ export async function getSchoolProfile(): Promise<SchoolProfileData> {
     return {
       schoolName: profileRow.schoolName,
       shortName: profileRow.shortName,
-      tagline: profileRow.tagline,
       npsn: profileRow.npsn,
       address: profileRow.address,
       logoUrl,
