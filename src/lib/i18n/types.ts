@@ -780,7 +780,15 @@ export interface Dictionary {
     pushUnsupportedStatus: string;
   };
   announcements: {
-    pageTitle: string;
+    edit: string;
+    delete: string;
+    deleteQuestion: string;
+    pinned: string;
+    noMatch: string;
+    reach: string;
+    editHint: string;
+    removeFile: string;
+    chooseFiles: string;
     bannerTitle: string;
     newButton: string;
     editTitle: string;
@@ -796,15 +804,12 @@ export interface Dictionary {
     titleLabel: string;
     titlePlaceholder: string;
     contentLabel: string;
-    contentPlaceholder: string;
     attachmentsLabel: string;
     attachmentsHint: string;
     pinLabel: string;
-    pinnedBadge: string;
     pinAction: string;
     unpinAction: string;
     publishAction: string;
-    emptyTitle: string;
     emptyDescription: string;
     searchPlaceholder: string;
   };

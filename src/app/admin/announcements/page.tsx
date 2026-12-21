@@ -1,14 +1,25 @@
 import { Suspense } from "react";
-import { AdminAnnouncementsView } from "@/components/admin/AdminAnnouncementsView";
+import { AdminAnnouncements } from "@/components/admin/announcements/AdminAnnouncements";
 import { RouteLoading } from "@/components/foundations";
-import { getAdminSchoolAnnouncements } from "@/features/announcements/queries";
+import {
+  getAdminSchoolAnnouncements,
+  getAudienceSizes,
+} from "@/features/announcements/queries";
 import { requireRole } from "@/lib/auth";
 
 async function AdminAnnouncementsContent() {
   await requireRole("admin");
-  const announcements = await getAdminSchoolAnnouncements();
+  const [announcements, audienceSizes] = await Promise.all([
+    getAdminSchoolAnnouncements(),
+    getAudienceSizes(),
+  ]);
 
-  return <AdminAnnouncementsView announcements={announcements} />;
+  return (
+    <AdminAnnouncements
+      announcements={announcements}
+      audienceSizes={audienceSizes}
+    />
+  );
 }
 
 export default function AdminAnnouncementsPage() {

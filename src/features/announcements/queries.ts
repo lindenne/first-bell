@@ -1,9 +1,19 @@
-import { desc, inArray } from "drizzle-orm";
+import { and, count, countDistinct, desc, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
-import { schoolAnnouncements } from "@/db/schema";
+import {
+  academicYears,
+  classes,
+  classStudents,
+  schoolAnnouncements,
+  users,
+} from "@/db/schema";
 import { getStudentActiveGradeLevel } from "@/lib/access";
 import type { AuthenticatedUser } from "@/lib/auth";
-import type { AnnouncementAudience, SchoolAnnouncementItem } from "./types";
+import type {
+  AnnouncementAudience,
+  AudienceSizes,
+  SchoolAnnouncementItem,
+} from "./types";
 
 function mapAnnouncementRecord(record: {
   id: string;
@@ -54,6 +64,46 @@ export async function getAdminSchoolAnnouncements(): Promise<
   });
 
   return rows.map(mapAnnouncementRecord);
+}
+
+export async function getAudienceSizes(): Promise<AudienceSizes> {
+  const [roleRows, gradeRows] = await Promise.all([
+    db
+      .select({ role: users.role, memberCount: count() })
+      .from(users)
+      .where(eq(users.isActive, true))
+      .groupBy(users.role),
+    db
+      .select({
+        gradeLevel: classes.gradeLevel,
+        memberCount: countDistinct(classStudents.studentId),
+      })
+      .from(classStudents)
+      .innerJoin(classes, eq(classes.id, classStudents.classId))
+      .innerJoin(academicYears, eq(academicYears.id, classes.academicYearId))
+      .innerJoin(users, eq(users.id, classStudents.studentId))
+      .where(and(eq(academicYears.isActive, true), eq(users.isActive, true)))
+      .groupBy(classes.gradeLevel),
+  ]);
+
+  function countRole(role: "student" | "teacher"): number {
+    return roleRows.find((row) => row.role === role)?.memberCount ?? 0;
+  }
+
+  function countGrade(gradeLevel: number): number {
+    return (
+      gradeRows.find((row) => row.gradeLevel === gradeLevel)?.memberCount ?? 0
+    );
+  }
+
+  return {
+    all: countRole("student") + countRole("teacher"),
+    students: countRole("student"),
+    teachers: countRole("teacher"),
+    grade_7: countGrade(7),
+    grade_8: countGrade(8),
+    grade_9: countGrade(9),
+  };
 }
 
 export async function getVisibleSchoolAnnouncementsForUser(

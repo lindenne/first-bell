@@ -108,6 +108,7 @@ async function resolveBroadcastRecipients(
 }
 
 function revalidateAnnouncementPaths() {
+  revalidatePath("/admin");
   revalidatePath("/admin/announcements");
   revalidatePath("/student");
   revalidatePath("/teacher");
@@ -186,6 +187,7 @@ export async function updateSchoolAnnouncementAction(input: {
   content: string;
   isPinned: boolean;
   attachmentIds: string[];
+  removedAttachmentIds: string[];
 }): Promise<ActionResult> {
   const adminUser = await requireRole("admin");
   const parsed = updateSchoolAnnouncementSchema.safeParse(input);
@@ -197,8 +199,15 @@ export async function updateSchoolAnnouncementAction(input: {
     };
   }
 
-  const { announcementId, audience, title, content, isPinned, attachmentIds } =
-    parsed.data;
+  const {
+    announcementId,
+    audience,
+    title,
+    content,
+    isPinned,
+    attachmentIds,
+    removedAttachmentIds,
+  } = parsed.data;
 
   const [updatedAnnouncement] = await db
     .update(schoolAnnouncements)
@@ -214,6 +223,17 @@ export async function updateSchoolAnnouncementAction(input: {
 
   if (!updatedAnnouncement) {
     return { ok: false, error: "Announcement not found." };
+  }
+
+  if (removedAttachmentIds.length > 0) {
+    await db
+      .delete(attachments)
+      .where(
+        and(
+          inArray(attachments.id, removedAttachmentIds),
+          eq(attachments.announcementId, updatedAnnouncement.id),
+        ),
+      );
   }
 
   if (attachmentIds.length > 0) {

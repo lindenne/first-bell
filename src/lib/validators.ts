@@ -285,6 +285,7 @@ export const updateSchoolAnnouncementSchema = z.object({
   content: z.string().trim().min(5, "Message is too short").max(5000),
   isPinned: z.boolean().default(false),
   attachmentIds: z.array(z.uuid()).max(5).default([]),
+  removedAttachmentIds: z.array(z.uuid()).default([]),
 });
 
 export const createScheduleSlotSchema = z

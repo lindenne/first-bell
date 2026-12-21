@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import {
   Caption,
   Copy,
@@ -14,11 +15,14 @@ import { useLocale } from "@/lib/i18n/context";
 interface AnnouncementDetailDialogProps {
   announcement: SchoolAnnouncementItem | null;
   onClose: () => void;
+  /** What the reader can do with it, shown below the message. */
+  children?: ReactNode;
 }
 
 export function AnnouncementDetailDialog({
   announcement,
   onClose,
+  children,
 }: AnnouncementDetailDialogProps) {
   const { locale, dictionary } = useLocale();
   const copy = dictionary.announcements;
@@ -55,6 +59,8 @@ export function AnnouncementDetailDialog({
               attachments={announcement.attachments}
               showImagePreviews
             />
+
+            {children}
           </div>
         ) : null}
       </DialogContent>
