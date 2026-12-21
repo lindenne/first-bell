@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# First Bell
+
+*From the first bell to the last grade.*
+
+A calm, bilingual (English & Bahasa Indonesia) classroom portal built for middle schools (SMP, grades 7–9). First Bell brings daily timetables, quick attendance, assignments, gradebooks, timed online exams, and anonymous bullying reports into one focused app.
+
+![First Bell teacher attendance view](public/landing/preview-en-desktop.jpg)
+
+## Features
+
+### Students
+- **Today view & timetable** — See what lesson is on now, upcoming classes, open exams, and school announcements.
+- **Assignments & materials** — Read lesson notes, view embedded YouTube videos and image previews, submit written answers or photo/file attachments, and ask questions directly under the lesson.
+- **Timed online exams** — Multiple choice and short essay questions with a server-enforced timer, offline answer buffering if school Wi-Fi drops, and instant server-backed screen lock on tab/app switching.
+- **Anonymous bullying reports** — Submit a report with photo evidence without storing the student's name, ID, or class; follow up with a counselor using a private tracking code.
+
+### Teachers & Counselors
+- **Quick attendance** — Everyone starts as *Present*; tap only who is *Sick*, *Excused*, or *Absent*, optionally note the lesson topic, and export monthly recaps to CSV.
+- **Assignments & gradebook** — Post once to multiple classes, track submission timestamps, grade inline, filter students below KKM in one tap, and export Excel-safe CSV summaries.
+- **Live exam monitor** — Build auto-graded multiple choice and manually graded essay exams, watch active attempts live, unlock flagged students, or force-submit.
+- **Confidential report handling** — Review anonymous student reports, reply privately, and bring in collaborating teachers when needed.
+
+### School Admin
+- **Academic years, classes & enrollment** — Manage grade levels, homerooms, subject assignments, and bulk student imports, plus copy structure to a new academic year.
+- **Weekly schedule & school announcements** — Publish timetables and broadcast notices to the whole school, a single grade, or teachers only.
+- **School identity** — Configure school name, NPSN, address, and custom school logo so each school runs under its own branding.
+
+### Built-In Details
+- **Bilingual (EN / ID)** and **Light / Dark mode** with zero flash on reload.
+- **Web Push notifications** for new assignments, comments, graded exams, lock alerts, and school broadcasts.
+- **Defense-in-depth** — Scrypt password hashing, SHA-256 hashed session cookies, magic-byte file verification, EXIF metadata stripping, and atomic concurrency-safe exam/attendance writes.
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router, Turbopack, Cache Components) & React 19
+- **Language:** TypeScript 5
+- **Styling:** Tailwind CSS v4 & Radix UI primitives
+- **Database:** PostgreSQL 17 & Drizzle ORM
+- **Validation & Testing:** Zod v4 & Vitest (unit, security, and PostgreSQL integration tests)
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js 22+
+- `pnpm` (`corepack enable`)
+- Docker (for local PostgreSQL 17) or a local PostgreSQL 17 instance
+
+### Local Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+# 1. Start PostgreSQL 17
+docker compose up -d
+
+# 2. Configure environment variables
+cp .env.example .env
+# Update DATABASE_URL in .env to match docker-compose.yml (or your local Postgres)
+
+# 3. Install dependencies
+pnpm install
+
+# 4. Push schema and seed demo data
+pnpm db:push
+pnpm db:seed
+
+# 5. Start the dev server
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Demo Accounts (Local Development Only)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+> Do **not** run `pnpm db:seed` in production.
 
-## Learn More
+| Role | Username | Password |
+| --- | --- | --- |
+| Admin | `admin` | `admin123` |
+| Teacher (7A–7C Math) | `guru.hendra` | `teacher123` |
+| Counselor (BK) | `guru.bk` | `teacher123` |
+| Student (7A) | `260714` | `student123` |
 
-To learn more about Next.js, take a look at the following resources:
+## Environment Variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | Required | Description |
+| --- | --- | --- |
+| `DATABASE_URL` | Yes | PostgreSQL connection string |
+| `UPLOAD_DIR` | No | Local directory for uploaded files and school logo (defaults to `./uploads`) |
+| `ALLOWED_ACTION_ORIGINS` | Prod | Comma-separated domain(s) allowed for Next.js Server Actions behind a proxy |
+| `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | Optional | Web Push VAPID public key |
+| `VAPID_PRIVATE_KEY` | Optional | Web Push VAPID private key |
+| `VAPID_SUBJECT` | Optional | Contact URI for Web Push (e.g. `mailto:admin@school.sch.id`) |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Scripts
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+pnpm dev        # Run local development server
+pnpm build      # Create production build
+pnpm start      # Start production server
+pnpm lint       # Run ESLint
+pnpm test       # Run Vitest unit & Postgres integration tests
+pnpm db:push    # Push Drizzle schema to PostgreSQL
+pnpm db:seed    # Seed local demo data
+```
