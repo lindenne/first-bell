@@ -4,8 +4,6 @@
 
 A calm, bilingual (English & Bahasa Indonesia) classroom portal built for middle schools (SMP, grades 7–9). First Bell brings daily timetables, quick attendance, assignments, gradebooks, timed online exams, and anonymous bullying reports into one focused app.
 
-![First Bell teacher attendance view](public/landing/preview-en-desktop.jpg)
-
 ## Features
 
 ### Students
@@ -41,7 +39,7 @@ A calm, bilingual (English & Bahasa Indonesia) classroom portal built for middle
 ## Getting Started
 
 ### Prerequisites
-- Node.js 22+
+- Node.js 26+
 - `pnpm` (`corepack enable`)
 - Docker (for local PostgreSQL 17) or a local PostgreSQL 17 instance
 
