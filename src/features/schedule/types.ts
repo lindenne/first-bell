@@ -23,12 +23,13 @@ export interface AdminScheduleClassOption {
     classSubjectId: string;
     subjectCode: string;
     subjectName: string;
+    teacherId: string;
     teacherName: string;
   }>;
 }
 
 export interface AdminSchedulePageData {
-  academicYearName: string;
+  academicYearName: string | null;
   classes: AdminScheduleClassOption[];
   slots: ScheduleSlotItem[];
 }
@@ -43,4 +44,10 @@ export interface TeachingDay {
   upcomingSlot: ScheduleSlotItem | null;
   endedSlotIds: string[];
   progress: number;
+}
+
+/** Two lessons of one teacher at the same time. */
+export interface TimetableClash {
+  first: ScheduleSlotItem;
+  second: ScheduleSlotItem;
 }

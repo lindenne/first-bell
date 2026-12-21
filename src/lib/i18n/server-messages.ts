@@ -126,6 +126,14 @@ const EXACT_MESSAGES: Record<string, string> = {
 const MESSAGE_PATTERNS: Array<[RegExp, string]> = [
   [/^Class (.+) already exists/, "Kelas $1 sudah ada."],
   [
+    /^Class (.+) already has (.+) \((.+)\)/,
+    "Kelas $1 sudah ada pelajaran $2 ($3).",
+  ],
+  [
+    /^(.+) already teaches (.+) \((.+)\)/,
+    "$1 sudah mengajar di $2 ($3).",
+  ],
+  [
     /^(.+) already has work in this class/,
     "$1 sudah punya tugas atau absensi di kelas ini, jadi tidak bisa dihapus.",
   ],
@@ -176,7 +184,10 @@ export function translateServerMessage(
     const match = pattern.exec(message);
 
     if (match) {
-      return replacement.replace("$1", match[1] ?? "");
+      return replacement.replace(
+        /\$(\d)/g,
+        (_, group: string) => match[Number(group)] ?? "",
+      );
     }
   }
 

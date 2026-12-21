@@ -2,8 +2,14 @@ import "dotenv/config";
 import { and, eq } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 import { db, postgresPool } from "@/db";
-import { classes, classSubjects, subjects, users } from "@/db/schema";
-import { findScheduleConflict } from "@/features/schedule/actions";
+import {
+  classes,
+  classSubjects,
+  scheduleSlots,
+  subjects,
+  users,
+} from "@/db/schema";
+import { findScheduleConflict } from "@/features/schedule/find-conflict";
 import {
   getStudentWeeklySchedule,
   getTeacherWeeklySchedule,
@@ -76,6 +82,15 @@ describe("PostgreSQL 17 weekly timetable and overlap conflict checks", () => {
       endTime: "14:00",
     });
     expect(noConflict).toBeNull();
+
+    // A lesson that keeps its own hours does not clash with itself.
+    const ownSlot = await db.query.scheduleSlots.findFirst({
+      where: eq(scheduleSlots.classSubjectId, math7B!.id),
+    });
+    expect(ownSlot).toBeDefined();
+    expect(
+      await findScheduleConflict({ ...ownSlot!, slotId: ownSlot!.id }),
+    ).toBeNull();
 
     const [studentSlots, teacherSlots] = await Promise.all([
       getStudentWeeklySchedule(bimaUser!.id),

@@ -89,53 +89,53 @@ export interface StudentPersonalAttendanceSummary {
   recentHistory: StudentAttendanceHistoryItem[];
 }
 
-export interface AdminAttendanceClassSummary {
+export interface AdminAttendanceStudentRow extends StudentAttendanceRecapRow {
+  classId: string;
+  className: string;
+  /** Days with an unexcused absence, since one day can hold several lessons. */
+  absentDays: number;
+}
+
+export interface AdminAttendanceClassRow {
   classId: string;
   className: string;
   gradeLevel: number;
   homeroomTeacherName: string | null;
   sessionCount: number;
-  presentCount: number;
-  sickCount: number;
-  excusedCount: number;
-  absentCount: number;
   attendanceRate: number | null;
-  flaggedStudentCount: number;
+  oftenAbsentCount: number;
 }
 
-export interface AdminAttendanceStudentRow {
-  studentId: string;
-  studentName: string;
-  studentUsername: string;
-  classId: string;
-  className: string;
-  presentCount: number;
-  sickCount: number;
-  excusedCount: number;
-  absentCount: number;
-  totalSessions: number;
-  attendanceRate: number | null;
+export interface AttendanceMonth {
+  month: string;
+  availableMonths: string[];
 }
 
-export interface AdminAttendanceSessionLog {
+export interface AdminAttendancePage extends AttendanceMonth {
+  attendanceRate: number | null;
+  classes: AdminAttendanceClassRow[];
+  oftenAbsent: AdminAttendanceStudentRow[];
+}
+
+export interface AdminAttendanceSession {
   sessionId: string;
   sessionDate: string;
-  classId: string;
-  className: string;
-  subjectCode: string;
   subjectName: string;
   teacherName: string;
   topicNote: string | null;
-  presentCount: number;
-  sickCount: number;
-  excusedCount: number;
-  absentCount: number;
+  /** Everyone who was not simply present. */
+  exceptions: Array<{
+    studentName: string;
+    status: AttendanceStatus;
+    note: string | null;
+  }>;
 }
 
-export interface AdminAttendanceOverview {
-  month: string;
-  availableMonths: string[];
-  classSummaries: AdminAttendanceClassSummary[];
-  studentRows: AdminAttendanceStudentRow[];
-  recentSessions: AdminAttendanceSessionLog[];
+export interface AdminClassAttendance extends AttendanceMonth {
+  classId: string;
+  className: string;
+  homeroomTeacherName: string | null;
+  attendanceRate: number | null;
+  students: AdminAttendanceStudentRow[];
+  sessions: AdminAttendanceSession[];
 }

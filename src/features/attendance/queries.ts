@@ -1,20 +1,15 @@
-import { and, desc, eq, inArray, like, sql } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import {
-  academicYears,
   attendanceRecords,
   attendanceSessions,
-  classes,
   classStudents,
   classSubjects,
 } from "@/db/schema";
 import { isValidUuid } from "@/lib/access";
 import { attendanceMonthSchema } from "@/lib/validators";
+import { calculateAttendanceRate } from "./attendance-summary";
 import type {
-  AdminAttendanceClassSummary,
-  AdminAttendanceOverview,
-  AdminAttendanceSessionLog,
-  AdminAttendanceStudentRow,
   AttendanceSessionSummary,
   AttendanceStatus,
   StudentAttendanceHistoryItem,
@@ -22,8 +17,6 @@ import type {
   StudentPersonalAttendanceSummary,
   TeacherClassAttendancePayload,
 } from "./types";
-
-const ALPA_ALERT_THRESHOLD = 3;
 
 export async function getDatabaseCurrentDate(): Promise<{
   todayDate: string;
@@ -45,7 +38,7 @@ export async function getDatabaseCurrentMonth(): Promise<string> {
   return currentMonth;
 }
 
-function resolveRequestedMonth(
+export function resolveRequestedMonth(
   requestedMonth: string | undefined,
   fallbackMonth: string,
 ): string {
@@ -56,17 +49,6 @@ function resolveRequestedMonth(
   const parsed = attendanceMonthSchema.safeParse(requestedMonth);
 
   return parsed.success ? parsed.data : fallbackMonth;
-}
-
-function calculateAttendanceRate(
-  presentCount: number,
-  totalSessions: number,
-): number | null {
-  if (totalSessions === 0) {
-    return null;
-  }
-
-  return Math.round((presentCount / totalSessions) * 100);
 }
 
 export async function getTeacherClassAttendance(
@@ -316,223 +298,5 @@ export async function getStudentPersonalAttendance(
     totalSessions,
     attendanceRate: calculateAttendanceRate(presentCount, totalSessions),
     recentHistory,
-  };
-}
-
-export async function getAdminAttendanceOverview(
-  requestedMonth?: string,
-): Promise<AdminAttendanceOverview> {
-  const [currentMonth, activeYear] = await Promise.all([
-    getDatabaseCurrentMonth(),
-    db.query.academicYears.findFirst({
-      where: eq(academicYears.isActive, true),
-    }),
-  ]);
-
-  const selectedMonth = resolveRequestedMonth(requestedMonth, currentMonth);
-
-  if (!activeYear) {
-    return {
-      month: selectedMonth,
-      availableMonths: [selectedMonth],
-      classSummaries: [],
-      studentRows: [],
-      recentSessions: [],
-    };
-  }
-
-  const activeClasses = await db.query.classes.findMany({
-    where: eq(classes.academicYearId, activeYear.id),
-    with: {
-      homeroomTeacher: true,
-      students: {
-        with: { student: true },
-      },
-      classSubjects: true,
-    },
-  });
-
-  const sortedClasses = [...activeClasses].sort((firstClass, secondClass) => {
-    if (firstClass.gradeLevel !== secondClass.gradeLevel) {
-      return firstClass.gradeLevel - secondClass.gradeLevel;
-    }
-
-    return firstClass.name.localeCompare(secondClass.name);
-  });
-
-  const classSubjectIds = sortedClasses.flatMap((schoolClass) =>
-    schoolClass.classSubjects.map((pair) => pair.id),
-  );
-
-  const [allSessionDates, monthSessions] = await Promise.all([
-    classSubjectIds.length > 0
-      ? db
-          .select({ sessionDate: attendanceSessions.sessionDate })
-          .from(attendanceSessions)
-          .where(inArray(attendanceSessions.classSubjectId, classSubjectIds))
-      : Promise.resolve([]),
-    classSubjectIds.length > 0
-      ? db.query.attendanceSessions.findMany({
-          where: and(
-            inArray(attendanceSessions.classSubjectId, classSubjectIds),
-            like(attendanceSessions.sessionDate, `${selectedMonth}%`),
-          ),
-          orderBy: [desc(attendanceSessions.sessionDate)],
-          with: {
-            recorder: true,
-            records: true,
-            classSubject: {
-              with: {
-                schoolClass: true,
-                subject: true,
-              },
-            },
-          },
-        })
-      : Promise.resolve([]),
-  ]);
-
-  const monthSet = new Set<string>([currentMonth, selectedMonth]);
-  for (const row of allSessionDates) {
-    monthSet.add(row.sessionDate.slice(0, 7));
-  }
-
-  const availableMonths = Array.from(monthSet).sort((firstMonth, secondMonth) =>
-    secondMonth.localeCompare(firstMonth),
-  );
-
-  const studentCounts = new Map<
-    string,
-    { present: number; sick: number; excused: number; absent: number }
-  >();
-  const classSessionCounts = new Map<string, number>();
-
-  for (const sessionItem of monthSessions) {
-    const classId = sessionItem.classSubject.classId;
-    classSessionCounts.set(classId, (classSessionCounts.get(classId) ?? 0) + 1);
-
-    for (const record of sessionItem.records) {
-      const bucket = studentCounts.get(record.studentId) ?? {
-        present: 0,
-        sick: 0,
-        excused: 0,
-        absent: 0,
-      };
-      bucket[record.status] += 1;
-      studentCounts.set(record.studentId, bucket);
-    }
-  }
-
-  const studentRows: AdminAttendanceStudentRow[] = [];
-  const classSummaries: AdminAttendanceClassSummary[] = [];
-
-  for (const schoolClass of sortedClasses) {
-    let classPresent = 0;
-    let classSick = 0;
-    let classExcused = 0;
-    let classAbsent = 0;
-    let flaggedStudentCount = 0;
-
-    const enrolledStudents = schoolClass.students
-      .map((enrollment) => enrollment.student)
-      .filter((student) => student.isActive)
-      .sort((firstStudent, secondStudent) =>
-        firstStudent.fullName.localeCompare(secondStudent.fullName),
-      );
-
-    for (const student of enrolledStudents) {
-      const bucket = studentCounts.get(student.id) ?? {
-        present: 0,
-        sick: 0,
-        excused: 0,
-        absent: 0,
-      };
-      const totalSessions =
-        bucket.present + bucket.sick + bucket.excused + bucket.absent;
-
-      classPresent += bucket.present;
-      classSick += bucket.sick;
-      classExcused += bucket.excused;
-      classAbsent += bucket.absent;
-
-      if (bucket.absent >= ALPA_ALERT_THRESHOLD) {
-        flaggedStudentCount += 1;
-      }
-
-      studentRows.push({
-        studentId: student.id,
-        studentName: student.fullName,
-        studentUsername: student.username,
-        classId: schoolClass.id,
-        className: schoolClass.name,
-        presentCount: bucket.present,
-        sickCount: bucket.sick,
-        excusedCount: bucket.excused,
-        absentCount: bucket.absent,
-        totalSessions,
-        attendanceRate: calculateAttendanceRate(bucket.present, totalSessions),
-      });
-    }
-
-    const classTotalRecords =
-      classPresent + classSick + classExcused + classAbsent;
-
-    classSummaries.push({
-      classId: schoolClass.id,
-      className: schoolClass.name,
-      gradeLevel: schoolClass.gradeLevel,
-      homeroomTeacherName: schoolClass.homeroomTeacher?.fullName ?? null,
-      sessionCount: classSessionCounts.get(schoolClass.id) ?? 0,
-      presentCount: classPresent,
-      sickCount: classSick,
-      excusedCount: classExcused,
-      absentCount: classAbsent,
-      attendanceRate: calculateAttendanceRate(classPresent, classTotalRecords),
-      flaggedStudentCount,
-    });
-  }
-
-  const recentSessions: AdminAttendanceSessionLog[] = monthSessions
-    .slice(0, 200)
-    .map((sessionItem) => {
-      let presentCount = 0;
-      let sickCount = 0;
-      let excusedCount = 0;
-      let absentCount = 0;
-
-      for (const record of sessionItem.records) {
-        if (record.status === "present") {
-          presentCount += 1;
-        } else if (record.status === "sick") {
-          sickCount += 1;
-        } else if (record.status === "excused") {
-          excusedCount += 1;
-        } else if (record.status === "absent") {
-          absentCount += 1;
-        }
-      }
-
-      return {
-        sessionId: sessionItem.id,
-        sessionDate: sessionItem.sessionDate,
-        classId: sessionItem.classSubject.classId,
-        className: sessionItem.classSubject.schoolClass.name,
-        subjectCode: sessionItem.classSubject.subject.code,
-        subjectName: sessionItem.classSubject.subject.name,
-        teacherName: sessionItem.recorder.fullName,
-        topicNote: sessionItem.topicNote,
-        presentCount,
-        sickCount,
-        excusedCount,
-        absentCount,
-      };
-    });
-
-  return {
-    month: selectedMonth,
-    availableMonths,
-    classSummaries,
-    studentRows,
-    recentSessions,
   };
 }

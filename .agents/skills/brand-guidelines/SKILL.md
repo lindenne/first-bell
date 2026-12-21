@@ -14,7 +14,7 @@ Design references in Figma:
 The landing page, login, teacher area and student area use this brand now, through the
 `data-brand="navy"` scope in `src/styles/tokens.css`. Every teacher page is redesigned, so
 copy its patterns. The student area is done too.
-In Admin the menu, overview, Classes and Users are done. Its other pages inherit the
+In Admin the menu, overview, Classes, Users, Schedule and Attendance are done. Its other pages inherit the
 colors and type until their turn.
 
 Students mostly use phones. Design their pages at 390px first, keep the menu at the

@@ -48,7 +48,7 @@ export async function getAdminScheduleData(): Promise<AdminSchedulePageData> {
 
   if (!activeYear) {
     return {
-      academicYearName: "Active Term",
+      academicYearName: null,
       classes: [],
       slots: [],
     };
@@ -102,6 +102,7 @@ export async function getAdminScheduleData(): Promise<AdminSchedulePageData> {
           classSubjectId: pair.id,
           subjectCode: pair.subject.code,
           subjectName: pair.subject.name,
+          teacherId: pair.teacherId,
           teacherName: pair.teacher.fullName,
         })),
     })),

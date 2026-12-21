@@ -11,7 +11,10 @@ import {
   users,
 } from "@/db/schema";
 import {
-  getAdminAttendanceOverview,
+  getAdminAttendancePage,
+  getAdminClassAttendance,
+} from "@/features/attendance/admin-queries";
+import {
   getStudentPersonalAttendance,
   getTeacherClassAttendance,
 } from "@/features/attendance/queries";
@@ -50,7 +53,7 @@ describe("PostgreSQL 17 quick attendance isolation and recap", () => {
         getTeacherClassAttendance(hendraUser!.id, math7A!.id),
         getTeacherClassAttendance(sariUser!.id, math7A!.id),
         getStudentPersonalAttendance(bimaUser!.id),
-        getAdminAttendanceOverview(),
+        getAdminAttendancePage(),
       ]);
 
     expect(hendraView).not.toBeNull();
@@ -63,8 +66,17 @@ describe("PostgreSQL 17 quick attendance isolation and recap", () => {
     expect(bimaSummary.totalSessions).toBeGreaterThan(0);
     expect(bimaSummary.recentHistory.length).toBeGreaterThan(0);
 
-    expect(adminOverview.classSummaries.length).toBeGreaterThan(0);
-    expect(adminOverview.recentSessions.length).toBeGreaterThan(0);
+    expect(adminOverview.classes.length).toBeGreaterThan(0);
+
+    const classAttendance = await getAdminClassAttendance(class7A!.id);
+    const classRow = adminOverview.classes.find(
+      (row) => row.classId === class7A!.id,
+    );
+
+    expect(classRow?.sessionCount).toBeGreaterThan(0);
+    expect(classAttendance?.sessions).toHaveLength(classRow!.sessionCount);
+    expect(classAttendance?.attendanceRate).toBe(classRow!.attendanceRate);
+    expect(await getAdminClassAttendance("not-a-class")).toBeNull();
   });
 
   it("upserts session and student records idempotently on the same date", async () => {

@@ -638,8 +638,6 @@ export interface Dictionary {
     classColumn: string;
     codeColumn: string;
     nameColumn: string;
-    unassigned: string;
-    removeAction: string;
   };
   foundations: {
     kicker: string;
@@ -811,9 +809,31 @@ export interface Dictionary {
     searchPlaceholder: string;
   };
   schedule: {
+    viewLabel: string;
+    byClass: string;
+    byTeacher: string;
+    classLabel: string;
+    teacherLabel: string;
+    classIncomplete: string;
+    needsClasses: string;
+    openClasses: string;
+    chooseTeachers: string;
+    noLessons: string;
+    addLesson: string;
+    changeLesson: string;
+    addLessonTitle: string;
+    editLessonTitle: string;
+    usualTimes: string;
+    saveAndAdd: string;
+    lessonSaved: string;
+    removeLesson: string;
+    removeLessonQuestion: string;
+    clash: string;
+    clashTitle: string;
+    clashDetail: string;
+    unscheduledTitle: string;
     untilTime: string;
     pageTitle: string;
-    addSlotButton: string;
     weeklyDialogTitle: string;
     dayLabel: string;
     subjectTeacherLabel: string;
@@ -822,7 +842,6 @@ export interface Dictionary {
     roomLabel: string;
     roomPlaceholder: string;
     noClassesToday: string;
-    emptyDayTitle: string;
     emptyDayDescription: string;
     noMappedSubjectsHint: string;
     days: {
@@ -854,6 +873,18 @@ export interface Dictionary {
     emptyText: string;
   };
   attendance: {
+    wholeSchool: string;
+    downloadFailed: string;
+    schoolRate: string;
+    rateHint: string;
+    classRate: string;
+    oftenAbsentTitle: string;
+    oftenAbsentHint: string;
+    absentDays: string;
+    oftenAbsentCount: string;
+    showAllStudents: string;
+    sessionCount: string;
+    sessionsTab: string;
     rollCallHint: string;
     noteLabel: string;
     notSavedYet: string;
@@ -885,24 +916,10 @@ export interface Dictionary {
     statusSick: string;
     statusExcused: string;
     statusAbsent: string;
-    codePresent: string;
-    codeSick: string;
-    codeExcused: string;
-    codeAbsent: string;
     attendanceRateColumn: string;
     sessionsRecordedLabel: string;
     recentSessionsTitle: string;
-    noSessionsTitle: string;
-    noSessionsDescription: string;
-    alpaAlertBadge: string;
     historyDialogTitle: string;
-    noHistoryText: string;
-    adminTitle: string;
-    adminSubtitle: string;
-    allClassesOption: string;
-    flaggedStudentsLabel: string;
-    classOverviewTitle: string;
-    studentRecapTitle: string;
   };
   schoolProfile: {
     pageTitle: string;

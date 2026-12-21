@@ -1,5 +1,5 @@
+import { findTimetableClashes } from "@/features/schedule/clashes";
 import type { ScheduleSlotItem } from "@/features/schedule/types";
-import { doTimeRangesOverlap } from "@/lib/schedule";
 import type { GuideStep, SetupCheck, SetupSnapshot } from "./types";
 
 /** Finds what is still missing before every class can run normally. */
@@ -54,27 +54,9 @@ export function getSetupChecks(snapshot: SetupSnapshot): SetupCheck[] {
     : [{ kind: "noCounselor", names: [] }, ...missingChecks];
 }
 
-/**
- * The timetable refuses a clash when a lesson is added, but giving a lesson to
- * another teacher afterwards can still create one.
- */
 export function getDoubleBookedTeachers(slots: ScheduleSlotItem[]): string[] {
-  const names = slots.flatMap((slot, slotIndex) =>
-    slots
-      .slice(slotIndex + 1)
-      .some(
-        (laterSlot) =>
-          laterSlot.teacherId === slot.teacherId &&
-          laterSlot.dayOfWeek === slot.dayOfWeek &&
-          doTimeRangesOverlap(
-            slot.startTime,
-            slot.endTime,
-            laterSlot.startTime,
-            laterSlot.endTime,
-          ),
-      )
-      ? [slot.teacherName]
-      : [],
+  const names = findTimetableClashes(slots).map(
+    (clash) => clash.first.teacherName,
   );
 
   return Array.from(new Set(names));

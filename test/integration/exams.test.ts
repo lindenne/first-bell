@@ -12,7 +12,7 @@ import {
   subjects,
   users,
 } from "@/db/schema";
-import { finalizeExamAttemptInDb } from "@/features/exams/actions";
+import { finalizeExamAttemptInDb } from "@/features/exams/finalize-attempt";
 import { getStudentExamRunnerData } from "@/features/exams/queries";
 
 describe("PostgreSQL 17 exam concurrency, locking, and privacy", () => {

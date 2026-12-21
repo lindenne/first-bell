@@ -60,6 +60,12 @@ describe("server messages in Indonesian", () => {
     expect(translateServerMessage("Failed to upload foto.jpg", "id")).toBe(
       "File foto.jpg gagal diunggah.",
     );
+    expect(
+      translateServerMessage(
+        "Mr. Hendra already teaches 7A (07:30 - 09:00).",
+        "id",
+      ),
+    ).toBe("Mr. Hendra sudah mengajar di 7A (07:30 - 09:00).");
     expect(translateServerMessage("Exam is locked.", "en")).toBe(
       "Exam is locked.",
     );
