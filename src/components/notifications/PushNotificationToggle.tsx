@@ -1,8 +1,7 @@
 "use client";
 
-import { BellOff, BellRing, Send } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Button, Muted } from "@/components/foundations";
+import { Caption, TextButton } from "@/components/foundations";
 import { useLocale } from "@/lib/i18n/context";
 import {
   disableBrowserPush,
@@ -42,11 +41,11 @@ export function PushNotificationToggle({
   }, []);
 
   if (!resolvedVapidKey || status === "unsupported") {
-    return <Muted size="sm">{copy.pushUnsupportedStatus}</Muted>;
+    return <Caption>{copy.pushUnsupportedStatus}</Caption>;
   }
 
   if (status === "blocked") {
-    return <Muted size="sm">{copy.pushBlockedStatus}</Muted>;
+    return <Caption>{copy.pushBlockedStatus}</Caption>;
   }
 
   async function handleToggle() {
@@ -86,41 +85,22 @@ export function PushNotificationToggle({
     }
   }
 
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <Muted size="sm">
-        {status === "subscribed" ? copy.pushEnabledStatus : copy.pushLabel}
-      </Muted>
+  const isSubscribed = status === "subscribed";
 
-      <div className="flex items-center gap-1.5">
-        {status === "subscribed" ? (
-          <Button
-            size="sm"
-            variant="ghost"
-            disabled={isWorking}
-            onClick={handleSendTestPush}
-          >
-            <Send className="h-3.5 w-3.5" />
-            <span>{testSent ? copy.pushTestSent : copy.pushTest}</span>
-          </Button>
+  return (
+    <div className="flex items-center justify-between gap-4">
+      <Caption>{copy.pushLabel}</Caption>
+
+      <div className="flex shrink-0 items-center gap-5">
+        {isSubscribed ? (
+          <TextButton disabled={isWorking} onClick={handleSendTestPush}>
+            {testSent ? copy.pushTestSent : copy.pushTest}
+          </TextButton>
         ) : null}
 
-        <Button
-          size="sm"
-          variant={status === "subscribed" ? "secondary" : "accent"}
-          disabled={isWorking}
-          onClick={handleToggle}
-        >
-          {status === "subscribed" ? (
-            <BellOff className="h-3.5 w-3.5" />
-          ) : (
-            <BellRing className="h-3.5 w-3.5" />
-          )}
-
-          <span>
-            {status === "subscribed" ? copy.pushDisable : copy.pushEnable}
-          </span>
-        </Button>
+        <TextButton disabled={isWorking} onClick={handleToggle}>
+          {isSubscribed ? copy.pushDisable : copy.pushEnable}
+        </TextButton>
       </div>
     </div>
   );

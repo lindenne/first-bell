@@ -78,11 +78,13 @@ export interface StaffReportDetail {
 export interface SubmitReportActionResult {
   ok: boolean;
   error?: string;
+  reason?: "limit";
   trackingCode?: string;
 }
 
 export interface LookupReportActionResult {
   ok: boolean;
   error?: string;
+  reason?: "limit";
   report?: StudentTrackedReport;
 }

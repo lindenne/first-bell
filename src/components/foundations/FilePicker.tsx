@@ -6,6 +6,7 @@ import { FormField } from "./Input";
 interface FilePickerProps {
   id: string;
   label: string;
+  buttonLabel?: string;
   hint?: string;
   accept: string;
   multiple?: boolean;
@@ -16,6 +17,7 @@ interface FilePickerProps {
 export function FilePicker({
   id,
   label,
+  buttonLabel = label,
   hint,
   accept,
   multiple = false,
@@ -30,7 +32,7 @@ export function FilePicker({
       >
         <Upload className="h-4 w-4 shrink-0 text-accent-orange" />
         <span className="truncate">
-          {fileNames.length > 0 ? fileNames.join(", ") : label}
+          {fileNames.length > 0 ? fileNames.join(", ") : buttonLabel}
         </span>
       </label>
 

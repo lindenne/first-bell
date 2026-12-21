@@ -92,7 +92,7 @@ export function ChangePasswordDialog({
             fullWidth={fullWidth}
             className={triggerClassName}
           >
-            <KeyRound className="h-3.5 w-3.5" />
+            {compact ? <KeyRound className="h-3.5 w-3.5" /> : null}
             <span className={compact ? "hidden sm:inline" : ""}>
               {authCopy.changePasswordButton}
             </span>
@@ -166,7 +166,6 @@ export function ChangePasswordDialog({
 
             <Button
               type="submit"
-              variant="accent"
               size="sm"
               disabled={isPending}
             >

@@ -81,6 +81,7 @@ export function useExamSession(
   );
   const [syncState, setSyncState] = useState<SyncState>("saved");
   const [isLocked, setIsLocked] = useState(attempt.isLocked);
+  const [isLeaveAsked, setIsLeaveAsked] = useState(false);
   const [remainingMs, setRemainingMs] = useState(() =>
     getTimeLeft(attempt.expiresAt, new Date(data.serverNowIso).getTime()),
   );
@@ -294,6 +295,28 @@ export function useExamSession(
     return () => window.clearInterval(timerId);
   }, [attempt.expiresAt, data.serverNowIso, isLocked, submitExam]);
 
+  const lockExam = useCallback(
+    (reason: string) => {
+      const nowMs = Date.now();
+
+      if (nowMs - lockCooldownRef.current < LOCK_COOLDOWN_MS) {
+        return;
+      }
+
+      lockCooldownRef.current = nowMs;
+      setIsLeaveAsked(false);
+      setIsLocked(true);
+
+      void fetch(`/api/exams/${data.examId}/violation`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reason }),
+        keepalive: true,
+      }).catch(() => undefined);
+    },
+    [data.examId],
+  );
+
   // Lock at once on a tab switch, app switch, window blur or fullscreen exit.
   useEffect(() => {
     if (isLocked) {
@@ -309,39 +332,32 @@ export function useExamSession(
       isArmed = true;
     }, LOCK_ARM_DELAY_MS);
 
-    function lockNow(reason: string) {
-      const nowMs = Date.now();
-
-      if (!isArmed || nowMs - lockCooldownRef.current < LOCK_COOLDOWN_MS) {
-        return;
+    function lockWhenArmed(reason: string) {
+      if (isArmed) {
+        lockExam(reason);
       }
-
-      lockCooldownRef.current = nowMs;
-      setIsLocked(true);
-
-      void fetch(`/api/exams/${data.examId}/violation`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ reason }),
-        keepalive: true,
-      }).catch(() => undefined);
     }
 
     function handleVisibilityChange() {
       if (document.hidden) {
-        lockNow("Switched browser tab or app");
+        lockWhenArmed("Switched browser tab or app");
       }
     }
 
     function handleWindowBlur() {
-      lockNow("Left exam window");
+      lockWhenArmed("Left exam window");
     }
 
     function handleFullscreenChange() {
       if (document.fullscreenElement) {
         enteredFullscreenRef.current = true;
       } else if (enteredFullscreenRef.current) {
-        lockNow("Exited fullscreen mode");
+        // On a phone this is what the Back button does first, often by mistake.
+        if (window.matchMedia("(pointer: coarse)").matches) {
+          setIsLeaveAsked(true);
+        } else {
+          lockWhenArmed("Exited fullscreen mode");
+        }
       }
     }
 
@@ -355,7 +371,40 @@ export function useExamSession(
       window.removeEventListener("blur", handleWindowBlur);
       document.removeEventListener("fullscreenchange", handleFullscreenChange);
     };
-  }, [isLocked, data.examId]);
+  }, [isLocked, lockExam]);
+
+  // Back lands on a copy of this page first, which leaves room for a warning.
+  useEffect(() => {
+    if (isLocked) {
+      return;
+    }
+
+    const examPath = window.location.pathname;
+
+    function addBackStep() {
+      if (!window.history.state?.isExamBackStep) {
+        window.history.pushState(
+          { ...window.history.state, isExamBackStep: true },
+          "",
+          window.location.href,
+        );
+      }
+    }
+
+    function handleHistoryMove() {
+      if (window.location.pathname !== examPath) {
+        lockExam("Left exam page");
+      } else if (!window.history.state?.isExamBackStep) {
+        addBackStep();
+        setIsLeaveAsked(true);
+      }
+    }
+
+    addBackStep();
+    window.addEventListener("popstate", handleHistoryMove);
+
+    return () => window.removeEventListener("popstate", handleHistoryMove);
+  }, [isLocked, lockExam]);
 
   // Ask the server while locked, so the exam resumes once the teacher unlocks it.
   useEffect(() => {
@@ -422,14 +471,35 @@ export function useExamSession(
     );
   }
 
+  function stayInExam() {
+    setIsLeaveAsked(false);
+
+    if (enteredFullscreenRef.current && !document.fullscreenElement) {
+      void document.documentElement.requestFullscreen().catch(() => undefined);
+    }
+  }
+
+  function leaveExam() {
+    lockExam("Left exam page");
+
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => undefined);
+    }
+
+    router.push("/student/tasks?tab=exams");
+  }
+
   return {
     answers,
     syncState,
     isLocked,
+    isLeaveAsked,
     remainingMs,
     errorMessage,
     isPending,
     updateAnswer,
     submitExam,
+    stayInExam,
+    leaveExam,
   };
 }

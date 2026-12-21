@@ -51,6 +51,7 @@ export async function submitBullyingReportAction(input: {
   if (cooldownState.isBlocked) {
     return {
       ok: false,
+      reason: "limit",
       error:
         "You have reached the daily report limit (2 per 24 hours). Please use your tracking code to add follow-up details to an existing report.",
     };
@@ -168,6 +169,7 @@ export async function lookupReportByCodeAction(input: {
   if (limitState.isBlocked) {
     return {
       ok: false,
+      reason: "limit",
       error: `Too many lookup attempts. Please wait ${limitState.retryAfterSeconds} seconds.`,
     };
   }

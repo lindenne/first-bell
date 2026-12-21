@@ -4,20 +4,16 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition, type SubmitEvent } from "react";
 import {
   Button,
-  Caption,
-  FilePicker,
   FormField,
   Notice,
-  RowList,
   SectionTitle,
-  TextButton,
   Textarea,
 } from "@/components/foundations";
 import { AttachmentList } from "@/components/media/AttachmentList";
+import { FileCollector } from "@/components/media/FileCollector";
 import { submitAssignmentAction } from "@/features/student/actions";
 import type { StudentAssignmentDetail } from "@/features/student/types";
 import { useLocale } from "@/lib/i18n/context";
-import { fillCopy } from "@/lib/i18n/fill-copy";
 import { uploadFiles } from "@/lib/upload-client";
 
 interface AnswerFormProps {
@@ -25,7 +21,6 @@ interface AnswerFormProps {
   onClose: () => void;
 }
 
-const MAX_FILES = 5;
 const MAX_ANSWER_LENGTH = 5000;
 
 export function AnswerForm({ detail, onClose }: AnswerFormProps) {
@@ -37,18 +32,6 @@ export function AnswerForm({ detail, onClose }: AnswerFormProps) {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const isChange = detail.status === "submitted";
-
-  // A phone camera hands over one photo at a time, so add to what is there.
-  function handleFilesSelected(newFiles: File[]) {
-    const nextFiles = [...files, ...newFiles];
-
-    setErrorMessage(
-      nextFiles.length > MAX_FILES
-        ? fillCopy(copy.work.fileLimit, { count: MAX_FILES })
-        : null,
-    );
-    setFiles(nextFiles.slice(0, MAX_FILES));
-  }
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -117,42 +100,14 @@ export function AnswerForm({ detail, onClose }: AnswerFormProps) {
           showImagePreviews={false}
         />
 
-        <div className="space-y-2">
-          <FilePicker
-            id="student-file"
-            label={copy.attachPhotoLabel}
-            hint={copy.attachPhotoHint}
-            accept="image/*,.pdf"
-            multiple
-            fileNames={[]}
-            onFilesSelected={handleFilesSelected}
-          />
-
-          {files.length > 0 ? (
-            <RowList>
-              {files.map((file, fileIndex) => (
-                <li
-                  key={`${file.name}-${file.lastModified}-${fileIndex}`}
-                  className="flex items-center justify-between gap-4 py-2"
-                >
-                  <Caption tone="primary" className="min-w-0 truncate">
-                    {file.name}
-                  </Caption>
-
-                  <TextButton
-                    aria-label={`${copy.work.removeFile} ${file.name}`}
-                    disabled={isPending}
-                    onClick={() =>
-                      setFiles(files.filter((item) => item !== file))
-                    }
-                  >
-                    {copy.work.removeFile}
-                  </TextButton>
-                </li>
-              ))}
-            </RowList>
-          ) : null}
-        </div>
+        <FileCollector
+          id="student-file"
+          label={copy.attachPhotoLabel}
+          hint={copy.attachPhotoHint}
+          files={files}
+          onChange={setFiles}
+          disabled={isPending}
+        />
 
         {errorMessage ? <Notice tone="danger">{errorMessage}</Notice> : null}
 

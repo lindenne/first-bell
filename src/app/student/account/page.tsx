@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { RouteLoading } from "@/components/foundations";
 import { StudentWithoutClass } from "@/components/student/home/StudentWithoutClass";
-import { StudentAccountView } from "@/components/student/StudentAccountView";
+import { StudentAccount } from "@/components/student/StudentAccount";
 import { getStudentClassOverview } from "@/features/student/queries";
 import { requireRole } from "@/lib/auth";
 
@@ -13,7 +13,7 @@ async function StudentAccountContent() {
     return <StudentWithoutClass />;
   }
 
-  return <StudentAccountView overview={overview} />;
+  return <StudentAccount overview={overview} />;
 }
 
 export default function StudentAccountPage() {

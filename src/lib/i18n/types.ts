@@ -147,6 +147,13 @@ export interface Dictionary {
     admin: string;
   };
   student: {
+    account: {
+      identity: string;
+      schoolYear: string;
+      noHomeroom: string;
+      settings: string;
+      appearance: string;
+    };
     work: {
       pageTitle: string;
       filterLabel: string;
@@ -170,6 +177,7 @@ export interface Dictionary {
       changeHint: string;
       emptyAnswer: string;
       fileLimit: string;
+      addFile: string;
       removeFile: string;
       sendFailed: string;
     };
@@ -205,7 +213,6 @@ export interface Dictionary {
     homeroomLabel: string;
     pendingCount: string;
     yourSubjects: string;
-    navClass: string;
     navTasks: string;
     navReport: string;
     navAccount: string;
@@ -224,8 +231,6 @@ export interface Dictionary {
     teacherFeedbackLabel: string;
     announcementLabel: string;
     materialLabel: string;
-    accountPageTitle: string;
-    accountPreferencesTitle: string;
     yourSubmissionTitle: string;
     updateAnswer: string;
     searchAssignmentsPlaceholder: string;
@@ -425,6 +430,41 @@ export interface Dictionary {
     sampleBody: string;
   };
   reports: {
+    student: {
+      promise: string;
+      trackTab: string;
+      recipientLabel: string;
+      recipientHint: string;
+      counselor: string;
+      storyHint: string;
+      storyTooShort: string;
+      chooseCategory: string;
+      pledgeMissing: string;
+      evidenceHint: string;
+      submitLimit: string;
+      sentBody: string;
+      openReport: string;
+      writeAnother: string;
+      open: string;
+      codeHint: string;
+      notFound: string;
+      lookupLimit: string;
+      back: string;
+      sentTo: string;
+      noReplies: string;
+      you: string;
+      yourReport: string;
+      sharedDevice: string;
+      forget: string;
+      forgetAsk: string;
+      forgetConfirm: string;
+      statusMeaning: {
+        new: string;
+        in_review: string;
+        resolved: string;
+        dismissed: string;
+      };
+    };
     staff: {
       filterLabel: string;
       noMatch: string;
@@ -443,15 +483,8 @@ export interface Dictionary {
       escalateAsk: string;
       actionFailed: string;
     };
-    kicker: string;
     studentTitle: string;
-    studentSubtitle: string;
-    privacyGuarantee: string;
     submitTab: string;
-    trackTab: string;
-    recipientLabel: string;
-    recipientCounselor: string;
-    recipientTrustedTeacher: string;
     homeroomTag: string;
     categoryLabel: string;
     categories: {
@@ -473,20 +506,15 @@ export interface Dictionary {
     incidentDatePlaceholder: string;
     descriptionLabel: string;
     descriptionPlaceholder: string;
-    minCharsHint: string;
     evidenceLabel: string;
-    evidenceHint: string;
     honestyPledge: string;
     submitButton: string;
     submittedTitle: string;
-    submittedSubtitle: string;
     trackingCodeLabel: string;
     copyCode: string;
     copied: string;
-    checkStatusNow: string;
     enterCodeLabel: string;
     enterCodePlaceholder: string;
-    lookupButton: string;
     savedCodesLabel: string;
     messagesHeading: string;
     studentReplyPlaceholder: string;
@@ -523,7 +551,6 @@ export interface Dictionary {
     pushDisable: string;
     pushTest: string;
     pushTestSent: string;
-    pushEnabledStatus: string;
     pushBlockedStatus: string;
     pushUnsupportedStatus: string;
   };
@@ -699,6 +726,9 @@ export interface Dictionary {
       questionOf: string;
       previousQuestion: string;
       nextQuestion: string;
+      leaveTitle: string;
+      leaveBody: string;
+      leave: string;
       allQuestions: string;
       submit: string;
       submitQuestion: string;

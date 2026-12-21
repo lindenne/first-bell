@@ -215,7 +215,7 @@ export function ExamSession({ data, attempt }: ExamSessionProps) {
       </footer>
 
       <Dialog
-        open={openDialog === "map"}
+        open={openDialog === "map" && !session.isLeaveAsked}
         onOpenChange={() => setOpenDialog(null)}
       >
         <DialogContent
@@ -238,7 +238,7 @@ export function ExamSession({ data, attempt }: ExamSessionProps) {
       </Dialog>
 
       <Dialog
-        open={openDialog === "submit"}
+        open={openDialog === "submit" && !session.isLeaveAsked}
         onOpenChange={() => setOpenDialog(null)}
       >
         <DialogContent
@@ -267,6 +267,25 @@ export function ExamSession({ data, attempt }: ExamSessionProps) {
 
               <Button variant="secondary" onClick={() => setOpenDialog(null)}>
                 {copy.keepWorking}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={session.isLeaveAsked} onOpenChange={session.stayInExam}>
+        <DialogContent
+          title={copy.leaveTitle}
+          closeLabel={dictionary.common.close}
+        >
+          <div className="space-y-6">
+            <Copy>{copy.leaveBody}</Copy>
+
+            <div className="flex flex-col gap-3 sm:flex-row-reverse">
+              <Button onClick={session.stayInExam}>{copy.keepWorking}</Button>
+
+              <Button variant="danger" onClick={session.leaveExam}>
+                {copy.leave}
               </Button>
             </div>
           </div>

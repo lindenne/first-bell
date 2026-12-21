@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { RouteLoading } from "@/components/foundations";
-import { StudentReportView } from "@/components/student/StudentReportView";
+import { StudentReport } from "@/components/student/report/StudentReport";
 import { getTrustedTeacherOptions } from "@/features/reports/queries";
 import { requireRole } from "@/lib/auth";
 
@@ -8,7 +8,7 @@ async function StudentReportContent() {
   const studentUser = await requireRole("student");
   const teacherOptions = await getTrustedTeacherOptions(studentUser.id);
 
-  return <StudentReportView teacherOptions={teacherOptions} />;
+  return <StudentReport teacherOptions={teacherOptions} />;
 }
 
 export default function StudentReportPage() {
