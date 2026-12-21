@@ -26,7 +26,7 @@ export {
 } from "./FilterBar";
 export { FilterRow } from "./FilterRow";
 export { FormMessage } from "./FormMessage";
-export { Checkbox, FormField, Input, Textarea } from "./Input";
+export { Checkbox, CheckRow, FormField, Input, Textarea } from "./Input";
 export {
   ActionCue,
   ActionLink,

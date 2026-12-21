@@ -15,13 +15,14 @@ const PREVIEW_NAMES = 4;
 
 const CHECK_LINKS: Record<SetupCheckKind, string> = {
   noActiveYear: "/admin/academic-years",
-  noCounselor: "/admin/users",
+  noCounselor: "/admin/users?role=teacher",
   noHomeroom: "/admin/classes",
   noSubjects: "/admin/classes",
   noStudents: "/admin/classes",
   inactiveTeacher: "/admin/classes",
+  doubleBooked: "/admin/schedule",
   noTimetable: "/admin/schedule",
-  noClass: "/admin/classes",
+  noClass: "/admin/users?role=student&class=none",
 };
 
 interface SetupChecksProps {

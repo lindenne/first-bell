@@ -11,6 +11,7 @@ export type SetupCheckKind =
   | "noSubjects"
   | "noStudents"
   | "inactiveTeacher"
+  | "doubleBooked"
   | "noTimetable"
   | "noClass";
 
@@ -23,6 +24,8 @@ export interface SetupSnapshot {
   hasActiveYear: boolean;
   hasCounselor: boolean;
   studentsWithoutClass: string[];
+  /** Teachers whose timetable has two classes at the same time. */
+  doubleBookedTeachers: string[];
   classes: Array<{
     name: string;
     hasHomeroomTeacher: boolean;
@@ -35,10 +38,25 @@ export interface SetupSnapshot {
   }>;
 }
 
+export type GuideStepKind =
+  | "year"
+  | "subjects"
+  | "classes"
+  | "teachers"
+  | "students"
+  | "lessons"
+  | "timetable";
+
+export interface GuideStep {
+  kind: GuideStepKind;
+  isDone: boolean;
+}
+
 export interface AdminHomeData {
   academicYearName: string | null;
   todayLessons: AdminTodayLesson[];
   checks: SetupCheck[];
+  guideSteps: GuideStep[];
   totals: {
     classes: number;
     students: number;
@@ -51,11 +69,22 @@ export interface AdminClassRow {
   id: string;
   name: string;
   gradeLevel: number;
-  academicYearName: string;
   homeroomTeacherName: string | null;
   studentCount: number;
-  mappedSubjectsCount: number;
-  totalSubjectsCount: number;
+  subjectCount: number;
+}
+
+export interface AdminYearOption {
+  id: string;
+  name: string;
+  isActive: boolean;
+}
+
+export interface AdminClassesPage {
+  years: AdminYearOption[];
+  selectedYear: AdminYearOption | null;
+  totalSubjects: number;
+  classes: AdminClassRow[];
 }
 
 export interface AdminSubjectRow {
@@ -65,13 +94,44 @@ export interface AdminSubjectRow {
   assignedClassesCount: number;
 }
 
+export type UserRole = "admin" | "teacher" | "student";
+
 export interface AdminUserRow {
   id: string;
   username: string;
   fullName: string;
-  role: "admin" | "teacher" | "student";
+  role: UserRole;
   isCounselor: boolean;
   isActive: boolean;
+  /** The student's class this school year. */
+  className: string | null;
+  homeroomClassNames: string[];
+  lessonCount: number;
+}
+
+export interface AdminOption {
+  id: string;
+  name: string;
+}
+
+export interface AdminLesson {
+  classId: string;
+  className: string;
+  subjectId: string;
+  subjectName: string;
+  teacherId: string;
+  teacherName: string;
+}
+
+export interface AdminUserDetail extends AdminUserRow {
+  classId: string | null;
+  isSelf: boolean;
+  classes: AdminOption[];
+  subjects: AdminOption[];
+  /** Active teachers who could take over a lesson. */
+  otherTeachers: AdminOption[];
+  /** Every lesson this school year, so a new teacher can see who has it now. */
+  lessons: AdminLesson[];
 }
 
 export interface AdminAcademicYearRow {
@@ -81,19 +141,33 @@ export interface AdminAcademicYearRow {
   classCount: number;
 }
 
-export interface AdminOptionUser {
+export interface AdminTeacherOption {
+  id: string;
+  fullName: string;
+  isActive: boolean;
+  homeroomClassNames: string[];
+}
+
+export interface AdminClassSubject {
+  subjectId: string;
+  subjectName: string;
+  teacherId: string | null;
+  isScheduled: boolean;
+  /** Has tasks, grades, exams, materials or attendance, so it has to stay. */
+  isUsed: boolean;
+}
+
+export interface AdminStudentOption {
   id: string;
   username: string;
   fullName: string;
+  className: string | null;
 }
 
-export interface AdminClassSubjectRow {
+export interface AdminOtherClass {
   id: string;
-  subjectId: string;
-  subjectCode: string;
-  subjectName: string;
-  teacherId: string;
-  teacherName: string;
+  name: string;
+  teacherBySubject: Record<string, string>;
 }
 
 export interface AdminClassDetail {
@@ -102,18 +176,72 @@ export interface AdminClassDetail {
   gradeLevel: number;
   academicYearName: string;
   homeroomTeacherId: string | null;
-  mappedSubjects: AdminClassSubjectRow[];
-  enrolledStudents: AdminOptionUser[];
-  availableStudents: AdminOptionUser[];
-  allTeachers: AdminOptionUser[];
-  allSubjects: Array<{ id: string; code: string; name: string }>;
+  subjects: AdminClassSubject[];
+  students: AdminStudentOption[];
+  otherStudents: AdminStudentOption[];
+  teachers: AdminTeacherOption[];
+  otherClasses: AdminOtherClass[];
 }
 
-export interface CsvImportActionResult {
+export type ImportKind = "student" | "teacher";
+
+export type ImportProblem =
+  | "missingName"
+  | "duplicate"
+  | "otherRole"
+  | "shortPassword"
+  | "unknownClass"
+  | "unknownSubject"
+  | "subjectWithoutClass"
+  | "classWithoutSubject";
+
+export interface ImportSnapshot {
+  users: Array<{ id: string; username: string; role: UserRole }>;
+  classes: AdminOption[];
+  subjects: Array<{ id: string; code: string; name: string }>;
+  classIdByStudentId: Record<string, string>;
+  lessons: AdminLesson[];
+}
+
+export interface ImportRow {
+  lineNumber: number;
+  username: string;
+  fullName: string;
+  status: "new" | "changed" | "unchanged" | "problem";
+  problem: ImportProblem | null;
+  /** What the problem is about, such as the class name nobody made yet. */
+  problemValue: string;
+  classNames: string[];
+  subjectName: string | null;
+  movedFrom: string | null;
+  replacedTeachers: string[];
+}
+
+export interface ImportPlanRow extends ImportRow {
+  userId: string | null;
+  password: string | null;
+  classIds: string[];
+  subjectId: string | null;
+}
+
+export interface ImportPreviewResult {
+  ok: boolean;
+  error?: string;
+  rows?: ImportRow[];
+}
+
+export interface ImportCredential {
+  username: string;
+  fullName: string;
+  className: string;
+  password: string;
+}
+
+export interface ImportRunResult {
   ok: boolean;
   error?: string;
   createdCount?: number;
-  enrolledCount?: number;
+  changedCount?: number;
   skippedCount?: number;
-  warnings?: string[];
+  credentials?: ImportCredential[];
 }

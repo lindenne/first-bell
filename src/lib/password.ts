@@ -1,4 +1,12 @@
-import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+import {
+  randomBytes,
+  scrypt,
+  scryptSync,
+  timingSafeEqual,
+} from "node:crypto";
+import { promisify } from "node:util";
+
+const scryptAsync = promisify<string, string, number, Buffer>(scrypt);
 
 const KEY_LENGTH_BYTES = 64;
 const SALT_LENGTH_BYTES = 16;
@@ -10,6 +18,16 @@ export function hashPassword(plainPassword: string): string {
   );
 
   return `${salt}:${derivedKey}`;
+}
+
+/** Same result as hashPassword, without holding up other visitors in a big import. */
+export async function hashPasswordInBackground(
+  plainPassword: string,
+): Promise<string> {
+  const salt = randomBytes(SALT_LENGTH_BYTES).toString("hex");
+  const derivedKey = await scryptAsync(plainPassword, salt, KEY_LENGTH_BYTES);
+
+  return `${salt}:${derivedKey.toString("hex")}`;
 }
 
 export function verifyPassword(

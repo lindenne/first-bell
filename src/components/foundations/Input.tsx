@@ -106,3 +106,34 @@ export function FormField({
     </div>
   );
 }
+
+interface CheckRowProps {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  disabled?: boolean;
+  children: ReactNode;
+}
+
+/** A whole row that ticks, for picking several people or classes from a list. */
+export function CheckRow({
+  checked,
+  onChange,
+  disabled = false,
+  children,
+}: CheckRowProps) {
+  return (
+    <label className="flex min-h-12 cursor-pointer items-center gap-4 py-2.5 transition-colors has-disabled:cursor-not-allowed has-disabled:opacity-60">
+      <input
+        type="checkbox"
+        checked={checked}
+        disabled={disabled}
+        onChange={(event) => onChange(event.target.checked)}
+        className="h-4.5 w-4.5 shrink-0 cursor-pointer accent-ink-primary"
+      />
+
+      <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-4">
+        {children}
+      </span>
+    </label>
+  );
+}

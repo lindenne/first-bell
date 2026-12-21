@@ -12,6 +12,7 @@ import { AttendancePanel } from "./AttendancePanel";
 import { MissingAttendance } from "./MissingAttendance";
 import { SchoolTotals } from "./SchoolTotals";
 import { SetupChecks } from "./SetupChecks";
+import { SetupGuide } from "./SetupGuide";
 
 interface AdminHomeProps {
   home: AdminHomeData;
@@ -29,6 +30,8 @@ export function AdminHome({ home, announcements }: AdminHomeProps) {
     (lesson) => endedSlotIds.includes(lesson.id) && !lesson.hasAttendance,
   );
 
+  const isBeingSetUp = home.guideSteps.some((step) => !step.isDone);
+
   return (
     <div className="space-y-12 lg:space-y-16">
       <header className="space-y-2">
@@ -39,14 +42,18 @@ export function AdminHome({ home, announcements }: AdminHomeProps) {
         <Copy>{home.academicYearName ?? copy.noYear}</Copy>
       </header>
 
-      <div className="grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-        <AttendancePanel lessons={home.todayLessons} />
+      {isBeingSetUp ? (
+        <SetupGuide steps={home.guideSteps} />
+      ) : (
+        <div className="grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <AttendancePanel lessons={home.todayLessons} />
 
-        <MissingAttendance lessons={missingLessons} isReady={now !== null} />
-      </div>
+          <MissingAttendance lessons={missingLessons} isReady={now !== null} />
+        </div>
+      )}
 
       <div className="grid grid-cols-1 gap-x-12 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-        <SetupChecks checks={home.checks} />
+        {isBeingSetUp ? null : <SetupChecks checks={home.checks} />}
 
         <HomeAnnouncements announcements={announcements} />
       </div>

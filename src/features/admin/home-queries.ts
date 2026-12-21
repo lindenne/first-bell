@@ -8,7 +8,11 @@ import {
 } from "@/db/schema";
 import { getDatabaseCurrentDate } from "@/features/attendance/queries";
 import { getAdminScheduleData } from "@/features/schedule/queries";
-import { getSetupChecks } from "./setup-checks";
+import {
+  getDoubleBookedTeachers,
+  getGuideSteps,
+  getSetupChecks,
+} from "./setup-checks";
 import type { AdminHomeData } from "./types";
 
 export async function getAdminHome(): Promise<AdminHomeData> {
@@ -79,6 +83,7 @@ export async function getAdminHome(): Promise<AdminHomeData> {
     checks: getSetupChecks({
       hasActiveYear: Boolean(activeYear),
       hasCounselor: activeTeachers.some((teacher) => teacher.isCounselor),
+      doubleBookedTeachers: getDoubleBookedTeachers(scheduleData.slots),
       studentsWithoutClass: activeStudents
         .filter((student) => !enrolledIds.has(student.id))
         .map((student) => student.fullName),
@@ -96,6 +101,16 @@ export async function getAdminHome(): Promise<AdminHomeData> {
             isScheduled: scheduledIds.has(classSubject.id),
           })),
         })),
+    }),
+    guideSteps: getGuideSteps({
+      hasActiveYear: Boolean(activeYear),
+      subjects: subjectList.length,
+      classes: classList.length,
+      teachers: activeTeachers.length,
+      students: enrolledIds.size,
+      lessons: classList.flatMap((schoolClass) => schoolClass.classSubjects)
+        .length,
+      timetableSlots: scheduleData.slots.length,
     }),
     totals: {
       classes: classList.length,

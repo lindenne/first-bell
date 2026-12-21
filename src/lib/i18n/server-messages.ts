@@ -38,8 +38,6 @@ const EXACT_MESSAGES: Record<string, string> = {
   "You are not enrolled in this class.": "Tidak terdaftar di kelas ini.",
   "Student is not enrolled in this class.":
     "Siswa ini tidak terdaftar di kelas ini.",
-  "No valid student rows found in CSV.":
-    "Tidak ada baris siswa yang benar di CSV.",
   "Only teacher accounts can be assigned as School Counselor (Guru BK).":
     "Hanya akun guru yang bisa dijadikan Guru BK.",
   "Please complete all fields.": "Lengkapi semua isian dulu.",
@@ -83,8 +81,6 @@ const EXACT_MESSAGES: Record<string, string> = {
   "Content is required": "Isi masih kosong.",
   "Instructions are required": "Petunjuk masih kosong.",
   "Current password is required": "Isi sandi saat ini dulu.",
-  "Default password must be at least 6 characters":
-    "Sandi awal minimal 6 karakter.",
   "End time must be after start time.":
     "Jam selesai harus setelah jam mulai.",
   "Enter a valid tracking code": "Kode laporan belum benar.",
@@ -98,7 +94,6 @@ const EXACT_MESSAGES: Record<string, string> = {
     "Sandi baru harus berbeda dari sandi saat ini.",
   "Password is required": "Isi sandi dulu.",
   "Password must be at least 6 characters": "Sandi minimal 6 karakter.",
-  "Paste CSV rows or load a .csv file": "Tempel baris CSV atau pilih file .csv.",
   "Please confirm that this report is truthful.":
     "Centang dulu bahwa laporan ini benar.",
   "Please confirm your new password": "Ulangi sandi baru dulu.",
@@ -119,10 +114,25 @@ const EXACT_MESSAGES: Record<string, string> = {
   "Title is required": "Judul masih kosong.",
   "Title is too short": "Judul terlalu pendek.",
   "Username is required": "Isi username dulu.",
-  "CSV import failed.": "CSV belum berhasil dimasukkan. Silakan coba lagi.",
+  "Choose at least one lesson.": "Pilih minimal satu pelajaran.",
+  "Choose at least one student.": "Pilih minimal satu siswa.",
+  "Enter at least one class.": "Tulis minimal satu nama kelas.",
+  "Paste the list or choose a CSV file.":
+    "Tempel daftarnya atau pilih file CSV dulu.",
+  "Take out its students and subjects before deleting this class.":
+    "Keluarkan dulu siswa dan mata pelajarannya sebelum menghapus kelas ini.",
 };
 
 const MESSAGE_PATTERNS: Array<[RegExp, string]> = [
+  [/^Class (.+) already exists/, "Kelas $1 sudah ada."],
+  [
+    /^(.+) already has work in this class/,
+    "$1 sudah punya tugas atau absensi di kelas ini, jadi tidak bisa dihapus.",
+  ],
+  [
+    /^Import at most (\d+) rows/,
+    "Paling banyak $1 baris sekali masuk. Bagi daftarnya menjadi beberapa bagian.",
+  ],
   [
     /^A student already has (\d+), so/,
     "Sudah ada siswa dengan nilai $1, jadi nilai maksimal tidak bisa lebih rendah dari itu.",

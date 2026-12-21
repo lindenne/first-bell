@@ -90,8 +90,16 @@ export const createAcademicYearSchema = z.object({
   setActive: z.boolean().optional().default(false),
 });
 
-export const createClassSchema = z.object({
-  name: z.string().trim().min(1).max(40),
+const classNameSchema = z.string().trim().min(1).max(40);
+
+export const createClassesSchema = z.object({
+  names: z.array(classNameSchema).min(1, "Enter at least one class.").max(30),
+  gradeLevel: z.coerce.number().int().min(7).max(9),
+});
+
+export const updateClassSchema = z.object({
+  classId: z.uuid(),
+  name: classNameSchema,
   gradeLevel: z.coerce.number().int().min(7).max(9),
 });
 
@@ -110,6 +118,13 @@ export const createUserSchema = z.object({
   fullName: z.string().trim().min(2).max(120),
   role: z.enum(["admin", "teacher", "student"]),
   password: z.string().min(6, "Password must be at least 6 characters").max(128),
+  classId: z.uuid().nullable().default(null),
+});
+
+export const updateUserSchema = z.object({
+  userId: z.uuid(),
+  username: z.string().trim().min(2).max(60),
+  fullName: z.string().trim().min(2).max(120),
 });
 
 export const resetPasswordSchema = z.object({
@@ -138,15 +153,17 @@ export const changeOwnPasswordSchema = z
     path: ["newPassword"],
   });
 
-export const updateClassHomeroomSchema = z.object({
+export const saveClassTeachersSchema = z.object({
   classId: z.uuid(),
   homeroomTeacherId: z.uuid().nullable(),
+  lessons: z
+    .array(z.object({ subjectId: z.uuid(), teacherId: z.uuid().nullable() }))
+    .max(100),
 });
 
-export const upsertClassSubjectSchema = z.object({
+export const addStudentsToClassSchema = z.object({
   classId: z.uuid(),
-  subjectId: z.uuid(),
-  teacherId: z.uuid(),
+  studentIds: z.array(z.uuid()).min(1, "Choose at least one student.").max(500),
 });
 
 export const classEnrollmentSchema = z.object({
@@ -154,12 +171,37 @@ export const classEnrollmentSchema = z.object({
   studentId: z.uuid(),
 });
 
-export const importStudentsCsvSchema = z.object({
-  csvText: z.string().trim().min(1, "Paste CSV rows or load a .csv file"),
-  defaultPassword: z
+export const setStudentClassSchema = z.object({
+  studentId: z.uuid(),
+  classId: z.uuid().nullable(),
+});
+
+export const assignTeacherSchema = z.object({
+  teacherId: z.uuid(),
+  subjectId: z.uuid(),
+  classIds: z.array(z.uuid()).min(1, "Select at least one class.").max(100),
+});
+
+export const handOverLessonsSchema = z.object({
+  teacherId: z.uuid(),
+  newTeacherId: z.uuid("Select a valid teacher."),
+  lessons: z
+    .array(z.object({ classId: z.uuid(), subjectId: z.uuid() }))
+    .min(1, "Choose at least one lesson.")
+    .max(200),
+});
+
+export const importPeopleSchema = z.object({
+  kind: z.enum(["student", "teacher"]),
+  text: z.string().trim().min(1, "Paste the list or choose a CSV file."),
+});
+
+export const runImportSchema = importPeopleSchema.extend({
+  sharedPassword: z
     .string()
-    .min(6, "Default password must be at least 6 characters")
-    .max(128),
+    .min(6, "Password must be at least 6 characters")
+    .max(128)
+    .nullable(),
 });
 
 export const submitBullyingReportSchema = z.object({

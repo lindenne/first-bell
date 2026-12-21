@@ -1,78 +1,50 @@
-export interface ParsedStudentCsvRow {
+export interface TableLine {
   lineNumber: number;
-  username: string;
-  fullName: string;
-  className: string | null;
-  password: string | null;
+  cells: string[];
 }
 
-export interface StudentCsvParseResult {
-  rows: ParsedStudentCsvRow[];
-  errors: string[];
-}
+const DELIMITERS = ["\t", ";", ","];
 
-export const MAX_CSV_IMPORT_ROWS = 200;
+function splitLine(line: string, delimiter: string): string[] {
+  const cells: string[] = [];
+  let cell = "";
+  let isQuoted = false;
 
-export function parseStudentsCsv(rawText: string): StudentCsvParseResult {
-  const rawLines = rawText
-    .replace(/\r\n/g, "\n")
-    .split("\n")
-    .map((line) => line.trim());
+  for (let position = 0; position < line.length; position += 1) {
+    const character = line[position];
 
-  const rows: ParsedStudentCsvRow[] = [];
-  const errors: string[] = [];
-
-  for (let lineIndex = 0; lineIndex < rawLines.length; lineIndex += 1) {
-    const lineText = rawLines[lineIndex];
-    if (!lineText) {
-      continue;
+    if (character === '"') {
+      if (isQuoted && line[position + 1] === '"') {
+        cell += '"';
+        position += 1;
+      } else {
+        isQuoted = !isQuoted;
+      }
+    } else if (character === delimiter && !isQuoted) {
+      cells.push(cell.trim());
+      cell = "";
+    } else {
+      cell += character;
     }
-
-    const lineNumber = lineIndex + 1;
-    // Support both comma and semicolon delimiters since regional Excel exports often use semicolons.
-    const delimiter =
-      lineText.includes(";") && !lineText.includes(",") ? ";" : ",";
-    const columns = lineText
-      .split(delimiter)
-      .map((cell) => cell.trim().replace(/^"|"$/g, ""));
-
-    const firstColumnLower = columns[0]?.toLowerCase() ?? "";
-    if (
-      lineIndex === 0 &&
-      (firstColumnLower === "nis" ||
-        firstColumnLower === "username" ||
-        firstColumnLower === "id")
-    ) {
-      continue;
-    }
-
-    if (rows.length >= MAX_CSV_IMPORT_ROWS) {
-      errors.push(
-        `Import limit is ${MAX_CSV_IMPORT_ROWS} rows per batch. Extra rows were skipped.`,
-      );
-      break;
-    }
-
-    const username = columns[0] ?? "";
-    const fullName = columns[1] ?? "";
-    const className = columns[2] ? columns[2] : null;
-    const password = columns[3] ? columns[3] : null;
-
-    if (username.length < 2 || fullName.length < 2) {
-      errors.push(
-        `Line ${lineNumber}: expected at least "NIS, Full Name" (got "${lineText}").`,
-      );
-      continue;
-    }
-
-    rows.push({
-      lineNumber,
-      username,
-      fullName,
-      className,
-      password,
-    });
   }
 
-  return { rows, errors };
+  return [...cells, cell.trim()];
+}
+
+/**
+ * Reads rows from a CSV file or from cells pasted out of Excel or Sheets. Pasted
+ * cells arrive with tabs, and Indonesian Excel saves CSV with semicolons.
+ */
+export function parseTableText(rawText: string): TableLine[] {
+  const lines = rawText.replace(/^\uFEFF/, "").split(/\r\n|\r|\n/);
+  const firstLine = lines.find((line) => line.trim().length > 0) ?? "";
+  const delimiter =
+    DELIMITERS.find((candidate) => firstLine.includes(candidate)) ?? ",";
+
+  return lines
+    .map((line, lineIndex) => ({
+      lineNumber: lineIndex + 1,
+      cells: splitLine(line, delimiter),
+    }))
+    .filter((line) => line.cells.some((cell) => cell.length > 0));
 }
