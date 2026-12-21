@@ -36,7 +36,7 @@ async function TeacherClassContent({
     <TeacherClassView
       initialTab={initialTab}
       detail={detail}
-      initialAttendance={attendance}
+      attendance={attendance}
       exams={classExams}
     />
   );

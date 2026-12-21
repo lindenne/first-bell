@@ -21,7 +21,7 @@ import {
   createAssignmentAction,
   createPostAction,
 } from "@/features/teacher/actions";
-import type { TeacherClassCardItem } from "@/features/teacher/types";
+import type { TeacherNavigation } from "@/features/teacher/types";
 import { useLocale } from "@/lib/i18n/context";
 import { uploadFiles } from "@/lib/upload-client";
 
@@ -29,7 +29,7 @@ const DEFAULT_MAX_SCORE = "100";
 
 interface PublishDialogProps {
   kind: "material" | "assignment";
-  classes: TeacherClassCardItem[];
+  classes: TeacherNavigation["classes"];
 }
 
 export function PublishDialog({ kind, classes }: PublishDialogProps) {
@@ -48,7 +48,7 @@ export function PublishDialog({ kind, classes }: PublishDialogProps) {
 
       <DialogContent
         title={title}
-        description={copy.publishClassesHint}
+        description={classes.length > 1 ? copy.publishClassesHint : undefined}
         closeLabel={dictionary.common.close}
       >
         <PublishForm
@@ -148,21 +148,23 @@ function PublishForm({ kind, classes, onPublished }: PublishFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="space-y-2">
-        <Label className="block">{copy.publishClassesLabel}</Label>
+      {classes.length > 1 ? (
+        <div className="space-y-2">
+          <Label className="block">{copy.publishClassesLabel}</Label>
 
-        <div className="flex flex-wrap gap-2">
-          {classes.map((taughtClass) => (
-            <SelectChip
-              key={taughtClass.classSubjectId}
-              selected={selectedClassIds.includes(taughtClass.classSubjectId)}
-              onClick={() => toggleClass(taughtClass.classSubjectId)}
-            >
-              {taughtClass.className} {taughtClass.subjectName}
-            </SelectChip>
-          ))}
+          <div className="flex flex-wrap gap-2">
+            {classes.map((taughtClass) => (
+              <SelectChip
+                key={taughtClass.classSubjectId}
+                selected={selectedClassIds.includes(taughtClass.classSubjectId)}
+                onClick={() => toggleClass(taughtClass.classSubjectId)}
+              >
+                {taughtClass.className} {taughtClass.subjectName}
+              </SelectChip>
+            ))}
+          </div>
         </div>
-      </div>
+      ) : null}
 
       <FormField id={`${kind}-title`} label={copy.titleLabel}>
         <Input

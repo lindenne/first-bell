@@ -4,7 +4,7 @@ import { Copy, Headline } from "@/components/foundations";
 import type { TeacherDeskOverview } from "@/features/teacher/types";
 import { formatFullDate, getDayPart } from "@/lib/date";
 import { useLocale } from "@/lib/i18n/context";
-import { PublishDialog } from "./PublishDialog";
+import { PublishDialog } from "../PublishDialog";
 
 interface TeacherGreetingProps {
   overview: TeacherDeskOverview;
