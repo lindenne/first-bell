@@ -1,11 +1,10 @@
-import { and, desc, eq, inArray } from "drizzle-orm";
+import { and, count, desc, eq, inArray, isNull } from "drizzle-orm";
 import { db } from "@/db";
 import {
-  academicYears,
   assignments,
   classSubjects,
   posts,
-  users,
+  submissions,
 } from "@/db/schema";
 import { getAveragePercent } from "@/features/grading/average";
 import { getStaffReportNavSummary } from "@/features/reports/queries";
@@ -16,7 +15,6 @@ import type {
   TeacherAssignmentDetail,
   TeacherClassCardItem,
   TeacherClassDetail,
-  TeacherDeskOverview,
   TeacherNavigation,
   TeacherSubmissionRow,
 } from "./types";
@@ -55,71 +53,43 @@ export async function getTeacherNavigation(): Promise<TeacherNavigation | null> 
   };
 }
 
-export async function getTeacherDeskOverview(
+export async function getTeacherClassCards(
   teacherId: string,
-): Promise<TeacherDeskOverview | null> {
-  const teacherRecord = await db.query.users.findFirst({
-    where: eq(users.id, teacherId),
-  });
-
-  if (!teacherRecord) {
-    return null;
-  }
-
-  const activeYear = await db.query.academicYears.findFirst({
-    where: eq(academicYears.isActive, true),
-  });
-
-  const taughtPairs = await db.query.classSubjects.findMany({
-    where: and(
-      eq(classSubjects.teacherId, teacherId),
-      inArray(classSubjects.classId, activeClassIds()),
-    ),
-    with: {
-      schoolClass: {
-        with: {
-          students: true,
-        },
+): Promise<TeacherClassCardItem[]> {
+  const [taughtPairs, ungradedRows] = await Promise.all([
+    db.query.classSubjects.findMany({
+      where: and(
+        eq(classSubjects.teacherId, teacherId),
+        inArray(classSubjects.classId, activeClassIds()),
+      ),
+      with: {
+        schoolClass: { with: { students: { columns: { studentId: true } } } },
+        subject: true,
       },
-      subject: true,
-      assignments: {
-        orderBy: [desc(assignments.createdAt)],
-        with: {
-          submissions: true,
-        },
-      },
-    },
-  });
+    }),
+    db
+      .select({
+        classSubjectId: assignments.classSubjectId,
+        ungradedCount: count(),
+      })
+      .from(submissions)
+      .innerJoin(assignments, eq(submissions.assignmentId, assignments.id))
+      .innerJoin(classSubjects, eq(assignments.classSubjectId, classSubjects.id))
+      .where(and(eq(classSubjects.teacherId, teacherId), isNull(submissions.score)))
+      .groupBy(assignments.classSubjectId),
+  ]);
 
-  const assignedClasses: TeacherClassCardItem[] = taughtPairs.map((pair) => {
-    let ungradedCount = 0;
+  const ungradedByPair = new Map(
+    ungradedRows.map((row) => [row.classSubjectId, row.ungradedCount]),
+  );
 
-    for (const assignment of pair.assignments) {
-      for (const submission of assignment.submissions) {
-        if (submission.score === null) {
-          ungradedCount += 1;
-        }
-      }
-    }
-
-    return {
-      classSubjectId: pair.id,
-      className: pair.schoolClass.name,
-      gradeLevel: pair.schoolClass.gradeLevel,
-      subjectName: pair.subject.name,
-      subjectCode: pair.subject.code,
-      studentCount: pair.schoolClass.students.length,
-      ungradedCount,
-      latestAssignmentTitle: pair.assignments[0]?.title ?? null,
-    };
-  });
-
-  return {
-    teacherName: teacherRecord.fullName,
-    teacherUsername: teacherRecord.username,
-    academicYearName: activeYear?.name ?? "Active Term",
-    assignedClasses,
-  };
+  return taughtPairs.map((pair) => ({
+    classSubjectId: pair.id,
+    className: pair.schoolClass.name,
+    subjectName: pair.subject.name,
+    studentCount: pair.schoolClass.students.length,
+    ungradedCount: ungradedByPair.get(pair.id) ?? 0,
+  }));
 }
 
 export async function getTeacherClassDetail(

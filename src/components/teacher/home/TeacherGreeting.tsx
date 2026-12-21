@@ -1,22 +1,27 @@
 "use client";
 
 import { Copy, Headline } from "@/components/foundations";
-import type { TeacherDeskOverview } from "@/features/teacher/types";
+import type { TeacherClassCardItem } from "@/features/teacher/types";
 import { formatFullDate, getDayPart } from "@/lib/date";
 import { useLocale } from "@/lib/i18n/context";
 import { PublishDialog } from "../PublishDialog";
 
 interface TeacherGreetingProps {
-  overview: TeacherDeskOverview;
+  teacherName: string;
+  classes: TeacherClassCardItem[];
   now: Date | null;
 }
 
-export function TeacherGreeting({ overview, now }: TeacherGreetingProps) {
+export function TeacherGreeting({
+  teacherName,
+  classes,
+  now,
+}: TeacherGreetingProps) {
   const { locale, dictionary } = useLocale();
   const copy = dictionary.teacher;
 
   // A title such as "Mr." must not end up alone at the end of a line.
-  const teacherName = overview.teacherName.replace(". ", ".\u00a0");
+  const unbrokenName = teacherName.replace(". ", ".\u00a0");
   const greeting = now
     ? copy.greetings[getDayPart(now)]
     : copy.greetings.morning;
@@ -29,17 +34,17 @@ export function TeacherGreeting({ overview, now }: TeacherGreetingProps) {
         }`}
       >
         <Headline as="h1">
-          {greeting}, {teacherName}
+          {greeting}, {unbrokenName}
         </Headline>
 
         <Copy>{now ? formatFullDate(now, locale) : "\u00a0"}</Copy>
       </div>
 
-      {overview.assignedClasses.length > 0 ? (
+      {classes.length > 0 ? (
         <div className="flex flex-wrap gap-3">
-          <PublishDialog kind="material" classes={overview.assignedClasses} />
+          <PublishDialog kind="material" classes={classes} />
 
-          <PublishDialog kind="assignment" classes={overview.assignedClasses} />
+          <PublishDialog kind="assignment" classes={classes} />
         </div>
       ) : null}
     </header>

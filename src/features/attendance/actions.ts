@@ -64,7 +64,11 @@ export async function saveAttendanceSessionAction(input: {
       .map((enrollment) => [enrollment.studentId, enrollment.student]),
   );
 
-  const validEntries = parsed.data.entries.filter((entry) =>
+  // One entry per student, because a single insert cannot write the same row twice.
+  const entryByStudent = new Map(
+    parsed.data.entries.map((entry) => [entry.studentId, entry]),
+  );
+  const validEntries = Array.from(entryByStudent.values()).filter((entry) =>
     enrolledById.has(entry.studentId),
   );
 
@@ -94,26 +98,24 @@ export async function saveAttendanceSessionAction(input: {
       })
       .returning({ id: attendanceSessions.id });
 
-    // Upsert each student row so editing a date updates statuses cleanly without duplicate rows.
-    for (const entry of validEntries) {
-      const sanitizedNote = entry.status === "present" ? null : entry.note;
-
-      await transaction
-        .insert(attendanceRecords)
-        .values({
+    // Upsert so editing a date updates statuses cleanly without duplicate rows.
+    await transaction
+      .insert(attendanceRecords)
+      .values(
+        validEntries.map((entry) => ({
           sessionId: savedSession.id,
           studentId: entry.studentId,
           status: entry.status,
-          note: sanitizedNote,
-        })
-        .onConflictDoUpdate({
-          target: [attendanceRecords.sessionId, attendanceRecords.studentId],
-          set: {
-            status: entry.status,
-            note: sanitizedNote,
-          },
-        });
-    }
+          note: entry.status === "present" ? null : entry.note,
+        })),
+      )
+      .onConflictDoUpdate({
+        target: [attendanceRecords.sessionId, attendanceRecords.studentId],
+        set: {
+          status: sql`excluded.status`,
+          note: sql`excluded.note`,
+        },
+      });
 
     return savedSession.id;
   });
@@ -131,7 +133,9 @@ export async function saveAttendanceSessionAction(input: {
         userId: absentEntry.studentId,
         type: "attendance_absent",
         title: `Marked absent in ${classSubject.subject.name}`,
-        body: `Recorded as absent (Alpa) on ${parsed.data.sessionDate}. Contact your teacher if this was an error.`,
+        body:
+          `Recorded as absent (Alpa) on ${parsed.data.sessionDate}. ` +
+          "Contact your teacher if this was an error.",
         href: "/student",
         dedupeKey: `attendance_absent:${sessionId}:${absentEntry.studentId}`,
       });
@@ -163,7 +167,9 @@ export async function saveAttendanceSessionAction(input: {
             userId: classSubject.schoolClass.homeroomTeacherId,
             type: "attendance_alert",
             title: `Attendance alert: ${studentRecord.fullName}`,
-            body: `${studentRecord.fullName} (${classSubject.schoolClass.name}) has ${monthlyAbsentCount} unexcused absences (Alpa) in ${monthPrefix}.`,
+            body:
+              `${studentRecord.fullName} (${classSubject.schoolClass.name}) has ` +
+              `${monthlyAbsentCount} unexcused absences (Alpa) in ${monthPrefix}.`,
             href: "/teacher",
             dedupeKey: `attendance_alert:${absentEntry.studentId}:${monthPrefix}`,
           });

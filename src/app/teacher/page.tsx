@@ -1,31 +1,23 @@
 import { Suspense } from "react";
-import { EmptyState, RouteLoading } from "@/components/foundations";
+import { RouteLoading } from "@/components/foundations";
 import { TeacherHome } from "@/components/teacher/home/TeacherHome";
 import { getVisibleSchoolAnnouncementsForUser } from "@/features/announcements/queries";
 import { getTeacherWeeklySchedule } from "@/features/schedule/queries";
-import { getTeacherDeskOverview } from "@/features/teacher/queries";
+import { getTeacherClassCards } from "@/features/teacher/queries";
 import { requireRole } from "@/lib/auth";
 
 async function TeacherHomeContent() {
   const teacherUser = await requireRole("teacher");
-  const [overview, announcements, scheduleSlots] = await Promise.all([
-    getTeacherDeskOverview(teacherUser.id),
+  const [classes, announcements, scheduleSlots] = await Promise.all([
+    getTeacherClassCards(teacherUser.id),
     getVisibleSchoolAnnouncementsForUser(teacherUser),
     getTeacherWeeklySchedule(teacherUser.id),
   ]);
 
-  if (!overview) {
-    return (
-      <EmptyState
-        title="Teacher profile unavailable"
-        description="Contact your school administrator for assistance."
-      />
-    );
-  }
-
   return (
     <TeacherHome
-      overview={overview}
+      teacherName={teacherUser.fullName}
+      classes={classes}
       announcements={announcements}
       scheduleSlots={scheduleSlots}
     />

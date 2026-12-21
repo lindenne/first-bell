@@ -7,19 +7,16 @@ export async function getUserNotifications(
   userId: string,
   limit = 25,
 ): Promise<{ items: NotificationItem[]; unreadCount: number }> {
-  const [recentRows, unreadRows] = await Promise.all([
+  const [recentRows, unreadCount] = await Promise.all([
     db.query.notifications.findMany({
       where: eq(notifications.userId, userId),
       orderBy: [desc(notifications.createdAt)],
       limit,
     }),
-    db.query.notifications.findMany({
-      where: and(
-        eq(notifications.userId, userId),
-        eq(notifications.isRead, false),
-      ),
-      columns: { id: true },
-    }),
+    db.$count(
+      notifications,
+      and(eq(notifications.userId, userId), eq(notifications.isRead, false)),
+    ),
   ]);
 
   return {
@@ -32,6 +29,6 @@ export async function getUserNotifications(
       isRead: row.isRead,
       createdAt: row.createdAt.toISOString(),
     })),
-    unreadCount: unreadRows.length,
+    unreadCount,
   };
 }

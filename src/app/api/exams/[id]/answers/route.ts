@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { examAnswers, examAttempts, examQuestions } from "@/db/schema";
@@ -67,38 +67,41 @@ export async function POST(
     validQuestions.map((question) => [question.id, question.type]),
   );
 
-  // Row level upserts prevent concurrent answer taps from overwriting each other.
+  const savedAt = new Date();
+  const rowByQuestion = new Map<string, typeof examAnswers.$inferInsert>();
+
   for (const answerItem of parsed.data.answers) {
     const questionType = questionTypeById.get(answerItem.questionId);
     if (!questionType) {
       continue;
     }
 
-    const selectedOption =
-      questionType === "multiple_choice"
-        ? (answerItem.selectedOption ?? null)
-        : null;
-    const essayText =
-      questionType === "essay" ? (answerItem.essayText ?? "") : null;
+    rowByQuestion.set(answerItem.questionId, {
+      attemptId: attempt.id,
+      questionId: answerItem.questionId,
+      selectedOption:
+        questionType === "multiple_choice"
+          ? (answerItem.selectedOption ?? null)
+          : null,
+      essayText: questionType === "essay" ? (answerItem.essayText ?? "") : null,
+      updatedAt: savedAt,
+    });
+  }
 
+  if (rowByQuestion.size > 0) {
+    // Upserts per question, so quick taps never overwrite answers to other questions.
     await db
       .insert(examAnswers)
-      .values({
-        attemptId: attempt.id,
-        questionId: answerItem.questionId,
-        selectedOption,
-        essayText,
-        updatedAt: new Date(),
-      })
+      .values(Array.from(rowByQuestion.values()))
       .onConflictDoUpdate({
         target: [examAnswers.attemptId, examAnswers.questionId],
         set: {
-          selectedOption,
-          essayText,
-          updatedAt: new Date(),
+          selectedOption: sql`excluded.selected_option`,
+          essayText: sql`excluded.essay_text`,
+          updatedAt: savedAt,
         },
       });
   }
 
-  return NextResponse.json({ ok: true, savedAt: new Date().toISOString() });
+  return NextResponse.json({ ok: true, savedAt: savedAt.toISOString() });
 }

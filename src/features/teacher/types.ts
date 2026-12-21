@@ -3,19 +3,9 @@ import type { AttachmentItem } from "@/components/media/types";
 export interface TeacherClassCardItem {
   classSubjectId: string;
   className: string;
-  gradeLevel: number;
   subjectName: string;
-  subjectCode: string;
   studentCount: number;
   ungradedCount: number;
-  latestAssignmentTitle: string | null;
-}
-
-export interface TeacherDeskOverview {
-  teacherName: string;
-  teacherUsername: string;
-  academicYearName: string;
-  assignedClasses: TeacherClassCardItem[];
 }
 
 export interface TeacherPostItem {
