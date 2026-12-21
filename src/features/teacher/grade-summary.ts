@@ -16,6 +16,12 @@ export function isRowBelowKkm(row: TeacherGradebookRow, kkm: number): boolean {
   return row.averageScore !== null && row.averageScore < kkm;
 }
 
+/** Work a student turned in that has no score yet. */
+export function getWaitingCount(row: TeacherGradebookRow): number {
+  return Object.values(row.cells).filter((cell) => cell.status === "submitted")
+    .length;
+}
+
 export function summarizeGradebook(rows: TeacherGradebookRow[]) {
   const averages = rows
     .map((row) => row.averageScore)

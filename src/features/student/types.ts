@@ -42,7 +42,6 @@ export interface StudentPostItem {
   videoUrl: string | null;
   attachments: AttachmentItem[];
   authorName: string;
-  commentCount: number;
   createdAt: Date;
 }
 

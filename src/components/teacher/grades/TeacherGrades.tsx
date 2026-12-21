@@ -150,7 +150,6 @@ export function TeacherGrades({
         <>
           <div className="hidden sm:block">
             <GradesTable
-              assignments={assignments}
               rows={visibleRows}
               kkm={kkm}
               onOpenStudent={setOpenRow}

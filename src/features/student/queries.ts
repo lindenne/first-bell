@@ -232,9 +232,6 @@ export async function getStudentSubjectDetail(
         with: {
           author: true,
           attachments: true,
-          comments: {
-            columns: { id: true },
-          },
         },
       },
       assignments: {
@@ -296,7 +293,6 @@ export async function getStudentSubjectDetail(
         fileSize: fileRecord.fileSize,
       })),
       authorName: postRecord.author.fullName,
-      commentCount: postRecord.comments.length,
       createdAt: postRecord.createdAt,
     })),
     assignments: pair.assignments.map((assignment) => {

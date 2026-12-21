@@ -1,5 +1,4 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { Button } from "./Button";
 import { Mono, Muted } from "./Typography";
@@ -69,49 +68,19 @@ function getAlignClass(align: CellAlign): string {
   return "text-left";
 }
 
-interface TableCellProps {
-  children: ReactNode;
-  align?: CellAlign;
-  pinned?: boolean;
-}
-
-// The first column stays put while a wide table scrolls beneath it.
-const PINNED_CLASS = "sticky left-0 bg-canvas";
-
 export function TableHeaderCell({
   children,
   align = "left",
-  pinned = false,
-}: TableCellProps) {
+}: {
+  children: ReactNode;
+  align?: CellAlign;
+}) {
   const alignClass = getAlignClass(align);
 
   return (
-    <th
-      className={`px-4 py-3 align-bottom font-medium sm:px-5 ${alignClass} ${
-        pinned ? PINNED_CLASS : ""
-      }`}
-    >
+    <th className={`px-4 py-3 font-medium sm:px-5 ${alignClass}`}>
       {children}
     </th>
-  );
-}
-
-interface TableLinkProps {
-  href: string;
-  title: string;
-  children: ReactNode;
-}
-
-/** Column heading that opens what it names, cut to two lines to keep columns even. */
-export function TableLink({ href, title, children }: TableLinkProps) {
-  return (
-    <Link
-      href={href}
-      title={title}
-      className="ml-auto line-clamp-2 w-24 wrap-break-word underline-offset-4 hover:text-ink-primary hover:underline"
-    >
-      {children}
-    </Link>
   );
 }
 
@@ -126,19 +95,13 @@ export function TableRow({ children }: { children: ReactNode }) {
 export function TableCell({
   children,
   align = "left",
-  pinned = false,
-}: TableCellProps) {
+}: {
+  children: ReactNode;
+  align?: CellAlign;
+}) {
   const alignClass = getAlignClass(align);
 
-  return (
-    <td
-      className={`px-4 py-3.5 sm:px-5 ${alignClass} ${
-        pinned ? PINNED_CLASS : ""
-      }`}
-    >
-      {children}
-    </td>
-  );
+  return <td className={`px-4 py-3.5 sm:px-5 ${alignClass}`}>{children}</td>;
 }
 
 export function TableEmptyRow({

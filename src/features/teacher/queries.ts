@@ -142,9 +142,6 @@ export async function getTeacherClassDetail(
         orderBy: [desc(posts.createdAt)],
         with: {
           attachments: true,
-          comments: {
-            columns: { id: true },
-          },
         },
       },
       assignments: {
@@ -255,7 +252,6 @@ export async function getTeacherClassDetail(
         mimeType: fileRecord.mimeType,
         fileSize: fileRecord.fileSize,
       })),
-      commentCount: postRecord.comments.length,
       createdAt: postRecord.createdAt,
     })),
     assignments: pair.assignments.map((assignment) => {

@@ -254,6 +254,7 @@ export const enDictionary: Dictionary = {
       noAverage: "No grades yet",
       classSummary: "{graded} graded, {waiting} to grade, {missing} not turned in",
       studentSummary: "Average {average}. {graded} of {total} graded.",
+      gradedColumn: "Graded",
       gradedOfTotal: "{graded} of {total} graded",
       toGrade: "To grade",
       notTurnedIn: "Not turned in",

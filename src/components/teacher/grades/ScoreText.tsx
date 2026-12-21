@@ -8,20 +8,18 @@ import { useLocale } from "@/lib/i18n/context";
 interface ScoreTextProps {
   cell: TeacherGradebookCell | undefined;
   kkm: number;
-  verbose?: boolean;
 }
 
-/** A score, or in words why there is none. The grid uses the short form. */
-export function ScoreText({ cell, kkm, verbose = false }: ScoreTextProps) {
+/** A score, or in words why there is none. */
+export function ScoreText({ cell, kkm }: ScoreTextProps) {
   const copy = useLocale().dictionary.teacher.grades;
 
   if (cell?.status === "graded" && cell.score !== null) {
     return (
       <Caption
         tone={isCellBelowKkm(cell, kkm) ? "danger" : "primary"}
-        className="tabular-nums"
       >
-        {verbose ? `${cell.score} / ${cell.maxScore}` : cell.score}
+        {cell.score} / {cell.maxScore}
       </Caption>
     );
   }
@@ -34,9 +32,5 @@ export function ScoreText({ cell, kkm, verbose = false }: ScoreTextProps) {
     );
   }
 
-  return verbose ? (
-    <Caption>{copy.notTurnedIn}</Caption>
-  ) : (
-    <Caption aria-label={copy.notTurnedIn}>–</Caption>
-  );
+  return <Caption>{copy.notTurnedIn}</Caption>;
 }

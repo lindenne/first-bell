@@ -324,7 +324,6 @@ export function StudentSubjectView({
                       <PostCommentsButton
                         postId={post.id}
                         postTitle={post.title}
-                        initialCount={post.commentCount}
                       />
                     </div>
                   </Card>

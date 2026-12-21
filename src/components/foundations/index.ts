@@ -63,7 +63,6 @@ export {
   TableEmptyRow,
   TableHead,
   TableHeaderCell,
-  TableLink,
   TablePagination,
   TableRow,
   TableToolbar,

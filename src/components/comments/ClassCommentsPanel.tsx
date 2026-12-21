@@ -34,7 +34,6 @@ interface ClassCommentsPanelProps {
   assignmentId?: string;
   initialComments?: ClassCommentItem[];
   framed?: boolean;
-  onCountChange?: (nextCount: number) => void;
 }
 
 export function ClassCommentsPanel({
@@ -42,7 +41,6 @@ export function ClassCommentsPanel({
   assignmentId,
   initialComments = [],
   framed = true,
-  onCountChange,
 }: ClassCommentsPanelProps) {
   const { locale, dictionary } = useLocale();
   const copy = dictionary.comments;
@@ -77,11 +75,10 @@ export function ClassCommentsPanel({
         comments: ClassCommentItem[];
       };
       setComments(payload.comments);
-      onCountChange?.(payload.comments.length);
     } catch {
       return;
     }
-  }, [queryParam, onCountChange]);
+  }, [queryParam]);
 
   useEffect(() => {
     const initialTimer = window.setTimeout(() => {
@@ -217,9 +214,7 @@ export function ClassCommentsPanel({
   return (
     <section className="space-y-5">
       {framed ? (
-        <SectionTitle>
-          {copy.heading} {comments.length > 0 ? comments.length : ""}
-        </SectionTitle>
+        <SectionTitle>{copy.heading}</SectionTitle>
       ) : null}
 
       {comments.length === 0 ? (

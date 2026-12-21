@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -13,24 +12,18 @@ import { ClassCommentsPanel } from "./ClassCommentsPanel";
 interface PostCommentsButtonProps {
   postId: string;
   postTitle: string;
-  initialCount: number;
 }
 
 export function PostCommentsButton({
   postId,
   postTitle,
-  initialCount,
 }: PostCommentsButtonProps) {
   const { dictionary } = useLocale();
-  const [isOpen, setIsOpen] = useState(false);
-  const [commentCount, setCommentCount] = useState(initialCount);
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+    <Dialog>
       <DialogTrigger asChild>
-        <TextButton>
-          {dictionary.comments.buttonLabel} {commentCount}
-        </TextButton>
+        <TextButton>{dictionary.comments.buttonLabel}</TextButton>
       </DialogTrigger>
 
       <DialogContent
@@ -39,11 +32,7 @@ export function PostCommentsButton({
         description={dictionary.comments.heading}
         closeLabel={dictionary.common.close}
       >
-        <ClassCommentsPanel
-          postId={postId}
-          framed={false}
-          onCountChange={setCommentCount}
-        />
+        <ClassCommentsPanel postId={postId} framed={false} />
       </DialogContent>
     </Dialog>
   );

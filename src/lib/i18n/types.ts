@@ -236,6 +236,7 @@ export interface Dictionary {
       noAverage: string;
       classSummary: string;
       studentSummary: string;
+      gradedColumn: string;
       gradedOfTotal: string;
       toGrade: string;
       notTurnedIn: string;

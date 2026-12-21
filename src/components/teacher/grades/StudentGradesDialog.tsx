@@ -59,7 +59,6 @@ export function StudentGradesDialog({
 
                 <span className="shrink-0">
                   <ScoreText
-                    verbose
                     cell={row.cells[assignment.assignmentId]}
                     kkm={kkm}
                   />

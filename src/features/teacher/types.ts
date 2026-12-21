@@ -25,7 +25,6 @@ export interface TeacherPostItem {
   content: string;
   videoUrl: string | null;
   attachments: AttachmentItem[];
-  commentCount: number;
   createdAt: Date;
 }
 

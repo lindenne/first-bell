@@ -84,7 +84,6 @@ export function MaterialList({ posts }: MaterialListProps) {
                   <PostCommentsButton
                     postId={post.id}
                     postTitle={post.title}
-                    initialCount={post.commentCount}
                   />
 
                   <TextButton onClick={() => setEditingPost(post)}>

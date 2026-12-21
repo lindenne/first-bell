@@ -253,6 +253,7 @@ export const idDictionary: Dictionary = {
       classSummary:
         "{graded} dinilai, {waiting} perlu dinilai, {missing} belum dikumpulkan",
       studentSummary: "Rata-rata {average}. {graded} dari {total} dinilai.",
+      gradedColumn: "Dinilai",
       gradedOfTotal: "{graded} dari {total} dinilai",
       toGrade: "Perlu dinilai",
       notTurnedIn: "Belum dikumpulkan",
