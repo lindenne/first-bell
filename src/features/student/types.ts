@@ -1,5 +1,9 @@
 import type { AttachmentItem } from "@/components/media/types";
 
+export const STUDENT_TASKS_TABS = ["tasks", "exams"] as const;
+
+export type StudentTasksTab = (typeof STUDENT_TASKS_TABS)[number];
+
 export type StudentAssignmentStatus = "pending" | "submitted" | "graded";
 
 export interface StudentSubjectCardItem {

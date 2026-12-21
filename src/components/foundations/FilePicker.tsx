@@ -43,6 +43,8 @@ export function FilePicker({
         onChange={(event) => {
           const chosenFiles = Array.from(event.target.files ?? []);
           onFilesSelected(chosenFiles);
+          // Lets the same file be picked again after it was removed.
+          event.target.value = "";
         }}
       />
     </FormField>

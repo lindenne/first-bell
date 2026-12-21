@@ -289,90 +289,17 @@ export async function getTeacherExamDetail(
   };
 }
 
-export async function getStudentExamsForSubject(
+async function findStudentExams(
   studentId: string,
-  classSubjectId: string,
+  classSubjectIds: string[],
 ): Promise<StudentExamListItem[]> {
-  if (!isValidUuid(classSubjectId)) {
-    return [];
-  }
-
-  const classSubject = await db.query.classSubjects.findFirst({
-    where: eq(classSubjects.id, classSubjectId),
-    with: { subject: true },
-  });
-
-  if (!classSubject) {
-    return [];
-  }
-
-  const allowed = await canStudentAccessClass(studentId, classSubject.classId);
-  if (!allowed) {
+  if (classSubjectIds.length === 0) {
     return [];
   }
 
   const publishedExams = await db.query.exams.findMany({
     where: and(
-      eq(exams.classSubjectId, classSubject.id),
-      eq(exams.isPublished, true),
-    ),
-    orderBy: [desc(exams.createdAt)],
-    with: {
-      questions: { columns: { id: true } },
-      attempts: {
-        where: eq(examAttempts.studentId, studentId),
-      },
-    },
-  });
-
-  return publishedExams.map((examRecord) => {
-    const attempt = examRecord.attempts[0] ?? null;
-    const status = resolveAttemptStatus(attempt);
-    const canSeeScore =
-      status === "graded" &&
-      (examRecord.showScoreImmediately || attempt?.gradingStatus === "graded");
-
-    return {
-      examId: examRecord.id,
-      classSubjectId: classSubject.id,
-      subjectCode: classSubject.subject.code,
-      subjectName: classSubject.subject.name,
-      title: examRecord.title,
-      durationMinutes: examRecord.durationMinutes,
-      startsAt: examRecord.startsAt ? examRecord.startsAt.toISOString() : null,
-      endsAt: examRecord.endsAt ? examRecord.endsAt.toISOString() : null,
-      questionCount: examRecord.questions.length,
-      status,
-      score: canSeeScore ? (attempt?.score ?? null) : null,
-      showScoreImmediately: examRecord.showScoreImmediately,
-    };
-  });
-}
-
-export async function getStudentActiveExamsForHome(
-  studentId: string,
-): Promise<StudentExamListItem[]> {
-  const enrollment = await db.query.classStudents.findFirst({
-    where: eq(classStudents.studentId, studentId),
-  });
-
-  if (!enrollment) {
-    return [];
-  }
-
-  const subjectPairs = await db.query.classSubjects.findMany({
-    where: eq(classSubjects.classId, enrollment.classId),
-    with: { subject: true },
-  });
-
-  const pairIds = subjectPairs.map((pair) => pair.id);
-  if (pairIds.length === 0) {
-    return [];
-  }
-
-  const publishedExams = await db.query.exams.findMany({
-    where: and(
-      inArray(exams.classSubjectId, pairIds),
+      inArray(exams.classSubjectId, classSubjectIds),
       eq(exams.isPublished, true),
     ),
     orderBy: [desc(exams.createdAt)],
@@ -387,30 +314,72 @@ export async function getStudentActiveExamsForHome(
     },
   });
 
-  return publishedExams
-    .map((examRecord) => {
-      const attempt = examRecord.attempts[0] ?? null;
-      const status = resolveAttemptStatus(attempt);
+  return publishedExams.map((examRecord) => {
+    const attempt = examRecord.attempts[0] ?? null;
+    const status = resolveAttemptStatus(attempt);
 
-      return {
-        examId: examRecord.id,
-        classSubjectId: examRecord.classSubjectId,
-        subjectCode: examRecord.classSubject.subject.code,
-        subjectName: examRecord.classSubject.subject.name,
-        title: examRecord.title,
-        durationMinutes: examRecord.durationMinutes,
-        startsAt: examRecord.startsAt
-          ? examRecord.startsAt.toISOString()
-          : null,
-        endsAt: examRecord.endsAt ? examRecord.endsAt.toISOString() : null,
-        questionCount: examRecord.questions.length,
-        status,
-        score: status === "graded" ? (attempt?.score ?? null) : null,
-        showScoreImmediately: examRecord.showScoreImmediately,
-      };
-    })
-    .filter((item) => item.status !== "graded")
-    .slice(0, 5);
+    return {
+      examId: examRecord.id,
+      classSubjectId: examRecord.classSubjectId,
+      subjectCode: examRecord.classSubject.subject.code,
+      subjectName: examRecord.classSubject.subject.name,
+      title: examRecord.title,
+      durationMinutes: examRecord.durationMinutes,
+      startsAt: examRecord.startsAt ? examRecord.startsAt.toISOString() : null,
+      endsAt: examRecord.endsAt ? examRecord.endsAt.toISOString() : null,
+      questionCount: examRecord.questions.length,
+      status,
+      score: status === "graded" ? (attempt?.score ?? null) : null,
+      showScoreImmediately: examRecord.showScoreImmediately,
+    };
+  });
+}
+
+export async function getStudentExamsForSubject(
+  studentId: string,
+  classSubjectId: string,
+): Promise<StudentExamListItem[]> {
+  if (!isValidUuid(classSubjectId)) {
+    return [];
+  }
+
+  const classSubject = await db.query.classSubjects.findFirst({
+    where: eq(classSubjects.id, classSubjectId),
+  });
+
+  if (!classSubject) {
+    return [];
+  }
+
+  const isAllowed = await canStudentAccessClass(
+    studentId,
+    classSubject.classId,
+  );
+
+  return isAllowed ? findStudentExams(studentId, [classSubject.id]) : [];
+}
+
+/** Every published exam of the student's class, newest first. */
+export async function getStudentExams(
+  studentId: string,
+): Promise<StudentExamListItem[]> {
+  const enrollment = await db.query.classStudents.findFirst({
+    where: eq(classStudents.studentId, studentId),
+  });
+
+  if (!enrollment) {
+    return [];
+  }
+
+  const subjectPairs = await db.query.classSubjects.findMany({
+    where: eq(classSubjects.classId, enrollment.classId),
+    columns: { id: true },
+  });
+
+  return findStudentExams(
+    studentId,
+    subjectPairs.map((pair) => pair.id),
+  );
 }
 
 export async function getStudentExamRunnerData(

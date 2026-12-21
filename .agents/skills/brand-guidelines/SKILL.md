@@ -13,8 +13,8 @@ Design references in Figma:
 
 The landing page, login, teacher area and student area use this brand now, through the
 `data-brand="navy"` scope in `src/styles/tokens.css`. Every teacher page is redesigned, so
-copy its patterns. In the student area only the menu and home are redesigned. Its other
-pages inherit the colors and type until their turn. Admin still uses the orange theme.
+copy its patterns. In the student area the exam, report and account pages are not redesigned yet. They
+inherit the colors and type until their turn. Admin still uses the orange theme.
 
 Students mostly use phones. Design their pages at 390px first, keep the menu at the
 bottom, and give a due date its own column so it is never cut off.

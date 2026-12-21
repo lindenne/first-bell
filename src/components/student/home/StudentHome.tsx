@@ -9,7 +9,7 @@ import type { StudentPersonalAttendanceSummary } from "@/features/attendance/typ
 import type { StudentExamListItem } from "@/features/exams/types";
 import { getTeachingDay } from "@/features/schedule/teaching-day";
 import type { ScheduleSlotItem } from "@/features/schedule/types";
-import { getExamForNow } from "@/features/student/home-tasks";
+import { getExamForNow } from "@/features/student/work";
 import type { StudentClassOverview } from "@/features/student/types";
 import { useClientClock } from "@/lib/use-client-clock";
 import { ExamPanel } from "./ExamPanel";

@@ -260,6 +260,7 @@ export async function updateExamAction(input: {
   revalidatePath(`/teacher/exams/${existingExam.id}`);
   revalidatePath(`/teacher/classes/${existingExam.classSubjectId}`);
   revalidatePath(`/student/subjects/${existingExam.classSubjectId}`);
+  revalidatePath("/student/tasks");
   revalidatePath("/student");
 
   return { ok: true };
@@ -284,6 +285,7 @@ export async function deleteExamAction(examId: string): Promise<ActionResult> {
 
   revalidatePath(`/teacher/classes/${existingExam.classSubjectId}`);
   revalidatePath(`/student/subjects/${existingExam.classSubjectId}`);
+  revalidatePath("/student/tasks");
   revalidatePath("/student");
 
   return { ok: true };
@@ -510,6 +512,7 @@ export async function submitStudentExamAction(
 
   revalidatePath(`/student/exams/${examId}`);
   revalidatePath(`/student/subjects/${attempt.exam.classSubjectId}`);
+  revalidatePath("/student/tasks");
   revalidatePath(`/teacher/exams/${examId}`);
   revalidatePath("/student");
 
@@ -690,6 +693,7 @@ export async function gradeExamEssaysAction(input: {
   revalidatePath(`/teacher/exams/${attempt.examId}`);
   revalidatePath(`/student/exams/${attempt.examId}`);
   revalidatePath(`/student/subjects/${attempt.exam.classSubjectId}`);
+  revalidatePath("/student/tasks");
 
   return { ok: true };
 }

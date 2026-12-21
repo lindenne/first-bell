@@ -13,7 +13,7 @@ export function isTaskLate(task: StudentTaskSummary, now: Date): boolean {
  * What is due next comes first, because it can still be on time. Late work
  * follows, newest first, so old tasks never push today's work off the screen.
  */
-export function sortTasksForHome(
+export function sortTasksByUrgency(
   tasks: StudentTaskSummary[],
   now: Date,
 ): StudentTaskSummary[] {
@@ -60,17 +60,44 @@ export function getExamForNow(
   );
 }
 
-/** Exams worth a line on the home page. Missed and handed in ones are not. */
-export function getListedExams(
+export function isExamUpcoming(exam: StudentExamListItem, now: Date): boolean {
+  return (
+    exam.status === "not_started" &&
+    exam.startsAt !== null &&
+    new Date(exam.startsAt) > now
+  );
+}
+
+export function isExamMissed(exam: StudentExamListItem, now: Date): boolean {
+  return (
+    exam.status === "not_started" &&
+    exam.endsAt !== null &&
+    new Date(exam.endsAt) <= now
+  );
+}
+
+interface ExamGroups {
+  open: StudentExamListItem[];
+  upcoming: StudentExamListItem[];
+  finished: StudentExamListItem[];
+}
+
+/** A locked exam counts as open, because the student still has to finish it. */
+export function groupExams(
   exams: StudentExamListItem[],
   now: Date,
-): StudentExamListItem[] {
-  return exams.filter(
-    (exam) =>
-      exam.status === "locked" ||
-      isExamOpen(exam, now) ||
-      (exam.status === "not_started" &&
-        exam.startsAt !== null &&
-        new Date(exam.startsAt) > now),
+): ExamGroups {
+  const open = exams.filter(
+    (exam) => exam.status === "locked" || isExamOpen(exam, now),
   );
+  const upcoming = exams
+    .filter((exam) => isExamUpcoming(exam, now))
+    .sort((firstExam, secondExam) =>
+      (firstExam.startsAt ?? "").localeCompare(secondExam.startsAt ?? ""),
+    );
+  const finished = exams.filter(
+    (exam) => !open.includes(exam) && !upcoming.includes(exam),
+  );
+
+  return { open, upcoming, finished };
 }

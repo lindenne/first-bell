@@ -4,7 +4,7 @@ import { StudentHome } from "@/components/student/home/StudentHome";
 import { StudentWithoutClass } from "@/components/student/home/StudentWithoutClass";
 import { getVisibleSchoolAnnouncementsForUser } from "@/features/announcements/queries";
 import { getStudentPersonalAttendance } from "@/features/attendance/queries";
-import { getStudentActiveExamsForHome } from "@/features/exams/queries";
+import { getStudentExams } from "@/features/exams/queries";
 import { getStudentWeeklySchedule } from "@/features/schedule/queries";
 import { getStudentClassOverview } from "@/features/student/queries";
 import { requireRole } from "@/lib/auth";
@@ -22,7 +22,7 @@ async function StudentHomeContent() {
     getVisibleSchoolAnnouncementsForUser(studentUser),
     getStudentWeeklySchedule(studentUser.id),
     getStudentPersonalAttendance(studentUser.id),
-    getStudentActiveExamsForHome(studentUser.id),
+    getStudentExams(studentUser.id),
   ]);
 
   if (!overview) {

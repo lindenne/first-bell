@@ -147,6 +147,32 @@ export interface Dictionary {
     admin: string;
   };
   student: {
+    work: {
+      pageTitle: string;
+      filterLabel: string;
+      toDo: string;
+      waiting: string;
+      waitingGrade: string;
+      subjectLabel: string;
+      allSubjects: string;
+      noTasks: string;
+      noneWaiting: string;
+      noneGraded: string;
+      noExams: string;
+      noMaterials: string;
+      examsOpen: string;
+      examsUpcoming: string;
+      examsFinished: string;
+      examDetail: string;
+      missed: string;
+      teacherAndAverage: string;
+      scoreTitle: string;
+      changeHint: string;
+      emptyAnswer: string;
+      fileLimit: string;
+      removeFile: string;
+      sendFailed: string;
+    };
     home: {
       today: string;
       classOnly: string;
@@ -185,14 +211,10 @@ export interface Dictionary {
     navAccount: string;
     materialsTab: string;
     assignmentsTab: string;
-    pendingTab: string;
-    completedTab: string;
     turnIn: string;
     notTurnedIn: string;
     submitted: string;
     graded: string;
-    backToClass: string;
-    dueLabel: string;
     noDueDate: string;
     maxScoreLabel: string;
     yourAnswerLabel: string;
@@ -202,23 +224,14 @@ export interface Dictionary {
     teacherFeedbackLabel: string;
     announcementLabel: string;
     materialLabel: string;
-    tasksPageTitle: string;
-    tasksPageSubtitle: string;
     accountPageTitle: string;
     accountPreferencesTitle: string;
-    emptyTasksTitle: string;
-    emptyTasksDescription: string;
-    emptyMaterialsTitle: string;
-    emptyMaterialsDescription: string;
     yourSubmissionTitle: string;
-    submittedAtLabel: string;
     updateAnswer: string;
-    gradedLockedNote: string;
     searchAssignmentsPlaceholder: string;
     searchMaterialsPlaceholder: string;
     noMatchingAssignments: string;
     noMatchingMaterials: string;
-    overdue: string;
   };
   teacher: {
     assignment: {
@@ -251,7 +264,6 @@ export interface Dictionary {
       empty: string;
       noMatch: string;
       emptyMaterials: string;
-      noMaterialMatch: string;
       emptyStudents: string;
       editTitle: string;
       deleteQuestion: string;
@@ -732,13 +744,10 @@ export interface Dictionary {
     optionLabel: string;
     correctOptionLabel: string;
     pointsLabel: string;
-    noExamsTitle: string;
     noExamsDescription: string;
     noQuestionsDescription: string;
     questionsCountLabel: string;
     pointsUnit: string;
-    statusLocked: string;
-    statusPendingReview: string;
     unlockAction: string;
     gradeEssayAction: string;
     reviewAnswersAction: string;
@@ -750,7 +759,6 @@ export interface Dictionary {
     strictRuleTwo: string;
     strictRuleThree: string;
     startExamAction: string;
-    resumeExamAction: string;
     submitExamAction: string;
     confirmSubmitTitle: string;
     confirmSubmitDescription: string;

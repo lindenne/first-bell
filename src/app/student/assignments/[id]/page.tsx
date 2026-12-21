@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { RouteLoading } from "@/components/foundations";
-import { StudentAssignmentView } from "@/components/student/StudentAssignmentView";
+import { StudentAssignment } from "@/components/student/assignment/StudentAssignment";
 import { getCommentsForTarget } from "@/features/comments/queries";
 import { getStudentAssignmentDetail } from "@/features/student/queries";
 import { requireRole } from "@/lib/auth";
@@ -25,7 +25,7 @@ async function StudentAssignmentContent({
   }
 
   return (
-    <StudentAssignmentView
+    <StudentAssignment
       detail={detail}
       initialComments={initialComments ?? []}
     />

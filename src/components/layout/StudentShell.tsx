@@ -28,7 +28,8 @@ export function StudentShell({ children }: StudentShellProps) {
       label: copy.navTasks,
       isActive:
         pathname.startsWith("/student/tasks") ||
-        pathname.startsWith("/student/assignments"),
+        pathname.startsWith("/student/assignments") ||
+        pathname.startsWith("/student/exams"),
     },
     {
       href: "/student/report",

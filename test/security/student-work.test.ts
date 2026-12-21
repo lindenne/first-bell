@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import type { StudentExamListItem } from "@/features/exams/types";
 import {
   getExamForNow,
-  getListedExams,
-  sortTasksForHome,
-} from "@/features/student/home-tasks";
+  groupExams,
+  sortTasksByUrgency,
+} from "@/features/student/work";
 import type { StudentTaskSummary } from "@/features/student/types";
 
 const NOW = new Date("2026-12-21T08:00:00Z");
@@ -44,9 +44,9 @@ function buildExam(
   };
 }
 
-describe("student home", () => {
+describe("student work", () => {
   it("lists what is due next, then no due date, then late work", () => {
-    const sorted = sortTasksForHome(
+    const sorted = sortTasksByUrgency(
       [
         buildTask("very late", "2026-11-01T00:00:00Z"),
         buildTask("whenever", null),
@@ -75,18 +75,32 @@ describe("student home", () => {
     expect(getExamForNow(exams, NOW)?.title).toBe("running");
   });
 
-  it("hides missed exams and keeps locked and planned ones", () => {
-    const exams = [
-      buildExam("missed", { endsAt: "2026-12-20T00:00:00Z" }),
-      buildExam("handed in", { status: "pending_review" }),
-      buildExam("locked", { status: "locked" }),
-      buildExam("planned", { startsAt: "2026-12-22T00:00:00Z" }),
-    ];
+  it("groups exams by what the student can do with them", () => {
+    const groups = groupExams(
+      [
+        buildExam("missed", { endsAt: "2026-12-20T00:00:00Z" }),
+        buildExam("handed in", { status: "pending_review" }),
+        buildExam("graded", { status: "graded", score: 80 }),
+        buildExam("locked", {
+          status: "locked",
+          endsAt: "2026-12-20T00:00:00Z",
+        }),
+        buildExam("open", { endsAt: "2026-12-22T00:00:00Z" }),
+        buildExam("later", { startsAt: "2026-12-24T00:00:00Z" }),
+        buildExam("sooner", { startsAt: "2026-12-22T00:00:00Z" }),
+      ],
+      NOW,
+    );
 
-    expect(getExamForNow(exams, NOW)).toBeNull();
-    expect(getListedExams(exams, NOW).map((exam) => exam.title)).toEqual([
-      "locked",
-      "planned",
+    expect(groups.open.map((exam) => exam.title)).toEqual(["locked", "open"]);
+    expect(groups.upcoming.map((exam) => exam.title)).toEqual([
+      "sooner",
+      "later",
+    ]);
+    expect(groups.finished.map((exam) => exam.title)).toEqual([
+      "missed",
+      "handed in",
+      "graded",
     ]);
   });
 });

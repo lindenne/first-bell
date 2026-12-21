@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { RouteLoading } from "@/components/foundations";
-import { StudentSubjectView } from "@/components/student/StudentSubjectView";
+import { StudentSubject } from "@/components/student/StudentSubject";
 import { getStudentExamsForSubject } from "@/features/exams/queries";
 import { getStudentSubjectDetail } from "@/features/student/queries";
 import { requireRole } from "@/lib/auth";
@@ -24,7 +24,7 @@ async function StudentSubjectContent({
     notFound();
   }
 
-  return <StudentSubjectView detail={detail} exams={subjectExams} />;
+  return <StudentSubject detail={detail} exams={subjectExams} />;
 }
 
 export default function StudentSubjectPage(
