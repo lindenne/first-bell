@@ -1,9 +1,50 @@
-export interface AdminOverviewStats {
-  activeTermName: string;
-  totalClasses: number;
-  totalSubjects: number;
-  totalTeachers: number;
-  totalStudents: number;
+import type { ScheduleSlotItem } from "@/features/schedule/types";
+
+export interface AdminTodayLesson extends ScheduleSlotItem {
+  hasAttendance: boolean;
+}
+
+export type SetupCheckKind =
+  | "noActiveYear"
+  | "noCounselor"
+  | "noHomeroom"
+  | "noSubjects"
+  | "noStudents"
+  | "inactiveTeacher"
+  | "noTimetable"
+  | "noClass";
+
+export interface SetupCheck {
+  kind: SetupCheckKind;
+  names: string[];
+}
+
+export interface SetupSnapshot {
+  hasActiveYear: boolean;
+  hasCounselor: boolean;
+  studentsWithoutClass: string[];
+  classes: Array<{
+    name: string;
+    hasHomeroomTeacher: boolean;
+    studentCount: number;
+    lessons: Array<{
+      subjectName: string;
+      hasActiveTeacher: boolean;
+      isScheduled: boolean;
+    }>;
+  }>;
+}
+
+export interface AdminHomeData {
+  academicYearName: string | null;
+  todayLessons: AdminTodayLesson[];
+  checks: SetupCheck[];
+  totals: {
+    classes: number;
+    students: number;
+    teachers: number;
+    subjects: number;
+  };
 }
 
 export interface AdminClassRow {

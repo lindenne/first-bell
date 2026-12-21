@@ -1,14 +1,19 @@
 import { Suspense } from "react";
-import { AdminOverviewView } from "@/components/admin/AdminOverviewView";
+import { AdminHome } from "@/components/admin/home/AdminHome";
 import { RouteLoading } from "@/components/foundations";
-import { getAdminOverviewStats } from "@/features/admin/queries";
+import { getAdminHome } from "@/features/admin/home-queries";
+import { getAdminSchoolAnnouncements } from "@/features/announcements/queries";
 import { requireRole } from "@/lib/auth";
 
 async function AdminHomeContent() {
   await requireRole("admin");
-  const stats = await getAdminOverviewStats();
 
-  return <AdminOverviewView stats={stats} />;
+  const [home, announcements] = await Promise.all([
+    getAdminHome(),
+    getAdminSchoolAnnouncements(),
+  ]);
+
+  return <AdminHome home={home} announcements={announcements} />;
 }
 
 export default function AdminHomePage() {

@@ -6,35 +6,9 @@ import type {
   AdminAcademicYearRow,
   AdminClassDetail,
   AdminClassRow,
-  AdminOverviewStats,
   AdminSubjectRow,
   AdminUserRow,
 } from "./types";
-
-export async function getAdminOverviewStats(): Promise<AdminOverviewStats> {
-  const [yearList, classList, subjectList, userList] = await Promise.all([
-    db.query.academicYears.findMany(),
-    db.query.classes.findMany(),
-    db.query.subjects.findMany(),
-    db.query.users.findMany(),
-  ]);
-
-  const activeYear = yearList.find((yearItem) => yearItem.isActive);
-  const totalTeachers = userList.filter(
-    (userItem) => userItem.role === "teacher",
-  ).length;
-  const totalStudents = userList.filter(
-    (userItem) => userItem.role === "student",
-  ).length;
-
-  return {
-    activeTermName: activeYear?.name ?? "None",
-    totalClasses: classList.length,
-    totalSubjects: subjectList.length,
-    totalTeachers,
-    totalStudents,
-  };
-}
 
 export async function getAdminClasses(): Promise<AdminClassRow[]> {
   const [classList, subjectList] = await Promise.all([

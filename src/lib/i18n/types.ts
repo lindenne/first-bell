@@ -361,9 +361,44 @@ export interface Dictionary {
     kkmLabel: string;
   };
   admin: {
+    home: {
+      noYear: string;
+      attendanceLead: string;
+      attendanceTitle: string;
+      noLessonsTitle: string;
+      openAttendance: string;
+      openSchedule: string;
+      missingTitle: string;
+      nothingMissing: string;
+      checksTitle: string;
+      checksDone: string;
+      andMore: string;
+      checks: {
+        noActiveYear: string;
+        noCounselor: string;
+        noHomeroom: string;
+        noSubjects: string;
+        noStudents: string;
+        inactiveTeacher: string;
+        noTimetable: string;
+        noClass: string;
+      };
+      checkHints: {
+        noActiveYear: string;
+        noCounselor: string;
+      };
+      totalsTitle: string;
+      students: string;
+      teachers: string;
+    };
+    nav: {
+      overview: string;
+      setup: string;
+      subjectsHint: string;
+      academicYearsHint: string;
+      schoolHint: string;
+    };
     kicker: string;
-    overviewTitle: string;
-    overviewSubtitle: string;
     academicYears: string;
     schoolSettings: string;
     announcements: string;
@@ -373,10 +408,6 @@ export interface Dictionary {
     subjects: string;
     users: string;
     manage: string;
-    activeTermLabel: string;
-    totalClasses: string;
-    totalSubjects: string;
-    totalTeachers: string;
     totalStudents: string;
     createClass: string;
     addSubject: string;
