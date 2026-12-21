@@ -8,6 +8,7 @@ import {
   submissions,
   users,
 } from "@/db/schema";
+import { activeClassIds } from "@/lib/active-year";
 import { isValidUuid } from "@/lib/access";
 import type {
   StudentAssignmentDetail,
@@ -44,7 +45,10 @@ export async function getStudentClassOverview(
   }
 
   const enrollment = await db.query.classStudents.findFirst({
-    where: eq(classStudents.studentId, studentId),
+    where: and(
+      eq(classStudents.studentId, studentId),
+      inArray(classStudents.classId, activeClassIds()),
+    ),
     with: {
       schoolClass: {
         with: {
@@ -148,7 +152,10 @@ export async function getStudentAllTasks(
   studentId: string,
 ): Promise<StudentTaskSummary[]> {
   const enrollment = await db.query.classStudents.findFirst({
-    where: eq(classStudents.studentId, studentId),
+    where: and(
+      eq(classStudents.studentId, studentId),
+      inArray(classStudents.classId, activeClassIds()),
+    ),
     with: {
       schoolClass: {
         with: {

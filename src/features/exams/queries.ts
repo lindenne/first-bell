@@ -7,6 +7,7 @@ import {
   examQuestions,
   exams,
 } from "@/db/schema";
+import { activeClassIds } from "@/lib/active-year";
 import { canStudentAccessClass, isValidUuid } from "@/lib/access";
 import { getShuffledOptionsForQuestion } from "@/lib/exam-helpers";
 import type {
@@ -364,7 +365,10 @@ export async function getStudentExams(
   studentId: string,
 ): Promise<StudentExamListItem[]> {
   const enrollment = await db.query.classStudents.findFirst({
-    where: eq(classStudents.studentId, studentId),
+    where: and(
+      eq(classStudents.studentId, studentId),
+      inArray(classStudents.classId, activeClassIds()),
+    ),
   });
 
   if (!enrollment) {

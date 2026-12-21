@@ -7,6 +7,7 @@ import {
   reportMessages,
   users,
 } from "@/db/schema";
+import { activeClassIds } from "@/lib/active-year";
 import { canTeacherViewReportRecord, isValidUuid } from "@/lib/access";
 import type { AuthenticatedUser } from "@/lib/auth";
 import type {
@@ -20,7 +21,10 @@ export async function getTrustedTeacherOptions(
 ): Promise<TrustedTeacherOption[]> {
   const [enrollment, activeTeachers] = await Promise.all([
     db.query.classStudents.findFirst({
-      where: eq(classStudents.studentId, studentId),
+      where: and(
+        eq(classStudents.studentId, studentId),
+        inArray(classStudents.classId, activeClassIds()),
+      ),
       with: {
         schoolClass: true,
       },

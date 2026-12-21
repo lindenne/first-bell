@@ -1,4 +1,4 @@
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import {
   academicYears,
@@ -9,6 +9,7 @@ import {
 } from "@/db/schema";
 import { getAveragePercent } from "@/features/grading/average";
 import { getStaffReportNavSummary } from "@/features/reports/queries";
+import { activeClassIds } from "@/lib/active-year";
 import { isValidUuid } from "@/lib/access";
 import { getCurrentUser } from "@/lib/auth";
 import type {
@@ -29,7 +30,10 @@ export async function getTeacherNavigation(): Promise<TeacherNavigation | null> 
 
   const [taughtPairs, reportSummary] = await Promise.all([
     db.query.classSubjects.findMany({
-      where: eq(classSubjects.teacherId, currentUser.id),
+      where: and(
+        eq(classSubjects.teacherId, currentUser.id),
+        inArray(classSubjects.classId, activeClassIds()),
+      ),
       with: { schoolClass: true, subject: true },
     }),
     getStaffReportNavSummary(currentUser),
@@ -67,7 +71,10 @@ export async function getTeacherDeskOverview(
   });
 
   const taughtPairs = await db.query.classSubjects.findMany({
-    where: eq(classSubjects.teacherId, teacherId),
+    where: and(
+      eq(classSubjects.teacherId, teacherId),
+      inArray(classSubjects.classId, activeClassIds()),
+    ),
     with: {
       schoolClass: {
         with: {
