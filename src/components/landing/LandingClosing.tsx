@@ -1,5 +1,5 @@
 import Image from "next/image";
-import wallTexture from "@/assets/landing/wall-shade.jpg";
+import duskPhoto from "@/assets/landing/dusk.jpg";
 import {
   BrandLink,
   ButtonLink,
@@ -17,11 +17,12 @@ export function LandingClosing({ copy, appName }: LandingBrandedProps) {
   return (
     <footer className="relative isolate overflow-hidden bg-brand-shade text-brand-on-navy">
       <Image
-        src={wallTexture}
+        src={duskPhoto}
         alt=""
         fill
+        placeholder="blur"
         sizes="100vw"
-        className="-z-20 object-cover"
+        className="-z-20 object-cover object-center"
       />
 
       <div className="absolute inset-0 -z-10 bg-linear-to-t from-brand-shade via-brand-shade/70 to-brand-shade/30" />

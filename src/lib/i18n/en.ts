@@ -5,7 +5,7 @@ export const enDictionary: Dictionary = {
     actionFailed: "That did not work. Please try again.",
     switchToDark: "Dark mode",
     switchToLight: "Light mode",
-    appName: "School SI",
+    appName: "First Bell",
     lightMode: "Light",
     darkMode: "Dark",
     languageLabel: "Language",
@@ -62,6 +62,13 @@ export const enDictionary: Dictionary = {
     heroTitle: "From the first bell\nto the last grade.",
     heroIntro:
       "Timetables, attendance, assignments and exams for middle school, together in one calm app.",
+    reelTitle: "Inside a real school day.",
+    reelBody: "Attendance, an exam on a phone, and class grades, captured from the actual app.",
+    reelAlt:
+      "Preview of First Bell showing a teacher saving attendance, a student answering an exam question on a phone, and a teacher filtering grades below KKM.",
+    reelStepAttendance: "Mark who is sick and save attendance",
+    reelStepExam: "Answer a timed exam question on a phone",
+    reelStepGrades: "Spot every student below KKM in one tap",
     rolesTitle: "One school day.\nTwo points of view.",
     rolesBody: "Students see what comes next. Teachers see who needs them.",
     studentsTitle: "For students",
@@ -87,7 +94,7 @@ export const enDictionary: Dictionary = {
     reportsLead: "Students can report bullying without giving their name.",
     reportsBody:
       "Their name, student ID and class are never stored. A private code lets them read the counselor's reply.",
-    closingTitle: "Ready before\nthe bell rings.",
+    closingTitle: "Ready for tomorrow's\nfirst bell.",
     preview: {
       now: "Now",
       mathematics: "Mathematics",

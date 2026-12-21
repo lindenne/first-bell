@@ -20,7 +20,7 @@ export function LandingHero({ copy }: LandingSectionProps) {
         <div className="hero-enter space-y-6 [animation-delay:180ms] md:w-88 md:shrink-0">
           <Copy tone="inherit">{copy.heroIntro}</Copy>
 
-          <ButtonLink href="#students" variant="light">
+          <ButtonLink href="#how-it-works" variant="light">
             {copy.seeHow}
           </ButtonLink>
         </div>

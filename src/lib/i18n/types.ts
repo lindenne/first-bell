@@ -53,6 +53,12 @@ export interface Dictionary {
     };
     heroTitle: string;
     heroIntro: string;
+    reelTitle: string;
+    reelBody: string;
+    reelAlt: string;
+    reelStepAttendance: string;
+    reelStepExam: string;
+    reelStepGrades: string;
     rolesTitle: string;
     rolesBody: string;
     studentsTitle: string;

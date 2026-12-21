@@ -5,7 +5,7 @@ export const idDictionary: Dictionary = {
     actionFailed: "Belum berhasil. Silakan coba lagi.",
     switchToDark: "Mode gelap",
     switchToLight: "Mode terang",
-    appName: "School SI",
+    appName: "First Bell",
     lightMode: "Terang",
     darkMode: "Gelap",
     languageLabel: "Bahasa",
@@ -62,6 +62,13 @@ export const idDictionary: Dictionary = {
     heroTitle: "Dari bel pertama\nsampai nilai terakhir.",
     heroIntro:
       "Jadwal, kehadiran, tugas, dan ujian untuk SMP, bersama dalam satu aplikasi yang tenang.",
+    reelTitle: "Di dalam satu hari sekolah.",
+    reelBody: "Absensi, ujian lewat ponsel, dan rekap nilai, direkam langsung dari aplikasinya.",
+    reelAlt:
+      "Cuplikan First Bell menampilkan guru menyimpan absensi, siswa menjawab soal ujian di ponsel, dan guru menyaring nilai di bawah KKM.",
+    reelStepAttendance: "Tandai siswa yang sakit lalu simpan absensi",
+    reelStepExam: "Jawab soal ujian berwaktu langsung dari ponsel",
+    reelStepGrades: "Lihat siswa di bawah KKM dalam satu ketukan",
     rolesTitle: "Satu hari sekolah.\nDua sudut pandang.",
     rolesBody: "Siswa melihat apa yang berikutnya. Guru melihat siapa yang membutuhkan mereka.",
     studentsTitle: "Untuk siswa",
@@ -89,7 +96,7 @@ export const idDictionary: Dictionary = {
     reportsLead: "Siswa bisa melaporkan perundungan tanpa menyebutkan nama.",
     reportsBody:
       "Nama, NIS, dan kelas tidak pernah disimpan. Kode pribadi memungkinkan mereka membaca balasan konselor.",
-    closingTitle: "Siap sebelum\nbel berbunyi.",
+    closingTitle: "Siap untuk bel\npertama besok.",
     preview: {
       now: "Sekarang",
       mathematics: "Matematika",

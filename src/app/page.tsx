@@ -12,12 +12,13 @@ async function HomeContent(): Promise<ReactNode> {
     redirect(getRoleHomePath(currentUser.role));
   }
 
-  const { dictionary } = await getServerI18n();
+  const { locale, dictionary } = await getServerI18n();
 
   return (
     <LandingPage
       copy={dictionary.landing}
       appName={dictionary.common.appName}
+      locale={locale}
     />
   );
 }
