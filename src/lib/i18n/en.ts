@@ -21,6 +21,11 @@ export const enDictionary: Dictionary = {
     download: "Download",
     openOriginal: "Open original",
     openVideo: "Open video",
+    notFound: {
+      title: "Page not found",
+      body: "The link is wrong, or this page has been removed.",
+      goHome: "Go to the home page",
+    },
   },
   landing: {
     navStudents: "Students",
@@ -675,7 +680,7 @@ export const enDictionary: Dictionary = {
       chooseCategory: "Choose what happened",
       pledgeMissing: "Please tick that your report is true.",
       evidenceHint:
-        "Your name is not saved, but the file name can be seen. Do not use a file with your name in it.",
+        "We remove the file name and hidden details such as location from photos. Check that the picture does not show your name. A PDF can still hold your name, so a photo is safer.",
       submitLimit:
         "You can send 2 reports a day. To add something, open the report you already sent.",
       sentBody:

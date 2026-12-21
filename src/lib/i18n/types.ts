@@ -31,6 +31,11 @@ export interface Dictionary {
     download: string;
     openOriginal: string;
     openVideo: string;
+    notFound: {
+      title: string;
+      body: string;
+      goHome: string;
+    };
   };
   landing: {
     navStudents: string;

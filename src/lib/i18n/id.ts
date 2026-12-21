@@ -21,6 +21,11 @@ export const idDictionary: Dictionary = {
     download: "Unduh",
     openOriginal: "Buka asli",
     openVideo: "Buka video",
+    notFound: {
+      title: "Halaman tidak ditemukan",
+      body: "Link-nya salah, atau halaman ini sudah dihapus.",
+      goHome: "Ke halaman utama",
+    },
   },
   landing: {
     navStudents: "Siswa",
@@ -681,7 +686,7 @@ export const idDictionary: Dictionary = {
       chooseCategory: "Pilih jenis kejadian",
       pledgeMissing: "Centang dulu bahwa laporanmu benar.",
       evidenceHint:
-        "Namamu tidak disimpan, tapi nama file bisa terlihat. Jangan pakai file yang ada namamu.",
+        "Nama file dan info tersembunyi di foto, seperti lokasi, akan dihapus. Pastikan namamu tidak terlihat di gambar. PDF masih bisa menyimpan namamu, jadi lebih aman pakai foto.",
       submitLimit:
         "Kamu bisa mengirim 2 laporan sehari. Untuk menambah cerita, buka laporan yang sudah dikirim.",
       sentBody:
