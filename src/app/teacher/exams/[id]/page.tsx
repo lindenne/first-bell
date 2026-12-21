@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { RouteLoading } from "@/components/foundations";
-import { TeacherExamDetailView } from "@/components/teacher/TeacherExamDetailView";
+import { TeacherExam } from "@/components/teacher/exams/TeacherExam";
 import { getTeacherExamDetail } from "@/features/exams/queries";
 import { requireRole } from "@/lib/auth";
 
@@ -20,7 +20,7 @@ async function TeacherExamContent({
     notFound();
   }
 
-  return <TeacherExamDetailView initialDetail={detail} />;
+  return <TeacherExam initialDetail={detail} />;
 }
 
 export default function TeacherExamPage(props: {

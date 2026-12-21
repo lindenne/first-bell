@@ -19,9 +19,9 @@ import { TeacherAttendance } from "./attendance/TeacherAttendance";
 import { AssignmentList } from "./classwork/AssignmentList";
 import { MaterialList } from "./classwork/MaterialList";
 import { StudentList } from "./classwork/StudentList";
+import { ExamList } from "./exams/ExamList";
 import { TeacherGrades } from "./grades/TeacherGrades";
 import { PublishDialog } from "./PublishDialog";
-import { TeacherExamsTab } from "./TeacherExamsTab";
 
 interface TeacherClassViewProps {
   detail: TeacherClassDetail;
@@ -115,7 +115,7 @@ export function TeacherClassView({
         </TabsContent>
 
         <TabsContent value="exams" className="pt-4">
-          <TeacherExamsTab
+          <ExamList
             classSubjectId={detail.classSubjectId}
             exams={exams}
           />

@@ -2,6 +2,16 @@ export type ExamQuestionType = "multiple_choice" | "essay";
 export type ExamOptionLetter = "A" | "B" | "C" | "D";
 export type ExamGradingStatus = "in_progress" | "pending_review" | "graded";
 
+export interface ExamSettings {
+  title: string;
+  description: string;
+  durationMinutes: number;
+  startsAt: string | null;
+  endsAt: string | null;
+  shuffleQuestions: boolean;
+  showScoreImmediately: boolean;
+}
+
 export interface ExamSummaryItem {
   examId: string;
   classSubjectId: string;
