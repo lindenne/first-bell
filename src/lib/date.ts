@@ -1,0 +1,54 @@
+import type { Locale } from "./i18n/types";
+
+export function formatShortDateTime(
+  dateValue: Date | string | null,
+  locale: Locale,
+): string | null {
+  if (!dateValue) {
+    return null;
+  }
+
+  const parsedDate =
+    typeof dateValue === "string" ? new Date(dateValue) : dateValue;
+  const intlLocale = locale === "id" ? "id-ID" : "en-US";
+
+  return new Intl.DateTimeFormat(intlLocale, {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(parsedDate);
+}
+
+export function formatIsoDateLabel(isoDate: string, locale: Locale): string {
+  const parts = isoDate.split("-").map((segment) => Number.parseInt(segment, 10));
+  if (parts.length !== 3 || parts.some((part) => Number.isNaN(part))) {
+    return isoDate;
+  }
+
+  const utcDate = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+  const intlLocale = locale === "id" ? "id-ID" : "en-US";
+
+  return new Intl.DateTimeFormat(intlLocale, {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  }).format(utcDate);
+}
+
+export function formatMonthLabel(monthKey: string, locale: Locale): string {
+  const parts = monthKey.split("-").map((segment) => Number.parseInt(segment, 10));
+  if (parts.length !== 2 || parts.some((part) => Number.isNaN(part))) {
+    return monthKey;
+  }
+
+  const utcDate = new Date(Date.UTC(parts[0], parts[1] - 1, 1));
+  const intlLocale = locale === "id" ? "id-ID" : "en-US";
+
+  return new Intl.DateTimeFormat(intlLocale, {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(utcDate);
+}
