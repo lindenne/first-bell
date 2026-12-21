@@ -7,6 +7,7 @@ import {
   classSubjects,
   examAnswers,
   examAttempts,
+  examQuestions,
   exams,
   subjects,
   users,
@@ -40,27 +41,52 @@ describe("PostgreSQL 17 exam concurrency, locking, and privacy", () => {
     });
     expect(math7A).toBeDefined();
 
-    const seededExam = await db.query.exams.findFirst({
-      where: eq(exams.classSubjectId, math7A!.id),
-      with: { questions: true },
-    });
-    expect(seededExam).toBeDefined();
-    expect(seededExam!.questions.length).toBeGreaterThanOrEqual(4);
-
-    // Unenrolled 7B student cannot access 7A exam.
-    const nadiaData = await getStudentExamRunnerData(
-      nadiaUser!.id,
-      seededExam!.id,
-    );
-    expect(nadiaData).toBeNull();
-
-    let createdAttemptId: string | null = null;
+    // A throwaway exam, so this never touches answers somebody really gave.
+    const [ownExam] = await db
+      .insert(exams)
+      .values({
+        classSubjectId: math7A!.id,
+        authorId: math7A!.teacherId,
+        title: "Integration test exam",
+        isPublished: true,
+      })
+      .returning();
 
     try {
+      const choices = { optionA: "1", optionB: "2", optionC: "3", optionD: "4" };
+      const questions = await db
+        .insert(examQuestions)
+        .values([
+          ...["A", "B", "C"].map((correctOption, orderIndex) => ({
+            examId: ownExam.id,
+            orderIndex,
+            type: "multiple_choice" as const,
+            prompt: `Question ${orderIndex + 1}`,
+            ...choices,
+            correctOption,
+            points: 25,
+          })),
+          {
+            examId: ownExam.id,
+            orderIndex: 3,
+            type: "essay" as const,
+            prompt: "Explain your steps.",
+            points: 25,
+          },
+        ])
+        .returning();
+
+      // Unenrolled 7B student cannot access 7A exam.
+      const nadiaData = await getStudentExamRunnerData(
+        nadiaUser!.id,
+        ownExam.id,
+      );
+      expect(nadiaData).toBeNull();
+
       const now = new Date();
       const expiresAt = new Date(now.getTime() + 30 * 60 * 1000);
       const orderJson = JSON.stringify(
-        seededExam!.questions.map((question) => question.id),
+        questions.map((question) => question.id),
       );
 
       // 5 simultaneous start attempts must yield exactly 1 canonical row.
@@ -69,7 +95,7 @@ describe("PostgreSQL 17 exam concurrency, locking, and privacy", () => {
           db
             .insert(examAttempts)
             .values({
-              examId: seededExam!.id,
+              examId: ownExam.id,
               studentId: bimaUser!.id,
               questionOrderJson: orderJson,
               startedAt: now,
@@ -83,31 +109,29 @@ describe("PostgreSQL 17 exam concurrency, locking, and privacy", () => {
 
       const attemptRows = await db.query.examAttempts.findMany({
         where: and(
-          eq(examAttempts.examId, seededExam!.id),
+          eq(examAttempts.examId, ownExam.id),
           eq(examAttempts.studentId, bimaUser!.id),
         ),
       });
       expect(attemptRows).toHaveLength(1);
-      createdAttemptId = attemptRows[0].id;
+      const createdAttemptId = attemptRows[0].id;
 
       // Active student payload must never leak correctOption.
       const activeRunner = await getStudentExamRunnerData(
         bimaUser!.id,
-        seededExam!.id,
+        ownExam.id,
       );
       expect(activeRunner).not.toBeNull();
-      expect(activeRunner!.questions).toHaveLength(
-        seededExam!.questions.length,
-      );
+      expect(activeRunner!.questions).toHaveLength(questions.length);
       expect(JSON.stringify(activeRunner)).not.toContain("correctOption");
 
       // Concurrent row level answer upserts preserve every question without races.
       await Promise.all(
-        seededExam!.questions.map((question) =>
+        questions.map((question) =>
           db
             .insert(examAnswers)
             .values({
-              attemptId: createdAttemptId!,
+              attemptId: createdAttemptId,
               questionId: question.id,
               selectedOption:
                 question.type === "multiple_choice"
@@ -138,7 +162,7 @@ describe("PostgreSQL 17 exam concurrency, locking, and privacy", () => {
 
       const lockedRunner = await getStudentExamRunnerData(
         bimaUser!.id,
-        seededExam!.id,
+        ownExam.id,
       );
       expect(lockedRunner?.attempt?.isLocked).toBe(true);
       expect(lockedRunner?.questions).toHaveLength(0);
@@ -163,11 +187,7 @@ describe("PostgreSQL 17 exam concurrency, locking, and privacy", () => {
       expect(savedAttempt?.maxPoints).toBe(100);
       expect(savedAttempt?.gradingStatus).toBe("pending_review");
     } finally {
-      if (createdAttemptId) {
-        await db
-          .delete(examAttempts)
-          .where(eq(examAttempts.id, createdAttemptId));
-      }
+      await db.delete(exams).where(eq(exams.id, ownExam.id));
     }
   });
 });

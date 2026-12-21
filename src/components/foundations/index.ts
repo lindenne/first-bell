@@ -25,7 +25,8 @@ export {
   type StatusPillOption,
 } from "./FilterBar";
 export { FilterRow } from "./FilterRow";
-export { Checkbox, FormField, FormMessage, Input, Textarea } from "./Input";
+export { FormMessage } from "./FormMessage";
+export { Checkbox, FormField, Input, Textarea } from "./Input";
 export {
   ActionCue,
   ActionLink,

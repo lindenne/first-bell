@@ -285,7 +285,7 @@ export function BrandLink({ href, children, className = "" }: BrandLinkProps) {
   return (
     <Link
       href={href}
-      className={`flex shrink-0 items-center gap-3 ${className}`}
+      className={`flex items-center gap-3 ${className}`}
     >
       {children}
     </Link>

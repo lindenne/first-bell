@@ -3,7 +3,6 @@ import type {
   ReactNode,
   TextareaHTMLAttributes,
 } from "react";
-import { InsetPanel } from "./Surface";
 import { Body, Label, Muted } from "./Typography";
 
 const SHARED_INPUT_CLASS =
@@ -105,26 +104,5 @@ export function FormField({
 
       {!error && hint ? <Muted className="text-xs">{hint}</Muted> : null}
     </div>
-  );
-}
-
-interface FormMessageProps {
-  tone: "error" | "success";
-  children: ReactNode;
-  className?: string;
-}
-
-export function FormMessage({
-  tone,
-  children,
-  className = "",
-}: FormMessageProps) {
-  const toneClass =
-    tone === "error" ? "text-accent-danger" : "text-accent-green-ink";
-
-  return (
-    <InsetPanel className={className}>
-      <Body className={`text-xs ${toneClass}`}>{children}</Body>
-    </InsetPanel>
   );
 }
