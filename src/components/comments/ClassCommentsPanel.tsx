@@ -1,6 +1,5 @@
 "use client";
 
-import { MessageSquare, Pencil, Trash2 } from "lucide-react";
 import {
   useCallback,
   useEffect,
@@ -10,16 +9,13 @@ import {
   type SubmitEvent,
 } from "react";
 import {
-  Badge,
-  Body,
   Button,
-  Card,
-  Divider,
-  FormMessage,
-  InsetPanel,
-  Mono,
-  Muted,
+  Caption,
+  ConfirmButton,
+  Copy,
+  Notice,
   SectionTitle,
+  TextButton,
   Textarea,
 } from "@/components/foundations";
 import {
@@ -120,7 +116,7 @@ export function ClassCommentsPanel({
       });
 
       if (!result.ok) {
-        setErrorMessage(result.error ?? "Failed to send comment.");
+        setErrorMessage(result.error ?? copy.actionFailed);
 
         return;
       }
@@ -149,7 +145,7 @@ export function ClassCommentsPanel({
       });
 
       if (!result.ok) {
-        setErrorMessage(result.error ?? "Failed to update comment.");
+        setErrorMessage(result.error ?? copy.actionFailed);
 
         return;
       }
@@ -204,7 +200,7 @@ export function ClassCommentsPanel({
     startTransition(async () => {
       const result = await deleteClassCommentAction(commentId);
       if (!result.ok) {
-        setErrorMessage(result.error ?? "Failed to delete comment.");
+        setErrorMessage(result.error ?? copy.actionFailed);
 
         return;
       }
@@ -218,145 +214,118 @@ export function ClassCommentsPanel({
     });
   }
 
-  const innerContent = (
-    <div className="space-y-4">
+  return (
+    <section className="space-y-5">
       {framed ? (
-        <div className="flex items-center gap-2">
-          <MessageSquare className="h-4 w-4 text-accent-blue" />
-
-          <SectionTitle size="sm">
-            {copy.heading} ({comments.length})
-          </SectionTitle>
-        </div>
+        <SectionTitle>
+          {copy.heading} {comments.length > 0 ? comments.length : ""}
+        </SectionTitle>
       ) : null}
 
       {comments.length === 0 ? (
-        <Muted size="sm">{copy.emptyText}</Muted>
+        <Notice>{copy.emptyText}</Notice>
       ) : (
-        <div
-          className={`space-y-2.5 ${framed ? "" : "max-h-[45vh] overflow-y-auto pr-1"}`}
-        >
-          {comments.map((commentItem) => {
-            const isCurrentlyEditing = editingId === commentItem.id;
+        <ul className="divide-y divide-border-default border-y border-border-default">
+          {comments.map((comment) => (
+            <li key={comment.id} className="space-y-1.5 py-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <Caption tone="primary" emphasis>
+                  {comment.authorName}
+                  {comment.authorRole === "teacher"
+                    ? `, ${dictionary.roles.teacher}`
+                    : ""}
+                </Caption>
 
-            return (
-              <InsetPanel key={commentItem.id} className="space-y-1.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <Body size="sm" className="font-medium">
-                      {commentItem.authorName}
-                    </Body>
+                <Caption>
+                  {formatShortDateTime(comment.createdAt, locale)}
+                  {comment.isEdited ? `, ${copy.editedLabel}` : ""}
+                </Caption>
+              </div>
 
-                    {commentItem.authorRole === "teacher" ? (
-                      <Badge tone="blue">{dictionary.roles.teacher}</Badge>
-                    ) : null}
+              {editingId === comment.id ? (
+                <form onSubmit={handleSaveEdit} className="space-y-3 pt-1">
+                  <Textarea
+                    rows={2}
+                    required
+                    maxLength={1000}
+                    aria-label={dictionary.teacher.editPost}
+                    value={editDraft}
+                    onChange={(event) => setEditDraft(event.target.value)}
+                    onKeyDown={(event) =>
+                      handleTextareaKeyDown(
+                        event,
+                        editDraft,
+                        setEditDraft,
+                        submitEditedComment,
+                      )
+                    }
+                  />
 
-                    <Mono>
-                      {formatShortDateTime(commentItem.createdAt, locale)}
-                    </Mono>
+                  <div className="flex items-center justify-end gap-5">
+                    <TextButton
+                      onClick={() => {
+                        setEditingId(null);
+                        setEditDraft("");
+                      }}
+                    >
+                      {dictionary.common.cancel}
+                    </TextButton>
 
-                    {commentItem.isEdited ? (
-                      <Muted size="sm">({copy.editedLabel})</Muted>
-                    ) : null}
+                    <Button type="submit" size="sm" disabled={isPending}>
+                      {dictionary.common.save}
+                    </Button>
                   </div>
+                </form>
+              ) : (
+                <Copy
+                  tone="primary"
+                  className="whitespace-pre-wrap wrap-break-word"
+                >
+                  {comment.content}
+                </Copy>
+              )}
 
-                  {!isCurrentlyEditing &&
-                  (commentItem.canEdit || commentItem.canDelete) ? (
-                    <div className="flex items-center gap-1">
-                      {commentItem.canEdit ? (
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          disabled={isPending}
-                          aria-label={dictionary.teacher.editPost}
-                          onClick={() => {
-                            setEditingId(commentItem.id);
-                            setEditDraft(commentItem.content);
-                            setErrorMessage(null);
-                          }}
-                        >
-                          <Pencil className="h-3.5 w-3.5" />
-                        </Button>
-                      ) : null}
+              {editingId !== comment.id &&
+              (comment.canEdit || comment.canDelete) ? (
+                <div className="flex flex-wrap items-center gap-5 pt-1 text-ink-secondary">
+                  {comment.canEdit ? (
+                    <TextButton
+                      disabled={isPending}
+                      onClick={() => {
+                        setEditingId(comment.id);
+                        setEditDraft(comment.content);
+                        setErrorMessage(null);
+                      }}
+                    >
+                      {dictionary.teacher.editPost}
+                    </TextButton>
+                  ) : null}
 
-                      {commentItem.canDelete ? (
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          disabled={isPending}
-                          aria-label={dictionary.teacher.deletePost}
-                          onClick={() => handleDelete(commentItem.id)}
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </Button>
-                      ) : null}
-                    </div>
+                  {comment.canDelete ? (
+                    <ConfirmButton
+                      label={dictionary.teacher.deletePost}
+                      question={copy.deleteQuestion}
+                      confirmLabel={dictionary.teacher.deletePost}
+                      cancelLabel={dictionary.common.cancel}
+                      disabled={isPending}
+                      onConfirm={() => handleDelete(comment.id)}
+                    />
                   ) : null}
                 </div>
-
-                {isCurrentlyEditing ? (
-                  <form onSubmit={handleSaveEdit} className="space-y-2 pt-1">
-                    <Textarea
-                      rows={2}
-                      required
-                      maxLength={1000}
-                      value={editDraft}
-                      onChange={(event) => setEditDraft(event.target.value)}
-                      onKeyDown={(event) =>
-                        handleTextareaKeyDown(
-                          event,
-                          editDraft,
-                          setEditDraft,
-                          submitEditedComment,
-                        )
-                      }
-                    />
-
-                    <div className="flex justify-end gap-2">
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant="secondary"
-                        onClick={() => {
-                          setEditingId(null);
-                          setEditDraft("");
-                        }}
-                      >
-                        {dictionary.common.cancel}
-                      </Button>
-
-                      <Button
-                        type="submit"
-                        size="sm"
-                        variant="accent"
-                        disabled={isPending}
-                      >
-                        {dictionary.common.save}
-                      </Button>
-                    </div>
-                  </form>
-                ) : (
-                  <Body size="sm" className="whitespace-pre-wrap">
-                    {commentItem.content}
-                  </Body>
-                )}
-              </InsetPanel>
-            );
-          })}
-        </div>
+              ) : null}
+            </li>
+          ))}
+        </ul>
       )}
 
-      {errorMessage ? (
-        <FormMessage tone="error">{errorMessage}</FormMessage>
-      ) : null}
+      {errorMessage ? <Notice tone="danger">{errorMessage}</Notice> : null}
 
-      <Divider />
-
-      <form onSubmit={handleSendComment} className="space-y-2.5">
+      <form onSubmit={handleSendComment} className="space-y-3">
         <Textarea
           rows={2}
           required
           maxLength={1000}
+          aria-label={copy.placeholder}
           value={draftText}
           onChange={(event) => setDraftText(event.target.value)}
           onKeyDown={(event) =>
@@ -370,15 +339,12 @@ export function ClassCommentsPanel({
           placeholder={copy.placeholder}
         />
 
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <Muted size="sm" className="hidden sm:inline">
-            {copy.shortcutHint}
-          </Muted>
+        <div className="flex items-center justify-between gap-4">
+          <Caption className="hidden sm:inline">{copy.shortcutHint}</Caption>
 
           <Button
             type="submit"
-            size="sm"
-            variant="accent"
+            variant="secondary"
             disabled={isPending || draftText.trim().length === 0}
             className="ml-auto"
           >
@@ -386,12 +352,6 @@ export function ClassCommentsPanel({
           </Button>
         </div>
       </form>
-    </div>
+    </section>
   );
-
-  if (!framed) {
-    return innerContent;
-  }
-
-  return <Card>{innerContent}</Card>;
 }

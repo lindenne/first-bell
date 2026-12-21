@@ -1,12 +1,11 @@
 "use client";
 
-import { MessageSquare } from "lucide-react";
 import { useState } from "react";
 import {
-  Button,
   Dialog,
   DialogContent,
   DialogTrigger,
+  TextButton,
 } from "@/components/foundations";
 import { useLocale } from "@/lib/i18n/context";
 import { ClassCommentsPanel } from "./ClassCommentsPanel";
@@ -29,17 +28,15 @@ export function PostCommentsButton({
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button size="sm" variant="ghost">
-          <MessageSquare className="h-3.5 w-3.5" />
-          <span>
-            {dictionary.comments.buttonLabel} ({commentCount})
-          </span>
-        </Button>
+        <TextButton>
+          {dictionary.comments.buttonLabel} {commentCount}
+        </TextButton>
       </DialogTrigger>
 
       <DialogContent
         size="lg"
-        title={`${dictionary.comments.heading} · ${postTitle}`}
+        title={postTitle}
+        description={dictionary.comments.heading}
         closeLabel={dictionary.common.close}
       >
         <ClassCommentsPanel

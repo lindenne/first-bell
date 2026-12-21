@@ -92,3 +92,16 @@ export function formatMonthLabel(monthKey: string, locale: Locale): string {
     timeZone: "UTC",
   }).format(utcDate);
 }
+
+/** Value for a date and time field, in the time zone of the person using it. */
+export function formatDateTimeInput(dateValue: Date | string | null): string {
+  if (!dateValue) {
+    return "";
+  }
+
+  const parsedDate = new Date(dateValue);
+  const localTime =
+    parsedDate.getTime() - parsedDate.getTimezoneOffset() * 60_000;
+
+  return new Date(localTime).toISOString().slice(0, 16);
+}

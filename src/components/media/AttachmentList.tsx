@@ -1,24 +1,13 @@
 "use client";
 
-import {
-  Download,
-  ExternalLink,
-  FileText,
-  Image as ImageIcon,
-  Maximize2,
-  Paperclip,
-} from "lucide-react";
 import { useState } from "react";
 import {
-  ActionLink,
-  Badge,
-  Button,
-  CardTitle,
+  Caption,
   Dialog,
   DialogContent,
-  DialogTrigger,
-  InsetPanel,
-  Mono,
+  FileLink,
+  ImageButton,
+  TextButton,
 } from "@/components/foundations";
 import { useLocale } from "@/lib/i18n/context";
 import type { AttachmentItem } from "./types";
@@ -70,7 +59,10 @@ export function AttachmentList({
   reportCode,
 }: AttachmentListProps) {
   const { dictionary } = useLocale();
-  const [lightboxId, setLightboxId] = useState<string | null>(null);
+  const [openImage, setOpenImage] = useState<{
+    attachment: AttachmentItem;
+    previewHref: string;
+  } | null>(null);
 
   if (attachments.length === 0) {
     return null;
@@ -81,119 +73,98 @@ export function AttachmentList({
     : "";
 
   return (
-    <div className="space-y-2.5">
+    <ul className="divide-y divide-border-default border-y border-border-default">
       {attachments.map((attachment) => {
         const isImage = attachment.mimeType.startsWith("image/");
         const isPdf = attachment.mimeType === "application/pdf";
-        const IconComponent = isImage
-          ? ImageIcon
-          : isPdf
-            ? FileText
-            : Paperclip;
-        const previewHref = reportCodeParam
-          ? `/api/files/${attachment.id}?inline=1&${reportCodeParam}`
-          : `/api/files/${attachment.id}?inline=1`;
+        const fileHref = `/api/files/${attachment.id}`;
+        const previewHref = `${fileHref}?inline=1${
+          reportCodeParam ? `&${reportCodeParam}` : ""
+        }`;
         const downloadHref = reportCodeParam
-          ? `/api/files/${attachment.id}?${reportCodeParam}`
-          : `/api/files/${attachment.id}`;
+          ? `${fileHref}?${reportCodeParam}`
+          : fileHref;
 
         return (
-          <InsetPanel key={attachment.id} className="space-y-2.5 py-2.5">
-            {isImage ? (
-              <Dialog
-                open={lightboxId === attachment.id}
-                onOpenChange={(open) =>
-                  setLightboxId(open ? attachment.id : null)
-                }
+          <li key={attachment.id} className="space-y-3 py-3">
+            {isImage && showImagePreviews ? (
+              <ImageButton
+                aria-label={`${dictionary.common.view} ${attachment.fileName}`}
+                onClick={() => setOpenImage({ attachment, previewHref })}
               >
-                {showImagePreviews ? (
-                  <DialogTrigger className="group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border border-border-default bg-surface text-left">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={previewHref}
-                      alt={attachment.fileName}
-                      loading="lazy"
-                      className="max-h-80 w-full object-contain transition-transform duration-200 group-hover:scale-[1.01]"
-                    />
-                  </DialogTrigger>
-                ) : null}
-
-                <DialogContent
-                  title={attachment.fileName}
-                  closeLabel={dictionary.common.close}
-                  size="lg"
-                >
-                  <div className="space-y-4">
-                    <div className="overflow-hidden rounded-xl border border-border-default bg-subtle">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={previewHref}
-                        alt={attachment.fileName}
-                        className="max-h-[70vh] w-full object-contain"
-                      />
-                    </div>
-
-                    <div className="flex flex-wrap items-center justify-end gap-4">
-                      <ActionLink href={previewHref} external>
-                        <ExternalLink className="h-3.5 w-3.5" />
-                        <span>{dictionary.common.openOriginal}</span>
-                      </ActionLink>
-
-                      <ActionLink href={downloadHref}>
-                        <Download className="h-3.5 w-3.5" />
-                        <span>{dictionary.common.download}</span>
-                      </ActionLink>
-                    </div>
-                  </div>
-                </DialogContent>
-              </Dialog>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={previewHref}
+                  alt=""
+                  loading="lazy"
+                  className="max-h-80 w-full object-contain"
+                />
+              </ImageButton>
             ) : null}
 
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <IconComponent className="h-4 w-4 shrink-0 text-accent-blue" />
+            <div className="flex items-center justify-between gap-4">
+              <div className="min-w-0">
+                <Caption tone="primary" emphasis className="block truncate">
+                  {attachment.fileName}
+                </Caption>
 
-                <div className="min-w-0">
-                  <CardTitle size="xs" className="truncate">
-                    {attachment.fileName}
-                  </CardTitle>
-                  <Mono>{formatFileSize(attachment.fileSize)}</Mono>
-                </div>
+                <Caption className="block">
+                  {getFileTypeLabel(attachment.mimeType)},{" "}
+                  {formatFileSize(attachment.fileSize)}
+                </Caption>
               </div>
 
-              <div className="flex shrink-0 items-center gap-2.5">
-                <Badge tone="blue" mono>
-                  {getFileTypeLabel(attachment.mimeType)}
-                </Badge>
-
+              <div className="flex shrink-0 items-center gap-5">
                 {isImage ? (
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() => setLightboxId(attachment.id)}
+                  <TextButton
+                    onClick={() => setOpenImage({ attachment, previewHref })}
                   >
-                    <Maximize2 className="h-3.5 w-3.5" />
-                    <span>{dictionary.common.view}</span>
-                  </Button>
-                ) : isPdf ? (
-                  <ActionLink href={previewHref} external>
-                    <ExternalLink className="h-3.5 w-3.5" />
-                    <span>{dictionary.common.view}</span>
-                  </ActionLink>
+                    {dictionary.common.view}
+                  </TextButton>
                 ) : null}
 
-                <a
+                {isPdf ? (
+                  <FileLink href={previewHref} opensTab>
+                    {dictionary.common.view}
+                  </FileLink>
+                ) : null}
+
+                <FileLink
                   href={downloadHref}
-                  aria-label={`${dictionary.common.download} ${attachment.fileName}`}
-                  className="inline-flex items-center gap-1 text-ink-secondary transition-colors hover:text-ink-primary"
+                  label={`${dictionary.common.download} ${attachment.fileName}`}
                 >
-                  <Download className="h-3.5 w-3.5" />
-                </a>
+                  {dictionary.common.download}
+                </FileLink>
               </div>
             </div>
-          </InsetPanel>
+          </li>
         );
       })}
-    </div>
+
+      {openImage ? (
+        <Dialog open onOpenChange={() => setOpenImage(null)}>
+          <DialogContent
+            title={openImage.attachment.fileName}
+            closeLabel={dictionary.common.close}
+            size="lg"
+          >
+            <div className="space-y-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={openImage.previewHref}
+                alt={openImage.attachment.fileName}
+                className="max-h-[70vh] w-full rounded-control bg-subtle object-contain"
+              />
+
+              <div className="flex justify-end">
+                <FileLink href={openImage.previewHref} opensTab>
+                  {dictionary.common.openOriginal}
+                </FileLink>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      ) : null}
+    </ul>
   );
 }

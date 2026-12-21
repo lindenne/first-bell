@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { RouteLoading } from "@/components/foundations";
-import { TeacherAssignmentView } from "@/components/teacher/TeacherAssignmentView";
+import { TeacherAssignment } from "@/components/teacher/assignment/TeacherAssignment";
 import { getCommentsForTarget } from "@/features/comments/queries";
 import { getTeacherAssignmentDetail } from "@/features/teacher/queries";
 import { requireRole } from "@/lib/auth";
@@ -25,7 +25,7 @@ async function TeacherAssignmentContent({
   }
 
   return (
-    <TeacherAssignmentView
+    <TeacherAssignment
       detail={detail}
       initialComments={initialComments ?? []}
     />
