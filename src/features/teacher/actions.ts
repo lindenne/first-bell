@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq, inArray, isNull, max } from "drizzle-orm";
+import { and, eq, inArray, isNull, max, or } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
 import {
@@ -19,6 +19,7 @@ import {
   canTeacherManagePost,
 } from "@/lib/access";
 import { requireRole } from "@/lib/auth";
+import { deleteUnusedFiles, findStorageKeys } from "@/lib/stored-files";
 import {
   createAssignmentSchema,
   createPostSchema,
@@ -204,10 +205,14 @@ export async function deletePostAction(postId: string): Promise<ActionResult> {
     return { ok: false, error: "Not authorized to delete this post." };
   }
 
+  const storageKeys = await findStorageKeys(eq(attachments.postId, postId));
+
   const [deletedPost] = await db
     .delete(posts)
     .where(eq(posts.id, postId))
     .returning();
+
+  await deleteUnusedFiles(storageKeys);
 
   if (deletedPost) {
     revalidatePath(`/teacher/classes/${deletedPost.classSubjectId}`);
@@ -446,10 +451,26 @@ export async function deleteAssignmentAction(
     return { ok: false, error: "Not authorized to delete this assignment." };
   }
 
+  // Student answers go with the assignment, so their files have to go too.
+  const storageKeys = await findStorageKeys(
+    or(
+      eq(attachments.assignmentId, assignmentId),
+      inArray(
+        attachments.submissionId,
+        db
+          .select({ id: submissions.id })
+          .from(submissions)
+          .where(eq(submissions.assignmentId, assignmentId)),
+      ),
+    ),
+  );
+
   const [deletedAssignment] = await db
     .delete(assignments)
     .where(eq(assignments.id, assignmentId))
     .returning();
+
+  await deleteUnusedFiles(storageKeys);
 
   if (deletedAssignment) {
     revalidatePath(`/teacher/classes/${deletedAssignment.classSubjectId}`);

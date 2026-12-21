@@ -23,6 +23,7 @@ import {
   hashTrackingCode,
   normalizeTrackingCode,
 } from "@/lib/report-code";
+import { getAnonymousFileName } from "@/lib/storage";
 import {
   addReportCollaboratorSchema,
   reportTrackingCodeSchema,
@@ -35,6 +36,41 @@ import type {
   LookupReportActionResult,
   SubmitReportActionResult,
 } from "./types";
+
+/** Moves uploaded files to a report and drops the uploader and the original file names. */
+async function attachAnonymousEvidence(
+  reportId: string,
+  studentId: string,
+  attachmentIds: string[],
+) {
+  const isUnusedUpload = and(
+    inArray(attachments.id, attachmentIds),
+    eq(attachments.uploadedBy, studentId),
+    isNull(attachments.postId),
+    isNull(attachments.assignmentId),
+    isNull(attachments.submissionId),
+    isNull(attachments.reportId),
+  );
+
+  const evidenceFiles = await db.query.attachments.findMany({
+    where: isUnusedUpload,
+    columns: { id: true, storageKey: true },
+    orderBy: [asc(attachments.createdAt)],
+  });
+
+  await Promise.all(
+    evidenceFiles.map((file, fileIndex) =>
+      db
+        .update(attachments)
+        .set({
+          reportId,
+          uploadedBy: null,
+          fileName: getAnonymousFileName(file.storageKey, fileIndex + 1),
+        })
+        .where(and(eq(attachments.id, file.id), isUnusedUpload)),
+    ),
+  );
+}
 
 export async function submitBullyingReportAction(input: {
   category: "physical" | "verbal" | "cyber" | "exclusion" | "other";
@@ -107,23 +143,11 @@ export async function submitBullyingReportAction(input: {
     .returning();
 
   if (attachmentIds.length > 0) {
-    // Scrub uploadedBy on evidence files when binding to an anonymous report.
-    await db
-      .update(attachments)
-      .set({
-        reportId: createdReport.id,
-        uploadedBy: null,
-      })
-      .where(
-        and(
-          inArray(attachments.id, attachmentIds),
-          eq(attachments.uploadedBy, studentUser.id),
-          isNull(attachments.postId),
-          isNull(attachments.assignmentId),
-          isNull(attachments.submissionId),
-          isNull(attachments.reportId),
-        ),
-      );
+    await attachAnonymousEvidence(
+      createdReport.id,
+      studentUser.id,
+      attachmentIds,
+    );
   }
 
   const recipientIds: string[] = [];

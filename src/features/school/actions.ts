@@ -6,6 +6,7 @@ import { db } from "@/db";
 import { schoolProfiles } from "@/db/schema";
 import type { ActionResult } from "@/features/types";
 import { requireRole } from "@/lib/auth";
+import { deleteUnusedFiles } from "@/lib/stored-files";
 import { updateSchoolProfileSchema } from "@/lib/validators";
 import {
   DEFAULT_SCHOOL_PROFILE,
@@ -68,6 +69,10 @@ export async function removeSchoolLogoAction(): Promise<ActionResult> {
         updatedAt: new Date(),
       })
       .where(eq(schoolProfiles.id, SCHOOL_PROFILE_SINGLETON_ID));
+
+    if (existing.logoStorageKey) {
+      await deleteUnusedFiles([existing.logoStorageKey]);
+    }
   } else {
     await db.insert(schoolProfiles).values({
       id: SCHOOL_PROFILE_SINGLETON_ID,

@@ -15,6 +15,7 @@ import { createAndSendNotifications } from "@/features/notifications/service";
 import type { ActionResult } from "@/features/types";
 import { isValidUuid } from "@/lib/access";
 import { requireRole } from "@/lib/auth";
+import { deleteUnusedFiles, findStorageKeys } from "@/lib/stored-files";
 import {
   createSchoolAnnouncementSchema,
   updateSchoolAnnouncementSchema,
@@ -226,14 +227,17 @@ export async function updateSchoolAnnouncementAction(input: {
   }
 
   if (removedAttachmentIds.length > 0) {
-    await db
+    const removedFiles = await db
       .delete(attachments)
       .where(
         and(
           inArray(attachments.id, removedAttachmentIds),
           eq(attachments.announcementId, updatedAnnouncement.id),
         ),
-      );
+      )
+      .returning({ storageKey: attachments.storageKey });
+
+    await deleteUnusedFiles(removedFiles.map((file) => file.storageKey));
   }
 
   if (attachmentIds.length > 0) {
@@ -297,9 +301,15 @@ export async function deleteSchoolAnnouncementAction(
     return { ok: false, error: "Invalid announcement ID." };
   }
 
+  const storageKeys = await findStorageKeys(
+    eq(attachments.announcementId, announcementId),
+  );
+
   await db
     .delete(schoolAnnouncements)
     .where(eq(schoolAnnouncements.id, announcementId));
+
+  await deleteUnusedFiles(storageKeys);
 
   revalidateAnnouncementPaths();
 

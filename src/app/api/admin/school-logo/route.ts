@@ -1,3 +1,4 @@
+import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { db } from "@/db";
@@ -8,6 +9,7 @@ import {
 } from "@/features/school/types";
 import { getCurrentUser } from "@/lib/auth";
 import { detectSafeFileType, saveUploadedFile } from "@/lib/storage";
+import { deleteUnusedFiles } from "@/lib/stored-files";
 
 const MAX_LOGO_SIZE_BYTES = 2 * 1024 * 1024;
 const ALLOWED_LOGO_MIMES = new Set(["image/png", "image/jpeg", "image/webp"]);
@@ -53,6 +55,10 @@ export async function POST(request: Request) {
     );
   }
 
+  const previousProfile = await db.query.schoolProfiles.findFirst({
+    where: eq(schoolProfiles.id, SCHOOL_PROFILE_SINGLETON_ID),
+    columns: { logoStorageKey: true },
+  });
   const updatedAt = new Date();
 
   await db
@@ -73,6 +79,10 @@ export async function POST(request: Request) {
         updatedAt,
       },
     });
+
+  if (previousProfile?.logoStorageKey) {
+    await deleteUnusedFiles([previousProfile.logoStorageKey]);
+  }
 
   revalidatePath("/", "layout");
 

@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { removePhotoDetails } from "./photo-details";
 
 export const MAX_UPLOAD_SIZE_BYTES = 10 * 1024 * 1024;
 
@@ -110,6 +111,17 @@ export function sanitizeDownloadFileName(rawName: string): string {
   return cleaned.length > 0 ? cleaned.slice(0, 120) : "attachment";
 }
 
+/** Gives report evidence a plain name, because the original can hold the student's name. */
+export function getAnonymousFileName(
+  storageKey: string,
+  fileNumber: number,
+): string {
+  const extension = path.extname(storageKey);
+  const kind = extension === ".pdf" ? "file" : "photo";
+
+  return `${kind}-${fileNumber}${extension}`;
+}
+
 function getUploadRootDirectory(): string {
   const configuredDir = process.env.UPLOAD_DIR ?? "./uploads";
 
@@ -147,6 +159,14 @@ export async function saveUploadedFile(
     return null;
   }
 
+  const storedBuffer = verifiedType.mimeType.startsWith("image/")
+    ? await removePhotoDetails(buffer)
+    : buffer;
+
+  if (!storedBuffer) {
+    return null;
+  }
+
   const uploadRoot = getUploadRootDirectory();
   await mkdir(uploadRoot, { recursive: true });
 
@@ -157,13 +177,13 @@ export async function saveUploadedFile(
     return null;
   }
 
-  await writeFile(destinationPath, buffer);
+  await writeFile(destinationPath, storedBuffer);
 
   return {
     storageKey,
     fileName: sanitizeDownloadFileName(originalName),
     mimeType: verifiedType.mimeType,
-    fileSize: buffer.length,
+    fileSize: storedBuffer.length,
   };
 }
 
@@ -179,5 +199,19 @@ export async function readStoredFile(
     return await readFile(/*turbopackIgnore: true*/ targetPath);
   } catch {
     return null;
+  }
+}
+
+export async function removeStoredFile(storageKey: string): Promise<void> {
+  const targetPath = resolveSafeStoragePath(storageKey);
+  if (!targetPath) {
+    return;
+  }
+
+  try {
+    await rm(/*turbopackIgnore: true*/ targetPath, { force: true });
+  } catch (error) {
+    // The content is already deleted for the user, so a leftover file must not show as a failure.
+    console.error("Could not remove a stored file", error);
   }
 }
