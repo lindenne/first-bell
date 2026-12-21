@@ -2,19 +2,21 @@
 
 import { LogOut } from "lucide-react";
 import { useTransition } from "react";
-import { Button } from "@/components/foundations";
+import { Button, MenuButton } from "@/components/foundations";
 import { signOutAction } from "@/features/auth/actions";
 import { useLocale } from "@/lib/i18n/context";
 import { disableBrowserPush } from "@/lib/push-client";
 
 interface SignOutButtonProps {
   compact?: boolean;
+  isMenuItem?: boolean;
   variant?: "ghost" | "secondary";
   className?: string;
 }
 
 export function SignOutButton({
   compact = false,
+  isMenuItem = false,
   variant = "ghost",
   className,
 }: SignOutButtonProps) {
@@ -32,6 +34,14 @@ export function SignOutButton({
 
       await signOutAction();
     });
+  }
+
+  if (isMenuItem) {
+    return (
+      <MenuButton disabled={isPending} onClick={handleSignOut}>
+        {dictionary.common.signOut}
+      </MenuButton>
+    );
   }
 
   return (

@@ -65,6 +65,23 @@ export function ActionLink({
   );
 }
 
+interface TextLinkProps {
+  href: string;
+  children: ReactNode;
+}
+
+/** Plain text link that takes its color from the surface it sits on. */
+export function TextLink({ href, children }: TextLinkProps) {
+  return (
+    <Link
+      href={href}
+      className="whitespace-nowrap font-heading text-caption font-medium underline-offset-4 hover:underline"
+    >
+      {children}
+    </Link>
+  );
+}
+
 interface ActionCueProps {
   children: ReactNode;
 }
@@ -108,7 +125,7 @@ export function ButtonLink({
 interface NavLinkProps {
   href: string;
   isActive: boolean;
-  layout?: "inline" | "sidebar" | "bottom";
+  layout?: "inline" | "sidebar" | "bottom" | "plain" | "menu";
   children: ReactNode;
 }
 
@@ -118,6 +135,25 @@ export function NavLink({
   layout = "inline",
   children,
 }: NavLinkProps) {
+  if (layout === "plain" || layout === "menu") {
+    const spacingClass =
+      layout === "menu" ? "block rounded-md px-3 py-2.5 hover:bg-subtle" : "py-2";
+
+    return (
+      <Link
+        href={href}
+        aria-current={isActive ? "page" : undefined}
+        className={`whitespace-nowrap font-heading text-caption font-medium transition-colors ${spacingClass} ${
+          isActive || layout === "menu"
+            ? "text-ink-primary"
+            : "text-ink-secondary hover:text-ink-primary"
+        }`}
+      >
+        {children}
+      </Link>
+    );
+  }
+
   if (layout === "bottom") {
     return (
       <Link

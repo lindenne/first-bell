@@ -13,6 +13,7 @@ import {
   requireUser,
   revokeAllUserSessions,
 } from "@/lib/auth";
+import { getServerI18n } from "@/lib/i18n/server";
 import { hashPassword, verifyPassword } from "@/lib/password";
 import { loginRateLimiter } from "@/lib/rate-limit";
 import { changeOwnPasswordSchema, loginInputSchema } from "@/lib/validators";
@@ -34,12 +35,10 @@ export async function signInAction(input: {
   username: string;
   password: string;
 }): Promise<ActionResult> {
+  const { dictionary } = await getServerI18n();
   const parsed = loginInputSchema.safeParse(input);
   if (!parsed.success) {
-    return {
-      ok: false,
-      error: parsed.error.issues[0]?.message ?? "Invalid login credentials",
-    };
+    return { ok: false, error: dictionary.auth.invalidCredentials };
   }
 
   const { username, password } = parsed.data;
@@ -49,7 +48,10 @@ export async function signInAction(input: {
   if (limitState.isBlocked) {
     return {
       ok: false,
-      error: `Too many failed attempts. Please wait ${limitState.retryAfterSeconds} seconds.`,
+      error: dictionary.auth.tooManyAttempts.replace(
+        "{seconds}",
+        String(limitState.retryAfterSeconds),
+      ),
     };
   }
 
@@ -61,14 +63,14 @@ export async function signInAction(input: {
     verifyPassword(password, DUMMY_PASSWORD_HASH);
     loginRateLimiter.recordFailure(rateLimitKey);
 
-    return { ok: false, error: "Invalid username or password." };
+    return { ok: false, error: dictionary.auth.invalidCredentials };
   }
 
   const isPasswordValid = verifyPassword(password, userRecord.passwordHash);
   if (!isPasswordValid) {
     loginRateLimiter.recordFailure(rateLimitKey);
 
-    return { ok: false, error: "Invalid username or password." };
+    return { ok: false, error: dictionary.auth.invalidCredentials };
   }
 
   loginRateLimiter.reset(rateLimitKey);

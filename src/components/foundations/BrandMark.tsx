@@ -40,7 +40,7 @@ export function BrandMark({
 
   return (
     <div
-      className={`flex shrink-0 items-center justify-center bg-accent-orange font-heading font-semibold text-[#faf9f5] ${dimensionClass}`}
+      className={`flex shrink-0 items-center justify-center bg-accent-orange font-heading font-semibold text-accent-on ${dimensionClass}`}
     >
       {resolvedShortName}
     </div>

@@ -154,7 +154,7 @@ export function Label({
 }: LabelHTMLAttributes<HTMLLabelElement>) {
   return (
     <label
-      className={`font-heading text-xs font-medium text-ink-secondary ${className}`}
+      className={`font-heading text-label font-medium text-ink-secondary ${className}`}
       {...restProps}
     >
       {children}

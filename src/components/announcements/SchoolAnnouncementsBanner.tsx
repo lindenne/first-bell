@@ -4,40 +4,24 @@ import { ChevronRight, Megaphone, Paperclip } from "lucide-react";
 import { useState } from "react";
 import {
   Badge,
-  Body,
   Button,
   Card,
   CardTitle,
   Dialog,
   DialogContent,
-  Divider,
   InsetPanel,
   Mono,
   Muted,
   SectionTitle,
 } from "@/components/foundations";
-import { AttachmentList } from "@/components/media/AttachmentList";
-import type {
-  AnnouncementAudience,
-  SchoolAnnouncementItem,
-} from "@/features/announcements/types";
+import type { SchoolAnnouncementItem } from "@/features/announcements/types";
 import { formatShortDateTime } from "@/lib/date";
 import { useLocale } from "@/lib/i18n/context";
+import { AnnouncementDetailDialog } from "./AnnouncementDetailDialog";
+import { getAudienceTone } from "./audience-tone";
 
 interface SchoolAnnouncementsBannerProps {
   announcements: SchoolAnnouncementItem[];
-}
-
-function getAudienceTone(audience: AnnouncementAudience) {
-  if (audience === "all") {
-    return "orange" as const;
-  }
-
-  if (audience === "teachers") {
-    return "blue" as const;
-  }
-
-  return "green" as const;
 }
 
 export function SchoolAnnouncementsBanner({
@@ -144,53 +128,10 @@ export function SchoolAnnouncementsBanner({
         </DialogContent>
       </Dialog>
 
-      <Dialog
-        open={selectedItem !== null}
-        onOpenChange={(isOpen) => {
-          if (!isOpen) {
-            setSelectedItem(null);
-          }
-        }}
-      >
-        <DialogContent
-          size="lg"
-          title={selectedItem?.title ?? copy.bannerTitle}
-          closeLabel={dictionary.common.close}
-        >
-          {selectedItem ? (
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-center gap-2">
-                {selectedItem.isPinned ? (
-                  <Badge tone="orange">{copy.pinnedBadge}</Badge>
-                ) : null}
-
-                <Badge tone={getAudienceTone(selectedItem.audience)}>
-                  {copy.audiences[selectedItem.audience]}
-                </Badge>
-
-                <Mono>
-                  {formatShortDateTime(selectedItem.createdAt, locale)}
-                </Mono>
-              </div>
-
-              <Divider />
-
-              <Body className="whitespace-pre-wrap">
-                {selectedItem.content}
-              </Body>
-
-              {selectedItem.attachments.length > 0 ? (
-                <AttachmentList
-                  attachments={selectedItem.attachments}
-                  showImagePreviews
-                />
-              ) : null}
-
-              <Muted size="sm">{selectedItem.authorName}</Muted>
-            </div>
-          ) : null}
-        </DialogContent>
-      </Dialog>
+      <AnnouncementDetailDialog
+        announcement={selectedItem}
+        onClose={() => setSelectedItem(null)}
+      />
     </section>
   );
 }

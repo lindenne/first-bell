@@ -16,6 +16,7 @@
   --accent-orange-hover: #c56546;
   --accent-orange-bg: rgba(217, 119, 87, 0.13);
   --accent-orange-ink: #b85636;
+  --accent-on: #faf9f5;
 
   --accent-blue: #6a9bcc;
   --accent-blue-bg: rgba(106, 155, 204, 0.15);
@@ -29,6 +30,19 @@
   --accent-danger-bg: rgba(184, 74, 57, 0.13);
 
   --overlay-backdrop: rgba(20, 20, 19, 0.45);
+  --brand-navy: #14233f;
+  --brand-on-navy: #ffffff;
+  --brand-haze: #b9c3d4;
+  --brand-shade: #0b162b;
+
+  --focus-ring: var(--accent-orange);
+  --type-heading: var(--font-poppins), Arial, ui-sans-serif, system-ui, sans-serif;
+  --type-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --type-body: var(--font-lora), Georgia, "Times New Roman", serif;
+  --control-radius: var(--radius-lg);
+  --control-height: 2.75rem;
+  --control-text: 0.875rem;
+  --label-text: 0.75rem;
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
@@ -64,4 +78,68 @@
   --accent-danger-bg: rgba(217, 107, 89, 0.18);
 
   --overlay-backdrop: rgba(0, 0, 0, 0.72);
+}
+
+/* Screens opt in to the navy brand here until the whole app has moved over. */
+[data-brand="navy"] {
+  --bg-canvas: #fbfcfd;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eff2f6;
+  --bg-elevated: #f5f7fa;
+  --border-default: #d9dee6;
+  --border-strong: #b9c3d4;
+
+  --ink-primary: #0f1524;
+  --ink-secondary: #566074;
+  --ink-muted: #566074;
+  --ink-inverse: #ffffff;
+
+  --accent-danger: #a3322a;
+
+  --focus-ring: var(--ink-primary);
+  --type-heading: var(--font-schibsted), Arial, ui-sans-serif, system-ui, sans-serif;
+  --type-body: var(--type-heading);
+  --type-mono: var(--type-heading);
+  --font-weight-semibold: 500;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --control-radius: 0.25rem;
+  --control-height: 3rem;
+  --control-text: 1rem;
+  --label-text: 0.9375rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.5rem;
+
+  /* Older components still ask for accents. Here they all resolve to ink. */
+  --accent-orange: var(--ink-primary);
+  --accent-orange-hover: color-mix(in oklab, var(--ink-primary) 88%, var(--bg-surface));
+  --accent-orange-bg: var(--bg-subtle);
+  --accent-orange-ink: var(--ink-primary);
+  --accent-on: var(--ink-inverse);
+  --accent-blue: var(--ink-secondary);
+  --accent-blue-bg: var(--bg-subtle);
+  --accent-blue-ink: var(--ink-secondary);
+  --accent-green: var(--ink-secondary);
+  --accent-green-bg: var(--bg-subtle);
+  --accent-green-ink: var(--ink-secondary);
+}
+
+[data-theme="dark"] [data-brand="navy"] {
+  --bg-canvas: #0b101b;
+  --bg-surface: #101726;
+  --bg-subtle: #151c2b;
+  --bg-elevated: #131a29;
+  --border-default: #263044;
+  --border-strong: #3a465e;
+
+  --ink-primary: #f2f5f9;
+  --ink-secondary: #98a4b8;
+  --ink-muted: #98a4b8;
+  --ink-inverse: #0f1524;
+
+  --accent-danger: #f0958b;
+  --brand-navy: #1b2d50;
 }

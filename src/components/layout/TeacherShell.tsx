@@ -1,117 +1,93 @@
 "use client";
 
 import { Menu } from "lucide-react";
-import { useState, type ReactNode } from "react";
-import { ChangePasswordDialog } from "@/components/auth/ChangePasswordDialog";
-import { SignOutButton } from "@/components/auth/SignOutButton";
+import { Suspense, useState, type ReactNode } from "react";
 import {
-  BrandLink,
-  BrandMark,
+  BrandScope,
   Button,
-  CardTitle,
   Dialog,
   DialogContent,
   DialogTrigger,
   Divider,
-  LocaleToggle,
-  Muted,
-  PageContainer,
-  ThemeToggle,
 } from "@/components/foundations";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
+import type { TeacherNavigation } from "@/features/teacher/types";
 import { useLocale } from "@/lib/i18n/context";
-import { useSchoolProfile } from "@/lib/school/context";
+import { AccountMenuItems } from "./AccountMenuItems";
+import { SchoolBrandLink } from "./SchoolBrandLink";
+import { TeacherAccountMenu, TeacherMobileNav, TeacherNav } from "./TeacherNav";
 
 interface TeacherShellProps {
+  navigationPromise: Promise<TeacherNavigation | null>;
   children: ReactNode;
-  navSlot?: ReactNode;
 }
 
-export function TeacherShell({ children, navSlot }: TeacherShellProps) {
+export function TeacherShell({
+  navigationPromise,
+  children,
+}: TeacherShellProps) {
   const { dictionary } = useLocale();
-  const schoolProfile = useSchoolProfile();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen flex-col bg-canvas">
-      <header className="sticky top-0 z-20 border-b border-border-default bg-canvas/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-6">
-          <div className="flex items-center gap-2">
+    <BrandScope className="flex min-h-screen flex-col bg-canvas text-ink-primary">
+      <header className="sticky top-0 z-20 border-b border-border-default bg-canvas/85 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+          <div className="flex min-w-0 md:flex-1">
+            <SchoolBrandLink href="/teacher" />
+          </div>
+
+          <div className="hidden md:block">
+            <Suspense fallback={null}>
+              <TeacherNav navigationPromise={navigationPromise} />
+            </Suspense>
+          </div>
+
+          <div className="flex items-center justify-end gap-1 md:flex-1 md:gap-4">
+            <NotificationBell />
+
+            <div className="hidden md:block">
+              <Suspense fallback={null}>
+                <TeacherAccountMenu navigationPromise={navigationPromise} />
+              </Suspense>
+            </div>
+
             <Dialog open={isMenuOpen} onOpenChange={setIsMenuOpen}>
               <DialogTrigger asChild>
                 <Button
                   variant="ghost"
-                  size="sm"
-                  aria-label={dictionary.teacher.deskKicker}
-                  className="px-2 sm:hidden"
+                  aria-label={dictionary.teacher.menuLabel}
+                  className="-mr-3 px-3 md:hidden"
                 >
-                  <Menu className="h-4 w-4" />
+                  <Menu className="h-5 w-5" />
                 </Button>
               </DialogTrigger>
 
               <DialogContent
-                title={dictionary.teacher.deskKicker}
+                title={dictionary.teacher.menuLabel}
                 closeLabel={dictionary.common.close}
               >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <Muted size="sm">
-                      {dictionary.common.lightMode} /{" "}
-                      {dictionary.common.darkMode}
-                    </Muted>
-                    <ThemeToggle />
-                  </div>
+                <div className="-mx-3 space-y-3">
+                  <Suspense fallback={null}>
+                    <TeacherMobileNav
+                      navigationPromise={navigationPromise}
+                      onNavigate={() => setIsMenuOpen(false)}
+                    />
+                  </Suspense>
 
-                  <div className="flex items-center justify-between gap-3">
-                    <Muted size="sm">{dictionary.common.languageLabel}</Muted>
-                    <LocaleToggle />
-                  </div>
+                  <Divider className="mx-3" />
 
-                  <Divider />
-
-                  <div className="flex flex-col gap-2">
-                    <ChangePasswordDialog fullWidth />
-                    <SignOutButton variant="secondary" className="w-full" />
-                  </div>
+                  <AccountMenuItems />
                 </div>
               </DialogContent>
             </Dialog>
-
-            <BrandLink href="/teacher" className="min-w-0">
-              <BrandMark />
-
-              <div className="min-w-0">
-                <CardTitle
-                  size="sm"
-                  className="max-w-44 truncate whitespace-nowrap sm:max-w-64"
-                >
-                  {schoolProfile.schoolName}
-                </CardTitle>
-                <Muted size="sm" className="hidden sm:block">
-                  {dictionary.teacher.deskKicker}
-                </Muted>
-              </div>
-            </BrandLink>
-          </div>
-
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <NotificationBell />
-
-            <div className="hidden items-center gap-2 sm:flex">
-              <ThemeToggle />
-              <LocaleToggle />
-              <ChangePasswordDialog compact />
-              <SignOutButton compact />
-            </div>
           </div>
         </div>
-
-        {navSlot}
       </header>
 
-      <main className="flex-1">
-        <PageContainer>{children}</PageContainer>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-8 sm:px-8 sm:py-12">
+        {children}
       </main>
-    </div>
+    </BrandScope>
   );
 }

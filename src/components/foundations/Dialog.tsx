@@ -3,6 +3,7 @@
 import * as RadixDialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
+import { useBrandName } from "./BrandScope";
 import { CardTitle, Muted } from "./Typography";
 
 export const Dialog = RadixDialog.Root;
@@ -24,13 +25,17 @@ export function DialogContent({
   size = "md",
   children,
 }: DialogContentProps) {
+  const brandName = useBrandName();
   const widthClass = size === "lg" ? "max-w-2xl" : "max-w-lg";
 
   return (
     <RadixDialog.Portal>
-      <RadixDialog.Overlay className="fixed inset-0 z-40 bg-[var(--overlay-backdrop)] backdrop-blur-[2px]" />
+      <RadixDialog.Overlay
+        data-brand={brandName}
+        className="fixed inset-0 z-40 bg-[var(--overlay-backdrop)] backdrop-blur-[2px]" />
 
       <RadixDialog.Content
+        data-brand={brandName}
         className={`fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[calc(100%-2rem)] ${widthClass} -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-border-strong bg-surface p-5 sm:p-6 focus:outline-none`}
       >
         <div className="flex items-start justify-between gap-4">

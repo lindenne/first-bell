@@ -20,6 +20,46 @@ export function formatShortDateTime(
   }).format(parsedDate);
 }
 
+export function formatShortDate(
+  dateValue: Date | string,
+  locale: Locale,
+): string {
+  return new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-GB", {
+    day: "numeric",
+    month: "short",
+  }).format(new Date(dateValue));
+}
+
+export function formatFullDate(dateValue: Date, locale: Locale): string {
+  return new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(dateValue);
+}
+
+export type DayPart = "morning" | "lateMorning" | "midday" | "afternoon" | "evening";
+
+export function getDayPart(dateValue: Date): DayPart {
+  const hour = dateValue.getHours();
+
+  if (hour < 11) {
+    return "morning";
+  }
+
+  // Indonesian switches greeting at eleven and again at three. English waits for noon.
+  if (hour < 12) {
+    return "lateMorning";
+  }
+
+  if (hour < 15) {
+    return "midday";
+  }
+
+  return hour < 18 ? "afternoon" : "evening";
+}
+
 export function formatIsoDateLabel(isoDate: string, locale: Locale): string {
   const parts = isoDate.split("-").map((segment) => Number.parseInt(segment, 10));
   if (parts.length !== 3 || parts.some((part) => Number.isNaN(part))) {

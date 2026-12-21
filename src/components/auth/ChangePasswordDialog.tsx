@@ -11,18 +11,21 @@ import {
   FormField,
   FormMessage,
   Input,
+  MenuButton,
 } from "@/components/foundations";
 import { changeOwnPasswordAction } from "@/features/auth/actions";
 import { useLocale } from "@/lib/i18n/context";
 
 interface ChangePasswordDialogProps {
   compact?: boolean;
+  isMenuItem?: boolean;
   fullWidth?: boolean;
   triggerClassName?: string;
 }
 
 export function ChangePasswordDialog({
   compact = false,
+  isMenuItem = false,
   fullWidth = false,
   triggerClassName = "",
 }: ChangePasswordDialogProps) {
@@ -80,17 +83,21 @@ export function ChangePasswordDialog({
       }}
     >
       <DialogTrigger asChild>
-        <Button
-          variant={compact ? "ghost" : "secondary"}
-          size={compact ? "sm" : "md"}
-          fullWidth={fullWidth}
-          className={triggerClassName}
-        >
-          <KeyRound className="h-3.5 w-3.5" />
-          <span className={compact ? "hidden sm:inline" : ""}>
-            {authCopy.changePasswordButton}
-          </span>
-        </Button>
+        {isMenuItem ? (
+          <MenuButton>{authCopy.changePasswordButton}</MenuButton>
+        ) : (
+          <Button
+            variant={compact ? "ghost" : "secondary"}
+            size={compact ? "sm" : "md"}
+            fullWidth={fullWidth}
+            className={triggerClassName}
+          >
+            <KeyRound className="h-3.5 w-3.5" />
+            <span className={compact ? "hidden sm:inline" : ""}>
+              {authCopy.changePasswordButton}
+            </span>
+          </Button>
+        )}
       </DialogTrigger>
 
       <DialogContent

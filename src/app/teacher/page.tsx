@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { EmptyState, RouteLoading } from "@/components/foundations";
-import { TeacherDeskView } from "@/components/teacher/TeacherDeskView";
+import { TeacherHome } from "@/components/teacher/home/TeacherHome";
 import { getVisibleSchoolAnnouncementsForUser } from "@/features/announcements/queries";
 import { getTeacherWeeklySchedule } from "@/features/schedule/queries";
 import { getTeacherDeskOverview } from "@/features/teacher/queries";
@@ -24,7 +24,7 @@ async function TeacherHomeContent() {
   }
 
   return (
-    <TeacherDeskView
+    <TeacherHome
       overview={overview}
       announcements={announcements}
       scheduleSlots={scheduleSlots}

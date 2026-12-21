@@ -99,3 +99,25 @@ export interface TeacherAssignmentDetail {
   maxScore: number;
   rows: TeacherSubmissionRow[];
 }
+
+export interface TeacherNavigation {
+  teacherName: string;
+  classes: Array<{
+    classSubjectId: string;
+    className: string;
+    subjectName: string;
+  }>;
+  hasReports: boolean;
+  newReportCount: number;
+}
+
+export const TEACHER_CLASS_TABS = [
+  "assignments",
+  "materials",
+  "roster",
+  "grades",
+  "exams",
+  "attendance",
+] as const;
+
+export type TeacherClassTab = (typeof TEACHER_CLASS_TABS)[number];

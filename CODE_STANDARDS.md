@@ -112,12 +112,16 @@ Keep UI components thin and readable by separating **types**, **data fetchers / 
 
 ## 5. Styling & Foundations Discipline
 
-* **Never write ad-hoc typography or raw hex colors in feature pages.** Always use primitives from `src/components/foundations/` (`PageTitle`, `SectionTitle`, `Body`, `Muted`, `Mono`, `Card`, `Button`, `Badge`).
-* **Use semantic CSS tokens** (`var(--bg-canvas)`, `var(--ink-primary)`, `var(--accent-orange)`, etc.) so both **Light** and **Dark (`#141413`)** modes work consistently everywhere.
-* Follow `/home/clay/Documents/school_si/.agents/skills/brand-guidelines/SKILL.md`:
-  * Headings & UI controls: **Poppins**
-  * Body copy & reading text: **Lora**
-  * Accents rotate cleanly through Orange (`#d97757`), Blue (`#6a9bcc`), and Green (`#788c5d`).
+* **Never write ad-hoc typography or raw hex colors in feature pages.** Always use primitives from `src/components/foundations/`:
+  * App screens: `PageTitle`, `SectionTitle`, `Body`, `Muted`, `Mono`, `Card`, `Button`, `Badge`
+  * Landing page: `DisplayTitle`, `Headline`, `EditorialTitle`, `LeadText`, `Copy`, `Caption`
+  * Landing motion: `Reveal`, with its styles in `src/styles/landing.css`
+* **Use semantic CSS tokens** (`var(--bg-canvas)`, `var(--ink-primary)`, `var(--brand-navy)`, etc.) so both **Light** and **Dark** modes work consistently everywhere.
+* Follow `.agents/skills/brand-guidelines/SKILL.md`:
+  * One typeface: **Schibsted Grotesk**, Regular and Medium
+  * Navy and white, with red only for late, absent or below KKM
+  * Hairlines and space instead of nested cards and badges
+* **The new brand is rolling out screen by screen.** New and redesigned screens opt in with `data-brand="navy"`. Do not add new uses of the older orange, blue and green accents, Poppins, or Lora.
 
 ---
 

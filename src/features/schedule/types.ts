@@ -32,3 +32,12 @@ export interface AdminSchedulePageData {
   classes: AdminScheduleClassOption[];
   slots: ScheduleSlotItem[];
 }
+
+export interface TeachingDay {
+  todaySlots: ScheduleSlotItem[];
+  currentSlot: ScheduleSlotItem | null;
+  nextSlot: ScheduleSlotItem | null;
+  upcomingSlot: ScheduleSlotItem | null;
+  endedSlotIds: string[];
+  progress: number;
+}

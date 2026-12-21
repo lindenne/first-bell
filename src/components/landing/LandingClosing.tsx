@@ -1,0 +1,56 @@
+import Image from "next/image";
+import wallTexture from "@/assets/landing/wall-shade.jpg";
+import {
+  BrandLink,
+  ButtonLink,
+  Caption,
+  Headline,
+  LocaleSwitch,
+  Reveal,
+  RosterMark,
+  TextLink,
+} from "@/components/foundations";
+import { LandingContainer } from "./LandingContainer";
+import type { LandingBrandedProps } from "./types";
+
+export function LandingClosing({ copy, appName }: LandingBrandedProps) {
+  return (
+    <footer className="relative isolate overflow-hidden bg-brand-shade text-brand-on-navy">
+      <Image
+        src={wallTexture}
+        alt=""
+        fill
+        sizes="100vw"
+        className="-z-20 object-cover"
+      />
+
+      <div className="absolute inset-0 -z-10 bg-linear-to-t from-brand-shade via-brand-shade/70 to-brand-shade/30" />
+
+      <LandingContainer className="flex min-h-[34rem] flex-col justify-between gap-20 pt-24 pb-9 lg:min-h-[40rem] lg:pt-36">
+        <Reveal className="space-y-8">
+          <Headline tone="onNavy">{copy.closingTitle}</Headline>
+
+          <ButtonLink href="/login" variant="light">
+            {copy.logIn}
+          </ButtonLink>
+        </Reveal>
+
+        <div className="flex flex-wrap items-center justify-between gap-6">
+          <BrandLink href="/">
+            <RosterMark />
+
+            <Caption tone="inherit" emphasis>
+              {appName}
+            </Caption>
+          </BrandLink>
+
+          <div className="flex items-center gap-7 text-brand-haze">
+            <LocaleSwitch />
+
+            <TextLink href="/login">{copy.logIn}</TextLink>
+          </div>
+        </div>
+      </LandingContainer>
+    </footer>
+  );
+}

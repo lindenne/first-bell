@@ -1,10 +1,19 @@
+import type { DayPart } from "@/lib/date";
+
 export type Locale = "en" | "id";
 
 export const LOCALE_COOKIE_NAME = "school_si_locale";
 export const DEFAULT_LOCALE: Locale = "en";
 
+export interface LandingMenuCopy {
+  title: string;
+  description: string;
+}
+
 export interface Dictionary {
   common: {
+    switchToDark: string;
+    switchToLight: string;
     appName: string;
     appTagline: string;
     lightMode: string;
@@ -30,6 +39,69 @@ export interface Dictionary {
     download: string;
     openOriginal: string;
   };
+  landing: {
+    navStudents: string;
+    navTeachers: string;
+    navExams: string;
+    logIn: string;
+    seeHow: string;
+    menu: {
+      timetable: LandingMenuCopy;
+      assignments: LandingMenuCopy;
+      reports: LandingMenuCopy;
+      attendance: LandingMenuCopy;
+      grades: LandingMenuCopy;
+      monitor: LandingMenuCopy;
+    };
+    heroTitle: string;
+    heroIntro: string;
+    rolesTitle: string;
+    rolesBody: string;
+    studentsTitle: string;
+    studentsBody: string;
+    teachersTitle: string;
+    teachersBody: string;
+    classworkTitle: string;
+    classworkBody: string;
+    assignmentsTitle: string;
+    assignmentsBody: string;
+    gradesTitle: string;
+    gradesBody: string;
+    announcementsTitle: string;
+    announcementsBody: string;
+    discussionTitle: string;
+    discussionBody: string;
+    examsTitle: string;
+    examsBody: string;
+    examsTimer: string;
+    examsLock: string;
+    examsOffline: string;
+    reportsTitle: string;
+    reportsLead: string;
+    reportsBody: string;
+    closingTitle: string;
+    preview: {
+      now: string;
+      mathematics: string;
+      science: string;
+      english: string;
+      present: string;
+      sick: string;
+      worksheet: string;
+      dueToday: string;
+      turnedIn: string;
+      announcement: string;
+      announcementBody: string;
+      question: string;
+      answer: string;
+      examProgress: string;
+      examQuestion: string;
+      saving: string;
+      saved: string;
+      counselor: string;
+      counselorReply: string;
+    };
+  };
   portal: {
     kicker: string;
     title: string;
@@ -45,6 +117,13 @@ export interface Dictionary {
     foundationsSummary: string;
   };
   auth: {
+    signingIn: string;
+    showPassword: string;
+    hidePassword: string;
+    showPasswordLabel: string;
+    hidePasswordLabel: string;
+    invalidCredentials: string;
+    tooManyAttempts: string;
     loginTitle: string;
     loginSubtitle: string;
     usernameLabel: string;
@@ -117,6 +196,34 @@ export interface Dictionary {
     overdue: string;
   };
   teacher: {
+    navToday: string;
+    navClasses: string;
+    menuLabel: string;
+    accountMenu: string;
+    publishFailed: string;
+    greetings: Record<DayPart, string>;
+    home: {
+      nowUntil: string;
+      nextAt: string;
+      takeAttendance: string;
+      doneTitle: string;
+      freeTitle: string;
+      upcomingLesson: string;
+      noScheduleTitle: string;
+      noScheduleBody: string;
+      lessonsTitle: string;
+      fullWeek: string;
+      statusNow: string;
+      statusNext: string;
+      classesTitle: string;
+      noClasses: string;
+      oneStudent: string;
+      studentCount: string;
+      nothingToGrade: string;
+      announcementsTitle: string;
+      showAll: string;
+      showLess: string;
+    };
     deskKicker: string;
     greetingPrefix: string;
     teachingCountPrefix: string;

@@ -54,6 +54,7 @@ import {
 } from "@/features/teacher/actions";
 import type {
   TeacherClassDetail,
+  TeacherClassTab,
   TeacherPostItem,
 } from "@/features/teacher/types";
 import { formatShortDateTime } from "@/lib/date";
@@ -64,6 +65,7 @@ interface TeacherClassViewProps {
   detail: TeacherClassDetail;
   initialAttendance?: TeacherClassAttendancePayload;
   exams?: ExamSummaryItem[];
+  initialTab?: TeacherClassTab;
 }
 
 const ROSTER_PAGE_SIZE = 12;
@@ -72,6 +74,7 @@ export function TeacherClassView({
   detail,
   initialAttendance,
   exams = [],
+  initialTab = "assignments",
 }: TeacherClassViewProps) {
   const router = useRouter();
   const { locale, dictionary } = useLocale();
@@ -588,7 +591,7 @@ export function TeacherClassView({
         </header>
       </div>
 
-      <Tabs defaultValue="assignments">
+      <Tabs defaultValue={initialTab}>
         <TabsList>
           <TabsTrigger value="assignments">
             {studentCopy.assignmentsTab} ({detail.assignments.length})

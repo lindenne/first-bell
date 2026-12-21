@@ -1,0 +1,175 @@
+/* Motion for the landing page. Every effect is off when reduced motion is requested. */
+
+.top-bar {
+  max-width: min(100rem, 100vw);
+  padding: 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  transition:
+    max-width 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 250ms ease,
+    background-color 250ms ease,
+    border-color 250ms ease;
+}
+
+.top-bar[data-scrolled="true"] {
+  max-width: min(var(--top-bar-width), 100vw - 1.5rem);
+  padding: 0.375rem 0.375rem 0.375rem 1rem;
+  transform: translateY(0.75rem);
+  border-color: color-mix(in oklab, var(--border-default) 60%, transparent);
+  background-color: color-mix(in oklab, var(--bg-surface) 82%, transparent);
+  color: var(--ink-primary);
+  backdrop-filter: blur(40px);
+}
+
+@media (min-width: 48rem) {
+  .top-bar {
+    padding: 1.5rem 2rem;
+  }
+
+  .top-bar[data-scrolled="true"] {
+    padding: 0.375rem 0.375rem 0.375rem 1rem;
+  }
+}
+
+.nav-menu-panel {
+  opacity: 0;
+  visibility: hidden;
+  filter: blur(6px);
+  transition:
+    opacity 200ms ease,
+    filter 200ms ease,
+    visibility 200ms;
+}
+
+.nav-menu-panel[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  filter: blur(0);
+}
+
+.reveal {
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Without scripts nothing would reveal the content, so it starts visible. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal[data-visible="false"] {
+    opacity: 0;
+    filter: blur(9px);
+    transform: translateY(1.25rem);
+  }
+}
+
+.reveal .photo-settle {
+  transition: transform 1800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal[data-visible="false"] .photo-settle {
+  transform: scale(1.08);
+}
+
+.grade-bar {
+  transform-origin: bottom;
+  transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1) 300ms;
+}
+
+.reveal[data-visible="false"] .grade-bar {
+  transform: scaleY(0.08);
+}
+
+.swap-first,
+.swap-second {
+  grid-area: 1 / 1;
+}
+
+.swap-first {
+  opacity: 0;
+}
+
+.row-now {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-brand="navy"]) {
+    scroll-behavior: smooth;
+  }
+
+  .hero-enter {
+    animation: hero-enter 1200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .swap-first {
+    animation: swap-first 7s ease infinite;
+  }
+
+  .swap-second {
+    animation: swap-second 7s ease infinite;
+  }
+
+  .step {
+    animation: step 9s ease infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top-bar,
+  .reveal .photo-settle,
+  .grade-bar {
+    transition: none;
+  }
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes swap-first {
+  0%,
+  38% {
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  44%,
+  94% {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+@keyframes swap-second {
+  0%,
+  38% {
+    opacity: 0;
+    filter: blur(4px);
+  }
+
+  44%,
+  94% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes step {
+  0%,
+  30% {
+    opacity: 1;
+  }
+
+  35%,
+  95% {
+    opacity: 0;
+  }
+}

@@ -7,14 +7,48 @@ import {
   posts,
   users,
 } from "@/db/schema";
+import { getStaffReportNavSummary } from "@/features/reports/queries";
 import { isValidUuid } from "@/lib/access";
+import { getCurrentUser } from "@/lib/auth";
 import type {
   TeacherAssignmentDetail,
   TeacherClassCardItem,
   TeacherClassDetail,
   TeacherDeskOverview,
+  TeacherNavigation,
   TeacherSubmissionRow,
 } from "./types";
+
+export async function getTeacherNavigation(): Promise<TeacherNavigation | null> {
+  const currentUser = await getCurrentUser();
+
+  if (!currentUser || currentUser.role !== "teacher") {
+    return null;
+  }
+
+  const [taughtPairs, reportSummary] = await Promise.all([
+    db.query.classSubjects.findMany({
+      where: eq(classSubjects.teacherId, currentUser.id),
+      with: { schoolClass: true, subject: true },
+    }),
+    getStaffReportNavSummary(currentUser),
+  ]);
+
+  return {
+    teacherName: currentUser.fullName,
+    classes: taughtPairs
+      .map((pair) => ({
+        classSubjectId: pair.id,
+        className: pair.schoolClass.name,
+        subjectName: pair.subject.name,
+      }))
+      .sort((firstClass, secondClass) =>
+        firstClass.className.localeCompare(secondClass.className),
+      ),
+    hasReports: currentUser.isCounselor || reportSummary.totalCount > 0,
+    newReportCount: reportSummary.newCount,
+  };
+}
 
 export async function getTeacherDeskOverview(
   teacherId: string,

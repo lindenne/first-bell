@@ -1,8 +1,10 @@
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { LoginForm } from "@/components/auth/LoginForm";
+import { LoginScreen } from "@/components/auth/LoginScreen";
 import { RouteLoading } from "@/components/foundations";
+import { getSchoolProfile } from "@/features/school/queries";
 import { getCurrentUser, getRoleHomePath } from "@/lib/auth";
+import { getServerI18n } from "@/lib/i18n/server";
 
 async function LoginContent() {
   const currentUser = await getCurrentUser();
@@ -11,7 +13,12 @@ async function LoginContent() {
     redirect(getRoleHomePath(currentUser.role));
   }
 
-  return <LoginForm />;
+  const [schoolProfile, { dictionary }] = await Promise.all([
+    getSchoolProfile(),
+    getServerI18n(),
+  ]);
+
+  return <LoginScreen dictionary={dictionary} schoolProfile={schoolProfile} />;
 }
 
 export default function LoginPage() {

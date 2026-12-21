@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Lora, Poppins } from "next/font/google";
+import {
+  JetBrains_Mono,
+  Lora,
+  Poppins,
+  Schibsted_Grotesk,
+} from "next/font/google";
 import { Suspense } from "react";
 import { ServerAppProviders } from "@/components/providers/ServerAppProviders";
 import { THEME_COOKIE_NAME } from "@/lib/theme/types";
@@ -21,6 +26,11 @@ const jetbrainsMonoFont = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+});
+
+const schibstedFont = Schibsted_Grotesk({
+  variable: "--font-schibsted",
+  subsets: ["latin"],
 });
 
 // Apply saved theme cookie before first paint so dark mode never flashes on reload.
@@ -46,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     poppinsFont.variable,
     loraFont.variable,
     jetbrainsMonoFont.variable,
+    schibstedFont.variable,
   ].join(" ");
 
   return (

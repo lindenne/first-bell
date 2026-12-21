@@ -52,8 +52,9 @@ export function Card({
   ...restProps
 }: CardProps) {
   const paddingClass = padded ? "p-4 sm:p-5" : "";
+  // The navy brand has no colored edges, so its cards keep a plain hairline.
   const accentClass = accentTone
-    ? ACCENT_BORDER_CLASSES[accentEdge][accentTone]
+    ? `${ACCENT_BORDER_CLASSES[accentEdge][accentTone]} in-data-[brand=navy]:border in-data-[brand=navy]:border-border-default`
     : "";
 
   return (
