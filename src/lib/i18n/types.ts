@@ -238,7 +238,6 @@ export interface Dictionary {
     gradedLabel: string;
     latestLabel: string;
     openClass: string;
-    backToDesk: string;
     rosterTab: string;
     publishClassesLabel: string;
     publishClassesHint: string;
@@ -520,6 +519,22 @@ export interface Dictionary {
     emptyText: string;
   };
   attendance: {
+    rollCallHint: string;
+    noteLabel: string;
+    notSavedYet: string;
+    absentNotice: string;
+    everyonePresent: string;
+    noTopic: string;
+    noStudents: string;
+    noSessionsInMonth: string;
+    saveFailed: string;
+    loadFailed: string;
+    statusWords: {
+      present: string;
+      sick: string;
+      excused: string;
+      absent: string;
+    };
     tabLabel: string;
     rollCallMode: string;
     recapMode: string;
@@ -531,7 +546,6 @@ export interface Dictionary {
     studentNotePlaceholder: string;
     saveAction: string;
     savedMessage: string;
-    recordedBadge: string;
     statusPresent: string;
     statusSick: string;
     statusExcused: string;
@@ -545,7 +559,6 @@ export interface Dictionary {
     recentSessionsTitle: string;
     noSessionsTitle: string;
     noSessionsDescription: string;
-    editSessionAction: string;
     alpaAlertBadge: string;
     studentCardTitle: string;
     viewHistoryAction: string;

@@ -1,5 +1,17 @@
 export type AttendanceStatus = "present" | "sick" | "excused" | "absent";
 
+export type StatusCounts = Record<AttendanceStatus, number>;
+
+export interface RollCallEntry {
+  status: AttendanceStatus;
+  note: string;
+}
+
+export interface RollCallDraft {
+  topicNote: string;
+  statuses: Record<string, RollCallEntry>;
+}
+
 export interface AttendanceRecordEntry {
   studentId: string;
   studentName: string;

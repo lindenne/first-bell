@@ -12,8 +12,8 @@ Design references in Figma:
 ## Rollout
 
 The landing page, login and teacher area use this brand now, through the
-`data-brand="navy"` scope in `src/styles/tokens.css`. In the teacher area only the menu
-and home are redesigned. Its other pages inherit the colors and type until their turn.
+`data-brand="navy"` scope in `src/styles/tokens.css`. In the teacher area only the menu,
+home and attendance are redesigned. Its other pages inherit the colors and type until their turn.
 The student and admin screens still use the earlier orange theme.
 
 Wrap a whole area in `BrandScope`, not a plain attribute, so its dialogs match too. When the last screen has moved,
@@ -116,6 +116,12 @@ must exist in the product. School details belong in the school profile.
 - Use `RowList` with hairlines for lists. Do not put a card around every item.
 - State a status in words. Ink means it needs action, grey means it does not.
 - Keep settings in the account menu, never in the top bar.
+- Write choices as whole words with `ChoiceGroup`, never as coded letters. The normal
+  answer stays quiet, an exception turns ink, and a problem turns red.
+- Start from the usual case so people only record exceptions.
+- Keep the main action and a live summary in a bar at the bottom of long forms.
+- Say plainly when work is not saved, and never drop it when someone looks elsewhere.
+- Use the `plain` tabs and tables on a page. The boxed ones remain for older screens.
 
 ## Avoid
 

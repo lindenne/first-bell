@@ -19,3 +19,9 @@ export interface NavMenuItem {
   title: string;
   description: string;
 }
+
+export interface ChoiceOption<ValueType extends string> {
+  value: ValueType;
+  label: string;
+  emphasis?: "quiet" | "strong" | "danger";
+}

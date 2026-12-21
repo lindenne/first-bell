@@ -3,9 +3,19 @@ import type { ReactNode } from "react";
 import { Button } from "./Button";
 import { Mono, Muted } from "./Typography";
 
-export function DataTable({ children }: { children: ReactNode }) {
+interface DataTableProps {
+  children: ReactNode;
+  plain?: boolean;
+}
+
+export function DataTable({ children, plain = false }: DataTableProps) {
+  // Plain tables sit on the page, so their text lines up with the headings above.
+  const edgeClass = plain
+    ? "[&_:is(th,td):first-child]:pl-0 [&_:is(th,td):last-child]:pr-0"
+    : "";
+
   return (
-    <div className="overflow-x-auto">
+    <div className={`overflow-x-auto ${edgeClass}`}>
       <table className="w-full border-collapse text-left">{children}</table>
     </div>
   );
@@ -22,16 +32,21 @@ export function TableToolbar({ children }: { children: ReactNode }) {
 export function TableHead({
   children,
   subtle = false,
+  plain = false,
 }: {
   children: ReactNode;
   subtle?: boolean;
+  plain?: boolean;
 }) {
   const bgClass = subtle ? "bg-subtle" : "";
+  const textClass = plain
+    ? "text-caption text-ink-secondary"
+    : "text-xs uppercase tracking-wider text-ink-muted";
 
   return (
     <thead>
       <tr
-        className={`border-b border-border-default font-heading text-xs uppercase tracking-wider text-ink-muted ${bgClass}`}
+        className={`border-b border-border-default font-heading ${textClass} ${bgClass}`}
       >
         {children}
       </tr>

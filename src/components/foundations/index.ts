@@ -3,6 +3,7 @@ export { Badge } from "./Badge";
 export { BrandScope } from "./BrandScope";
 export { BrandMark } from "./BrandMark";
 export { Button, getButtonClasses } from "./Button";
+export { ChoiceGroup } from "./ChoiceGroup";
 export { Dialog, DialogClose, DialogContent, DialogTrigger } from "./Dialog";
 export {
   Caption,
@@ -73,5 +74,6 @@ export type {
   ButtonSize,
   ButtonVariant,
   CardAccentEdge,
+  ChoiceOption,
   NavMenuItem,
 } from "./types";

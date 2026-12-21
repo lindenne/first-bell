@@ -1,16 +1,16 @@
 "use client";
 
-import { ArrowRight, Pencil, Plus } from "lucide-react";
+import { ArrowRight, Pencil } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition, type SubmitEvent } from "react";
 import {
-  BackLink,
   Badge,
   Body,
   Button,
   Card,
   CardLink,
   CardTitle,
+  Copy,
   DataTable,
   Dialog,
   DialogClose,
@@ -21,11 +21,11 @@ import {
   FilterPills,
   FormField,
   FormMessage,
+  Headline,
   Input,
   Label,
   Mono,
   Muted,
-  PageTitle,
   TableBody,
   TableCell,
   TableHead,
@@ -41,7 +41,7 @@ import {
 import { PostCommentsButton } from "@/components/comments/PostCommentsButton";
 import { AttachmentList } from "@/components/media/AttachmentList";
 import { VideoEmbed } from "@/components/media/VideoEmbed";
-import { TeacherAttendanceTab } from "@/components/teacher/TeacherAttendanceTab";
+import { TeacherAttendance } from "@/components/teacher/attendance/TeacherAttendance";
 import { TeacherExamsTab } from "@/components/teacher/TeacherExamsTab";
 import { TeacherGradebookTab } from "@/components/teacher/TeacherGradebookTab";
 import type { TeacherClassAttendancePayload } from "@/features/attendance/types";
@@ -328,20 +328,21 @@ export function TeacherClassView({
 
   return (
     <div className="space-y-6">
-      <div className="space-y-3 border-b border-border-default pb-5">
-        <BackLink href="/teacher">{teacherCopy.backToDesk}</BackLink>
+      <div>
+        <header className="flex flex-wrap items-end justify-between gap-6">
+          <div className="space-y-2">
+            <Headline as="h1">
+              {detail.className} {detail.subjectName}
+            </Headline>
 
-        <header className="flex flex-wrap items-end justify-between gap-4">
-          <div className="space-y-1">
-            <Mono>
-              {detail.className} · {detail.subjectCode}
-            </Mono>
-            <PageTitle>
-              {detail.className} — {detail.subjectName}
-            </PageTitle>
-            <Muted>
-              {detail.roster.length} {dictionary.common.students}
-            </Muted>
+            <Copy>
+              {detail.roster.length === 1
+                ? teacherCopy.home.oneStudent
+                : teacherCopy.home.studentCount.replace(
+                    "{count}",
+                    String(detail.roster.length),
+                  )}
+            </Copy>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -353,10 +354,7 @@ export function TeacherClassView({
               }}
             >
               <DialogTrigger asChild>
-                <Button variant="secondary" size="sm">
-                  <Plus className="h-3.5 w-3.5" />
-                  <span>{teacherCopy.postMaterial}</span>
-                </Button>
+                <Button variant="secondary">{teacherCopy.postMaterial}</Button>
               </DialogTrigger>
 
               <DialogContent
@@ -453,10 +451,7 @@ export function TeacherClassView({
               }}
             >
               <DialogTrigger asChild>
-                <Button variant="accent" size="sm">
-                  <Plus className="h-3.5 w-3.5" />
-                  <span>{teacherCopy.newAssignment}</span>
-                </Button>
+                <Button variant="accent">{teacherCopy.newAssignment}</Button>
               </DialogTrigger>
 
               <DialogContent
@@ -592,27 +587,27 @@ export function TeacherClassView({
       </div>
 
       <Tabs defaultValue={initialTab}>
-        <TabsList>
-          <TabsTrigger value="assignments">
-            {studentCopy.assignmentsTab} ({detail.assignments.length})
+        <TabsList plain>
+          <TabsTrigger plain value="assignments">
+            {studentCopy.assignmentsTab} {detail.assignments.length}
           </TabsTrigger>
 
-          <TabsTrigger value="materials">
-            {studentCopy.materialsTab} ({detail.posts.length})
+          <TabsTrigger plain value="materials">
+            {studentCopy.materialsTab} {detail.posts.length}
           </TabsTrigger>
 
-          <TabsTrigger value="roster">
-            {teacherCopy.rosterTab} ({detail.roster.length})
+          <TabsTrigger plain value="roster">
+            {teacherCopy.rosterTab} {detail.roster.length}
           </TabsTrigger>
 
-          <TabsTrigger value="grades">{teacherCopy.gradesTab}</TabsTrigger>
+          <TabsTrigger plain value="grades">{teacherCopy.gradesTab}</TabsTrigger>
 
-          <TabsTrigger value="exams">
-            {dictionary.exams.tabLabel} ({exams.length})
+          <TabsTrigger plain value="exams">
+            {dictionary.exams.tabLabel} {exams.length}
           </TabsTrigger>
 
           {initialAttendance ? (
-            <TabsTrigger value="attendance">
+            <TabsTrigger plain value="attendance">
               {dictionary.attendance.tabLabel}
             </TabsTrigger>
           ) : null}
@@ -835,8 +830,12 @@ export function TeacherClassView({
         </TabsContent>
 
         {initialAttendance ? (
-          <TabsContent value="attendance">
-            <TeacherAttendanceTab
+          <TabsContent
+            forceMount
+            value="attendance"
+            className="pt-4 data-[state=inactive]:hidden"
+          >
+            <TeacherAttendance
               roster={detail.roster}
               initialAttendance={initialAttendance}
             />
