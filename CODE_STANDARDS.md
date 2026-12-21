@@ -128,7 +128,13 @@ Keep UI components thin and readable by separating **types**, **data fetchers / 
 
 ---
 
-## 6. Localization & Security Basics
+## 6. Grades
+
+* **Average scores only with `getAveragePercent`** from `src/features/grading/average.ts`. Every score counts as a share of its maximum, so teachers and students always see the same number, and KKM is compared on the same 0 to 100 scale.
+
+---
+
+## 7. Localization & Security Basics
 
 * **No hardcoded user-facing strings in feature components.** Place UI copy in `src/lib/i18n/en.ts` (default) and `src/lib/i18n/id.ts`.
 * **Always enforce authorization inside fetchers and actions**, not just in layouts or middleware. Verify both the user's role and ownership/enrollment before reading or mutating records.

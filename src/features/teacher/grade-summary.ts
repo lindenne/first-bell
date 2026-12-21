@@ -1,15 +1,13 @@
+import { getScorePercent } from "@/features/grading/average";
 import type { TeacherGradebookCell, TeacherGradebookRow } from "./types";
 
-/** KKM is out of 100, so compare a share of the maximum and not the raw score. */
 export function isCellBelowKkm(
   cell: TeacherGradebookCell | undefined,
   kkm: number,
 ): boolean {
-  if (!cell || cell.score === null || cell.maxScore <= 0) {
-    return false;
-  }
+  const percent = cell ? getScorePercent(cell) : null;
 
-  return (cell.score / cell.maxScore) * 100 < kkm;
+  return percent !== null && percent < kkm;
 }
 
 export function isRowBelowKkm(row: TeacherGradebookRow, kkm: number): boolean {

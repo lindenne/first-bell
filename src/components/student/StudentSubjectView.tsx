@@ -24,6 +24,7 @@ import {
 import { PostCommentsButton } from "@/components/comments/PostCommentsButton";
 import { AttachmentList } from "@/components/media/AttachmentList";
 import { VideoEmbed } from "@/components/media/VideoEmbed";
+import { getAveragePercent } from "@/features/grading/average";
 import type { StudentExamListItem } from "@/features/exams/types";
 import type {
   StudentAssignmentStatus,
@@ -58,16 +59,7 @@ export function StudentSubjectView({
   const latestAnnouncement =
     detail.posts.find((postItem) => postItem.type === "announcement") ?? null;
 
-  const gradedAssignments = detail.assignments.filter(
-    (item) => item.status === "graded" && item.score !== null,
-  );
-  const studentAverage =
-    gradedAssignments.length > 0
-      ? gradedAssignments.reduce(
-          (runningSum, item) => runningSum + (item.score ?? 0),
-          0,
-        ) / gradedAssignments.length
-      : null;
+  const studentAverage = getAveragePercent(detail.assignments);
 
   const statusOptions: Array<{
     value: AssignmentStatusFilter;

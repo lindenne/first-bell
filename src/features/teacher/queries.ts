@@ -7,6 +7,7 @@ import {
   posts,
   users,
 } from "@/db/schema";
+import { getAveragePercent } from "@/features/grading/average";
 import { getStaffReportNavSummary } from "@/features/reports/queries";
 import { isValidUuid } from "@/lib/access";
 import { getCurrentUser } from "@/lib/auth";
@@ -191,7 +192,6 @@ export async function getTeacherClassDetail(
 
     let gradedCount = 0;
     let missingCount = 0;
-    let totalScore = 0;
 
     for (const assignmentRecord of pair.assignments) {
       const submissionMap = submissionsByAssignment.get(assignmentRecord.id);
@@ -207,7 +207,6 @@ export async function getTeacherClassDetail(
         };
       } else if (submissionRecord.score !== null) {
         gradedCount += 1;
-        totalScore += submissionRecord.score;
         cells[assignmentRecord.id] = {
           assignmentId: assignmentRecord.id,
           status: "graded",
@@ -231,7 +230,7 @@ export async function getTeacherClassDetail(
       cells,
       gradedCount,
       missingCount,
-      averageScore: gradedCount > 0 ? totalScore / gradedCount : null,
+      averageScore: getAveragePercent(Object.values(cells)),
     };
   });
 
