@@ -9,21 +9,32 @@ import {
   TextButton,
 } from "@/components/foundations";
 import { WeeklyScheduleDialog } from "@/components/schedule/WeeklyScheduleDialog";
-import type { ScheduleSlotItem, TeachingDay } from "@/features/schedule/types";
+import {
+  getLessonDetail,
+  getLessonHref,
+  getLessonName,
+} from "@/features/schedule/lesson-view";
+import type {
+  LessonAudience,
+  ScheduleSlotItem,
+  TeachingDay,
+} from "@/features/schedule/types";
 import { useLocale } from "@/lib/i18n/context";
 import { SCHEDULE_DAYS } from "@/lib/schedule";
 
-interface TeacherLessonListProps {
+interface TodayLessonsProps {
+  audience: LessonAudience;
   teachingDay: TeachingDay | null;
   slots: ScheduleSlotItem[];
   now: Date | null;
 }
 
-export function TeacherLessonList({
+export function TodayLessons({
+  audience,
   teachingDay,
   slots,
   now,
-}: TeacherLessonListProps) {
+}: TodayLessonsProps) {
   const { dictionary } = useLocale();
   const copy = dictionary.teacher.home;
   const [isWeekOpen, setIsWeekOpen] = useState(false);
@@ -58,7 +69,7 @@ export function TeacherLessonList({
 
             return (
               <li key={slot.id}>
-                <RowLink href={`/teacher/classes/${slot.classSubjectId}`}>
+                <RowLink href={getLessonHref(slot, audience)}>
                   <Caption className="w-12 shrink-0">{slot.startTime}</Caption>
 
                   <span className="min-w-0 flex-1">
@@ -67,10 +78,12 @@ export function TeacherLessonList({
                       emphasis
                       className="block truncate"
                     >
-                      {slot.className} {slot.subjectName}
+                      {getLessonName(slot, audience)}
                     </Caption>
 
-                    <Caption className="block truncate">{slot.room}</Caption>
+                    <Caption className="block truncate">
+                      {getLessonDetail(slot, audience)}
+                    </Caption>
                   </span>
 
                   <Caption tone="primary" emphasis>
@@ -90,6 +103,7 @@ export function TeacherLessonList({
       ) : null}
 
       <WeeklyScheduleDialog
+        audience={audience}
         slots={slots}
         initialDay={today}
         isOpen={isWeekOpen}

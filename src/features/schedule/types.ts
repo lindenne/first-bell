@@ -33,6 +33,9 @@ export interface AdminSchedulePageData {
   slots: ScheduleSlotItem[];
 }
 
+/** Who is looking at a timetable. It decides how a lesson is named and linked. */
+export type LessonAudience = "teacher" | "student";
+
 export interface TeachingDay {
   todaySlots: ScheduleSlotItem[];
   currentSlot: ScheduleSlotItem | null;

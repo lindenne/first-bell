@@ -185,10 +185,11 @@ export function NavLink({
     return (
       <Link
         href={href}
-        className={`flex min-h-14 flex-col items-center justify-center gap-1 font-heading text-xs font-medium transition-colors ${
+        aria-current={isActive ? "page" : undefined}
+        className={`-mt-px flex min-h-14 items-center justify-center border-t-2 font-heading text-caption font-medium transition-colors ${
           isActive
-            ? "text-accent-orange"
-            : "text-ink-secondary hover:text-ink-primary"
+            ? "border-ink-primary text-ink-primary"
+            : "border-transparent text-ink-secondary hover:text-ink-primary"
         }`}
       >
         {children}

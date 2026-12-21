@@ -1,19 +1,11 @@
 "use client";
 
-import { BookOpen, CheckSquare, ShieldAlert, User } from "lucide-react";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import {
-  BrandLink,
-  BrandMark,
-  CardTitle,
-  LocaleToggle,
-  NavLink,
-  ThemeToggle,
-} from "@/components/foundations";
+import { BrandScope, NavLink } from "@/components/foundations";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { useLocale } from "@/lib/i18n/context";
-import { useSchoolProfile } from "@/lib/school/context";
+import { SchoolBrandLink } from "./SchoolBrandLink";
 
 interface StudentShellProps {
   children: ReactNode;
@@ -22,95 +14,84 @@ interface StudentShellProps {
 export function StudentShell({ children }: StudentShellProps) {
   const pathname = usePathname();
   const { dictionary } = useLocale();
-  const schoolProfile = useSchoolProfile();
+  const copy = dictionary.student;
 
   const navItems = [
     {
       href: "/student",
-      label: dictionary.student.navClass,
-      icon: BookOpen,
+      label: copy.home.today,
       isActive:
         pathname === "/student" || pathname.startsWith("/student/subjects"),
     },
     {
       href: "/student/tasks",
-      label: dictionary.student.navTasks,
-      icon: CheckSquare,
+      label: copy.navTasks,
       isActive:
         pathname.startsWith("/student/tasks") ||
         pathname.startsWith("/student/assignments"),
     },
     {
       href: "/student/report",
-      label: dictionary.student.navReport,
-      icon: ShieldAlert,
+      label: copy.navReport,
       isActive: pathname.startsWith("/student/report"),
     },
     {
       href: "/student/account",
-      label: dictionary.student.navAccount,
-      icon: User,
+      label: copy.navAccount,
       isActive: pathname.startsWith("/student/account"),
     },
   ];
 
   return (
-    <div className="flex min-h-screen flex-col bg-canvas">
-      <header className="sticky top-0 z-20 border-b border-border-default bg-canvas/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-6">
-          <BrandLink href="/student" className="min-w-0 gap-2 sm:gap-2.5">
-            <BrandMark />
+    <BrandScope className="flex min-h-screen flex-col bg-canvas text-ink-primary">
+      <header className="sticky top-0 z-20 border-b border-border-default bg-canvas/85 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+          <div className="flex min-w-0 md:flex-1">
+            <SchoolBrandLink href="/student" />
+          </div>
 
-            <CardTitle
-              size="sm"
-              className="max-w-40 truncate whitespace-nowrap sm:max-w-56"
-            >
-              {schoolProfile.schoolName}
-            </CardTitle>
-          </BrandLink>
-
-          <nav className="hidden items-center gap-1 md:flex">
+          <nav
+            aria-label={dictionary.teacher.menuLabel}
+            className="hidden items-center gap-7 md:flex"
+          >
             {navItems.map((navItem) => (
               <NavLink
                 key={navItem.href}
                 href={navItem.href}
                 isActive={navItem.isActive}
-                layout="inline"
+                layout="plain"
               >
                 {navItem.label}
               </NavLink>
             ))}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+          <div className="-mr-2 flex justify-end md:flex-1">
             <NotificationBell />
-            <ThemeToggle />
-            <LocaleToggle />
           </div>
         </div>
       </header>
 
-      <main className="flex-1 pb-24 md:pb-10">{children}</main>
+      <main className="flex-1 pb-16 md:pb-0">{children}</main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-border-default bg-surface md:hidden">
-        <div className="mx-auto grid max-w-md grid-cols-4">
-          {navItems.map((navItem) => {
-            const IconComponent = navItem.icon;
-
-            return (
-              <NavLink
-                key={navItem.href}
-                href={navItem.href}
-                isActive={navItem.isActive}
-                layout="bottom"
-              >
-                <IconComponent className="h-4 w-4" />
-                <span>{navItem.label}</span>
-              </NavLink>
-            );
-          })}
+      {/* Students mostly use phones, so the menu sits where a thumb reaches. */}
+      <nav
+        aria-label={dictionary.teacher.menuLabel}
+        className="fixed inset-x-0 bottom-0 z-20 border-t border-border-default bg-canvas md:hidden"
+      >
+        <div className="grid grid-cols-4 px-2">
+          {navItems.map((navItem) => (
+            <NavLink
+              key={navItem.href}
+              href={navItem.href}
+              isActive={navItem.isActive}
+              layout="bottom"
+            >
+              {navItem.label}
+            </NavLink>
+          ))}
         </div>
       </nav>
-    </div>
+    </BrandScope>
   );
 }

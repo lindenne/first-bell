@@ -1,19 +1,15 @@
 "use client";
 
 import {
-  Badge,
-  Body,
+  Caption,
+  Copy,
   Dialog,
   DialogContent,
-  Divider,
-  Mono,
-  Muted,
 } from "@/components/foundations";
 import { AttachmentList } from "@/components/media/AttachmentList";
 import type { SchoolAnnouncementItem } from "@/features/announcements/types";
 import { formatShortDateTime } from "@/lib/date";
 import { useLocale } from "@/lib/i18n/context";
-import { getAudienceTone } from "./audience-tone";
 
 interface AnnouncementDetailDialogProps {
   announcement: SchoolAnnouncementItem | null;
@@ -42,31 +38,23 @@ export function AnnouncementDetailDialog({
         closeLabel={dictionary.common.close}
       >
         {announcement ? (
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center gap-2">
-              {announcement.isPinned ? (
-                <Badge tone="orange">{copy.pinnedBadge}</Badge>
-              ) : null}
+          <div className="space-y-5">
+            <Caption className="block">
+              {announcement.authorName},{" "}
+              {formatShortDateTime(announcement.createdAt, locale)}
+            </Caption>
 
-              <Badge tone={getAudienceTone(announcement.audience)}>
-                {copy.audiences[announcement.audience]}
-              </Badge>
+            <Copy
+              tone="primary"
+              className="whitespace-pre-wrap wrap-break-word border-t border-border-default pt-4"
+            >
+              {announcement.content}
+            </Copy>
 
-              <Mono>{formatShortDateTime(announcement.createdAt, locale)}</Mono>
-            </div>
-
-            <Divider />
-
-            <Body className="whitespace-pre-wrap">{announcement.content}</Body>
-
-            {announcement.attachments.length > 0 ? (
-              <AttachmentList
-                attachments={announcement.attachments}
-                showImagePreviews
-              />
-            ) : null}
-
-            <Muted size="sm">{announcement.authorName}</Muted>
+            <AttachmentList
+              attachments={announcement.attachments}
+              showImagePreviews
+            />
           </div>
         ) : null}
       </DialogContent>

@@ -1,9 +1,6 @@
 import { Suspense } from "react";
-import {
-  EmptyState,
-  PageContainer,
-  RouteLoading,
-} from "@/components/foundations";
+import { RouteLoading } from "@/components/foundations";
+import { StudentWithoutClass } from "@/components/student/home/StudentWithoutClass";
 import { StudentAccountView } from "@/components/student/StudentAccountView";
 import { getStudentClassOverview } from "@/features/student/queries";
 import { requireRole } from "@/lib/auth";
@@ -13,14 +10,7 @@ async function StudentAccountContent() {
   const overview = await getStudentClassOverview(studentUser.id);
 
   if (!overview) {
-    return (
-      <PageContainer>
-        <EmptyState
-          title="No class enrollment found"
-          description="Ask your school administrator to assign you to a class."
-        />
-      </PageContainer>
-    );
+    return <StudentWithoutClass />;
   }
 
   return <StudentAccountView overview={overview} />;

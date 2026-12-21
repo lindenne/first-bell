@@ -147,12 +147,38 @@ export interface Dictionary {
     admin: string;
   };
   student: {
-    homeroomKicker: string;
+    home: {
+      today: string;
+      classOnly: string;
+      openSubject: string;
+      todoTitle: string;
+      seeAll: string;
+      nothingToDo: string;
+      late: string;
+      dueToday: string;
+      dueTomorrow: string;
+      examLine: string;
+      examOpens: string;
+      examLocked: string;
+      examReady: string;
+      examReadyDetail: string;
+      examResumeTitle: string;
+      startExam: string;
+      resumeExam: string;
+      subjectsTitle: string;
+      subjectToDo: string;
+      subjectDone: string;
+      noSubjects: string;
+      attendanceTitle: string;
+      attendancePresent: string;
+      attendanceEmpty: string;
+      history: string;
+      noClassTitle: string;
+      noClassBody: string;
+    };
     homeroomLabel: string;
-    dueSoon: string;
     pendingCount: string;
     yourSubjects: string;
-    subjectsCount: string;
     navClass: string;
     navTasks: string;
     navReport: string;
@@ -165,7 +191,6 @@ export interface Dictionary {
     notTurnedIn: string;
     submitted: string;
     graded: string;
-    allDone: string;
     backToClass: string;
     dueLabel: string;
     noDueDate: string;
@@ -515,18 +540,14 @@ export interface Dictionary {
     pinAction: string;
     unpinAction: string;
     publishAction: string;
-    viewAll: string;
-    allDialogTitle: string;
     emptyTitle: string;
     emptyDescription: string;
     searchPlaceholder: string;
   };
   schedule: {
+    untilTime: string;
     pageTitle: string;
     addSlotButton: string;
-    todayStudentTitle: string;
-    todayTeacherTitle: string;
-    weeklyButton: string;
     weeklyDialogTitle: string;
     dayLabel: string;
     subjectTeacherLabel: string;
@@ -608,8 +629,6 @@ export interface Dictionary {
     noSessionsTitle: string;
     noSessionsDescription: string;
     alpaAlertBadge: string;
-    studentCardTitle: string;
-    viewHistoryAction: string;
     historyDialogTitle: string;
     noHistoryText: string;
     adminTitle: string;
@@ -750,7 +769,6 @@ export interface Dictionary {
     offlineStatus: string;
     essayPlaceholder: string;
     backToSubject: string;
-    activeExamsHomeTitle: string;
     examNotOpenYet: string;
     examWindowClosed: string;
     emptyAnswerLabel: string;

@@ -30,6 +30,14 @@ export function formatShortDate(
   }).format(new Date(dateValue));
 }
 
+/** 24 hour time, the way the timetable writes it. */
+export function formatTime(dateValue: Date | string, locale: Locale): string {
+  return new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(dateValue));
+}
+
 export function formatFullDate(dateValue: Date, locale: Locale): string {
   return new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-GB", {
     weekday: "long",
@@ -104,4 +112,17 @@ export function formatDateTimeInput(dateValue: Date | string | null): string {
     parsedDate.getTime() - parsedDate.getTimezoneOffset() * 60_000;
 
   return new Date(localTime).toISOString().slice(0, 16);
+}
+
+/** Whole calendar days from now, so tonight is 0 and tomorrow morning is 1. */
+export function getDaysUntil(dateValue: Date | string, now: Date): number {
+  const target = new Date(dateValue);
+  const targetDay = Date.UTC(
+    target.getFullYear(),
+    target.getMonth(),
+    target.getDate(),
+  );
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+
+  return (targetDay - today) / 86_400_000;
 }

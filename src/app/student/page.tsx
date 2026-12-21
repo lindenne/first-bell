@@ -1,10 +1,7 @@
 import { Suspense } from "react";
-import {
-  EmptyState,
-  PageContainer,
-  RouteLoading,
-} from "@/components/foundations";
-import { StudentClassView } from "@/components/student/StudentClassView";
+import { RouteLoading } from "@/components/foundations";
+import { StudentHome } from "@/components/student/home/StudentHome";
+import { StudentWithoutClass } from "@/components/student/home/StudentWithoutClass";
 import { getVisibleSchoolAnnouncementsForUser } from "@/features/announcements/queries";
 import { getStudentPersonalAttendance } from "@/features/attendance/queries";
 import { getStudentActiveExamsForHome } from "@/features/exams/queries";
@@ -19,7 +16,7 @@ async function StudentHomeContent() {
     announcements,
     scheduleSlots,
     attendanceSummary,
-    activeExams,
+    exams,
   ] = await Promise.all([
     getStudentClassOverview(studentUser.id),
     getVisibleSchoolAnnouncementsForUser(studentUser),
@@ -29,23 +26,16 @@ async function StudentHomeContent() {
   ]);
 
   if (!overview) {
-    return (
-      <PageContainer>
-        <EmptyState
-          title="No class enrollment found"
-          description="Ask your school administrator to assign you to a class."
-        />
-      </PageContainer>
-    );
+    return <StudentWithoutClass />;
   }
 
   return (
-    <StudentClassView
+    <StudentHome
       overview={overview}
       announcements={announcements}
       scheduleSlots={scheduleSlots}
       attendanceSummary={attendanceSummary}
-      activeExams={activeExams}
+      exams={exams}
     />
   );
 }

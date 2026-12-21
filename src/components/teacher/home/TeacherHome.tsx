@@ -1,15 +1,15 @@
 "use client";
 
+import { HomeAnnouncements } from "@/components/home/HomeAnnouncements";
+import { LessonPanel } from "@/components/home/LessonPanel";
+import { TodayLessons } from "@/components/home/TodayLessons";
 import type { SchoolAnnouncementItem } from "@/features/announcements/types";
 import { getTeachingDay } from "@/features/schedule/teaching-day";
 import type { ScheduleSlotItem } from "@/features/schedule/types";
 import type { TeacherDeskOverview } from "@/features/teacher/types";
 import { useClientClock } from "@/lib/use-client-clock";
-import { TeacherAnnouncements } from "./TeacherAnnouncements";
 import { TeacherClassList } from "./TeacherClassList";
 import { TeacherGreeting } from "./TeacherGreeting";
-import { TeacherLessonList } from "./TeacherLessonList";
-import { TeacherLessonPanel } from "./TeacherLessonPanel";
 
 interface TeacherHomeProps {
   overview: TeacherDeskOverview;
@@ -30,12 +30,14 @@ export function TeacherHome({
       <TeacherGreeting overview={overview} now={now} />
 
       <div className="grid gap-x-12 gap-y-10 grid-cols-1 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-        <TeacherLessonPanel
+        <LessonPanel
+          audience="teacher"
           teachingDay={teachingDay}
           hasSchedule={scheduleSlots.length > 0}
         />
 
-        <TeacherLessonList
+        <TodayLessons
+          audience="teacher"
           teachingDay={teachingDay}
           slots={scheduleSlots}
           now={now}
@@ -45,7 +47,7 @@ export function TeacherHome({
       <div className="grid gap-x-12 gap-y-12 grid-cols-1 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <TeacherClassList classes={overview.assignedClasses} />
 
-        <TeacherAnnouncements announcements={announcements} />
+        <HomeAnnouncements announcements={announcements} />
       </div>
     </div>
   );

@@ -11,10 +11,13 @@ Design references in Figma:
 
 ## Rollout
 
-The landing page, login and teacher area use this brand now, through the
+The landing page, login, teacher area and student area use this brand now, through the
 `data-brand="navy"` scope in `src/styles/tokens.css`. Every teacher page is redesigned, so
-copy its patterns when the student and admin screens get their turn.
-The student and admin screens still use the earlier orange theme.
+copy its patterns. In the student area only the menu and home are redesigned. Its other
+pages inherit the colors and type until their turn. Admin still uses the orange theme.
+
+Students mostly use phones. Design their pages at 390px first, keep the menu at the
+bottom, and give a due date its own column so it is never cut off.
 
 Wrap a whole area in `BrandScope`, not a plain attribute, so its dialogs match too. When the last screen has moved,
 lift the scoped values into `:root` and delete the old accents.

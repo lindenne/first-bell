@@ -15,13 +15,13 @@ import { useLocale } from "@/lib/i18n/context";
 
 const PREVIEW_COUNT = 3;
 
-interface TeacherAnnouncementsProps {
+interface HomeAnnouncementsProps {
   announcements: SchoolAnnouncementItem[];
 }
 
-export function TeacherAnnouncements({
+export function HomeAnnouncements({
   announcements,
-}: TeacherAnnouncementsProps) {
+}: HomeAnnouncementsProps) {
   const { locale, dictionary } = useLocale();
   const copy = dictionary.teacher.home;
   const [isShowingAll, setIsShowingAll] = useState(false);

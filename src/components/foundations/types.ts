@@ -26,7 +26,7 @@ export interface ChoiceOption<ValueType extends string> {
   emphasis?: "quiet" | "strong" | "danger";
 }
 
-export interface FilterRowOption<ValueType extends string> {
+export interface FilterRowOption<ValueType extends string | number> {
   value: ValueType;
   label: string;
   count: number;

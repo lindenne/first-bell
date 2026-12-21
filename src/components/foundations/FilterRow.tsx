@@ -2,7 +2,7 @@
 
 import type { FilterRowOption } from "./types";
 
-interface FilterRowProps<ValueType extends string> {
+interface FilterRowProps<ValueType extends string | number> {
   label: string;
   options: Array<FilterRowOption<ValueType>>;
   value: ValueType;
@@ -10,7 +10,7 @@ interface FilterRowProps<ValueType extends string> {
 }
 
 /** Filters as plain words with counts. An empty group stays visible but quiet. */
-export function FilterRow<ValueType extends string>({
+export function FilterRow<ValueType extends string | number>({
   label,
   options,
   value,
