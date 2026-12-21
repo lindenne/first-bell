@@ -57,14 +57,36 @@ export function MenuButton({
   );
 }
 
+interface TextButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  tone?: "inherit" | "danger";
+}
+
 export function TextButton({
+  children,
+  tone = "inherit",
+  ...restProps
+}: TextButtonProps) {
+  return (
+    <button
+      type="button"
+      className={`cursor-pointer whitespace-nowrap font-heading text-caption font-medium underline-offset-4 hover:underline disabled:cursor-not-allowed disabled:opacity-50 ${
+        tone === "danger" ? "text-accent-danger" : ""
+      }`}
+      {...restProps}
+    >
+      {children}
+    </button>
+  );
+}
+
+export function ImageButton({
   children,
   ...restProps
 }: ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
       type="button"
-      className="cursor-pointer whitespace-nowrap font-heading text-caption font-medium underline-offset-4 hover:underline"
+      className="block w-full cursor-zoom-in overflow-hidden rounded-control bg-subtle"
       {...restProps}
     >
       {children}

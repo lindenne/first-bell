@@ -43,7 +43,7 @@ import { AttachmentList } from "@/components/media/AttachmentList";
 import { VideoEmbed } from "@/components/media/VideoEmbed";
 import { TeacherAttendance } from "@/components/teacher/attendance/TeacherAttendance";
 import { TeacherExamsTab } from "@/components/teacher/TeacherExamsTab";
-import { TeacherGradebookTab } from "@/components/teacher/TeacherGradebookTab";
+import { TeacherGrades } from "./grades/TeacherGrades";
 import type { TeacherClassAttendancePayload } from "@/features/attendance/types";
 import type { ExamSummaryItem } from "@/features/exams/types";
 import {
@@ -814,7 +814,7 @@ export function TeacherClassView({
         </TabsContent>
 
         <TabsContent value="grades">
-          <TeacherGradebookTab
+          <TeacherGrades
             className={detail.className}
             subjectCode={detail.subjectCode}
             assignments={detail.assignments}

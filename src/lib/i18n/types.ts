@@ -196,6 +196,54 @@ export interface Dictionary {
     overdue: string;
   };
   teacher: {
+    assignment: {
+      outOf: string;
+      overview: string;
+      filterLabel: string;
+      filterToGrade: string;
+      filterGraded: string;
+      filterMissing: string;
+      turnedInAt: string;
+      late: string;
+      oneFile: string;
+      files: string;
+      grade: string;
+      instructions: string;
+      scoreOutOf: string;
+      saveAndNext: string;
+      waitingAfter: string;
+      noStudents: string;
+      deleteQuestion: string;
+    };
+    classwork: {
+      due: string;
+      filterLabel: string;
+      filterToGrade: string;
+      filterDone: string;
+      turnedIn: string;
+      toGrade: string;
+      empty: string;
+      noMatch: string;
+      emptyMaterials: string;
+      noMaterialMatch: string;
+      emptyStudents: string;
+      editTitle: string;
+      deleteQuestion: string;
+      actionFailed: string;
+    };
+    grades: {
+      classAverage: string;
+      noAverage: string;
+      classSummary: string;
+      studentSummary: string;
+      gradedOfTotal: string;
+      toGrade: string;
+      notTurnedIn: string;
+      filterLabel: string;
+      filterMissing: string;
+      filterBelowKkm: string;
+      empty: string;
+    };
     navToday: string;
     navClasses: string;
     menuLabel: string;
@@ -357,6 +405,24 @@ export interface Dictionary {
     sampleBody: string;
   };
   reports: {
+    staff: {
+      filterLabel: string;
+      noMatch: string;
+      happened: string;
+      sent: string;
+      oneMessage: string;
+      messages: string;
+      oneFile: string;
+      files: string;
+      whatHappened: string;
+      noMessages: string;
+      replyTo: string;
+      publicHint: string;
+      internalHint: string;
+      saveNote: string;
+      escalateAsk: string;
+      actionFailed: string;
+    };
     kicker: string;
     studentTitle: string;
     studentSubtitle: string;
@@ -510,6 +576,8 @@ export interface Dictionary {
     };
   };
   comments: {
+    deleteQuestion: string;
+    actionFailed: string;
     heading: string;
     buttonLabel: string;
     placeholder: string;
@@ -597,6 +665,45 @@ export interface Dictionary {
     savedMessage: string;
   };
   exams: {
+    teacher: {
+      questions: string;
+      oneQuestion: string;
+      minutes: string;
+      opens: string;
+      closes: string;
+      draft: string;
+      draftHint: string;
+      locked: string;
+      toGrade: string;
+      submitted: string;
+      pageMeta: string;
+      average: string;
+      noScores: string;
+      liveHint: string;
+      filterLabel: string;
+      filterLocked: string;
+      filterToGrade: string;
+      filterWorking: string;
+      filterGraded: string;
+      filterNotStarted: string;
+      answered: string;
+      submittedAt: string;
+      leftOnce: string;
+      leftTimes: string;
+      submitForThem: string;
+      submitQuestion: string;
+      noStudents: string;
+      points: string;
+      onePoint: string;
+      correct: string;
+      deleteQuestionAsk: string;
+      deleteExamAsk: string;
+      actionFailed: string;
+      answeredWith: string;
+      correctAnswer: string;
+      noAnswer: string;
+      questionNumber: string;
+    };
     tabLabel: string;
     createButton: string;
     createDialogTitle: string;

@@ -4,6 +4,7 @@ export { BrandScope } from "./BrandScope";
 export { BrandMark } from "./BrandMark";
 export { Button, getButtonClasses } from "./Button";
 export { ChoiceGroup } from "./ChoiceGroup";
+export { ConfirmButton } from "./ConfirmButton";
 export { Dialog, DialogClose, DialogContent, DialogTrigger } from "./Dialog";
 export {
   Caption,
@@ -22,6 +23,7 @@ export {
   type FilterPillOption,
   type StatusPillOption,
 } from "./FilterBar";
+export { FilterRow } from "./FilterRow";
 export { Checkbox, FormField, FormMessage, Input, Textarea } from "./Input";
 export {
   ActionCue,
@@ -30,17 +32,27 @@ export {
   BrandLink,
   ButtonLink,
   CardLink,
+  FileLink,
   NavLink,
   TextLink,
 } from "./Link";
 export { LocaleSwitch } from "./LocaleSwitch";
 export { LocaleToggle } from "./LocaleToggle";
 export { NavMenu } from "./NavMenu";
+export { Notice } from "./Notice";
+export { PageHeader } from "./PageHeader";
 export { PasswordInput } from "./PasswordInput";
 export { PopoverMenu } from "./PopoverMenu";
 export { Reveal } from "./Reveal";
 export { RosterMark } from "./RosterMark";
-export { MenuButton, RowButton, RowLink, RowList, TextButton } from "./Row";
+export {
+  ImageButton,
+  MenuButton,
+  RowButton,
+  RowLink,
+  RowList,
+  TextButton,
+} from "./Row";
 export { RouteLoading } from "./RouteLoading";
 export { Select } from "./Select";
 export { Card, Divider, InsetPanel, PageContainer } from "./Surface";
@@ -51,6 +63,7 @@ export {
   TableEmptyRow,
   TableHead,
   TableHeaderCell,
+  TableLink,
   TablePagination,
   TableRow,
   TableToolbar,
@@ -75,5 +88,6 @@ export type {
   ButtonVariant,
   CardAccentEdge,
   ChoiceOption,
+  FilterRowOption,
   NavMenuItem,
 } from "./types";

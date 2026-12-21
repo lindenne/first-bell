@@ -82,6 +82,33 @@ export function TextLink({ href, children }: TextLinkProps) {
   );
 }
 
+interface FileLinkProps {
+  href: string;
+  label?: string;
+  opensTab?: boolean;
+  children: ReactNode;
+}
+
+/** Text link to a stored file. A plain anchor, because files are not app pages. */
+export function FileLink({
+  href,
+  label,
+  opensTab = false,
+  children,
+}: FileLinkProps) {
+  return (
+    <a
+      href={href}
+      aria-label={label}
+      target={opensTab ? "_blank" : undefined}
+      rel={opensTab ? "noopener noreferrer" : undefined}
+      className="whitespace-nowrap font-heading text-caption font-medium underline-offset-4 hover:underline"
+    >
+      {children}
+    </a>
+  );
+}
+
 interface ActionCueProps {
   children: ReactNode;
 }
