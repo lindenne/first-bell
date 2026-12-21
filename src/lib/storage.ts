@@ -116,10 +116,7 @@ export function getAnonymousFileName(
   storageKey: string,
   fileNumber: number,
 ): string {
-  const extension = path.extname(storageKey);
-  const kind = extension === ".pdf" ? "file" : "photo";
-
-  return `${kind}-${fileNumber}${extension}`;
+  return `photo-${fileNumber}${path.extname(storageKey)}`;
 }
 
 function getUploadRootDirectory(): string {

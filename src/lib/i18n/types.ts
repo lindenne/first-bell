@@ -159,6 +159,7 @@ export interface Dictionary {
       emptyAnswer: string;
       fileLimit: string;
       addFile: string;
+      addPhoto: string;
       removeFile: string;
     };
     home: {

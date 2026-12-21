@@ -173,6 +173,7 @@ export const idDictionary: Dictionary = {
       emptyAnswer: "Tulis jawaban atau tambahkan foto atau PDF dulu.",
       fileLimit: "Paling banyak {count} file sekaligus.",
       addFile: "Tambah foto atau PDF",
+      addPhoto: "Tambah foto",
       removeFile: "Hapus",
     },
     home: {
@@ -686,7 +687,7 @@ export const idDictionary: Dictionary = {
       chooseCategory: "Pilih jenis kejadian",
       pledgeMissing: "Centang dulu bahwa laporanmu benar.",
       evidenceHint:
-        "Nama file dan info tersembunyi di foto, seperti lokasi, akan dihapus. Pastikan namamu tidak terlihat di gambar. PDF masih bisa menyimpan namamu, jadi lebih aman pakai foto.",
+        "Nama file dan info tersembunyi di foto, seperti lokasi, akan dihapus. Pastikan namamu tidak terlihat di gambar.",
       submitLimit:
         "Kamu bisa mengirim 2 laporan sehari. Untuk menambah cerita, buka laporan yang sudah dikirim.",
       sentBody:

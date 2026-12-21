@@ -171,6 +171,7 @@ export const enDictionary: Dictionary = {
       emptyAnswer: "Write an answer or add a photo or PDF first.",
       fileLimit: "You can add up to {count} files at a time.",
       addFile: "Add a photo or PDF",
+      addPhoto: "Add a photo",
       removeFile: "Remove",
     },
     home: {
@@ -680,7 +681,7 @@ export const enDictionary: Dictionary = {
       chooseCategory: "Choose what happened",
       pledgeMissing: "Please tick that your report is true.",
       evidenceHint:
-        "We remove the file name and hidden details such as location from photos. Check that the picture does not show your name. A PDF can still hold your name, so a photo is safer.",
+        "We remove the file name and hidden details such as location from photos. Check that the picture does not show your name.",
       submitLimit:
         "You can send 2 reports a day. To add something, open the report you already sent.",
       sentBody:

@@ -1,6 +1,6 @@
 "use server";
 
-import { and, asc, eq, inArray, isNull } from "drizzle-orm";
+import { and, asc, eq, inArray, isNull, notLike } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
 import {
@@ -12,7 +12,7 @@ import {
 } from "@/db/schema";
 import { createAndSendNotifications } from "@/features/notifications/service";
 import type { ActionResult } from "@/features/types";
-import { canTeacherAccessReport } from "@/lib/access";
+import { canTeacherAccessReport, isValidUuid } from "@/lib/access";
 import { requireRole } from "@/lib/auth";
 import {
   reportLookupRateLimiter,
@@ -24,6 +24,7 @@ import {
   normalizeTrackingCode,
 } from "@/lib/report-code";
 import { getAnonymousFileName } from "@/lib/storage";
+import { deleteUnusedFiles } from "@/lib/stored-files";
 import {
   addReportCollaboratorSchema,
   reportTrackingCodeSchema,
@@ -37,20 +38,49 @@ import type {
   SubmitReportActionResult,
 } from "./types";
 
-/** Moves uploaded files to a report and drops the uploader and the original file names. */
-async function attachAnonymousEvidence(
-  reportId: string,
-  studentId: string,
-  attachmentIds: string[],
-) {
-  const isUnusedUpload = and(
+async function hasNonPhoto(attachmentIds: string[]): Promise<boolean> {
+  const document = await db.query.attachments.findFirst({
+    where: and(
+      inArray(attachments.id, attachmentIds),
+      notLike(attachments.mimeType, "image/%"),
+    ),
+    columns: { id: true },
+  });
+
+  return Boolean(document);
+}
+
+function matchUnusedUploads(studentId: string, attachmentIds: string[]) {
+  return and(
     inArray(attachments.id, attachmentIds),
     eq(attachments.uploadedBy, studentId),
     isNull(attachments.postId),
     isNull(attachments.assignmentId),
     isNull(attachments.submissionId),
     isNull(attachments.reportId),
+    isNull(attachments.announcementId),
   );
+}
+
+async function discardUnusedUploads(
+  studentId: string,
+  attachmentIds: string[],
+) {
+  const removedFiles = await db
+    .delete(attachments)
+    .where(matchUnusedUploads(studentId, attachmentIds.filter(isValidUuid)))
+    .returning({ storageKey: attachments.storageKey });
+
+  await deleteUnusedFiles(removedFiles.map((file) => file.storageKey));
+}
+
+/** Moves uploaded files to a report and drops the uploader and the original file names. */
+async function attachAnonymousEvidence(
+  reportId: string,
+  studentId: string,
+  attachmentIds: string[],
+) {
+  const isUnusedUpload = matchUnusedUploads(studentId, attachmentIds);
 
   const evidenceFiles = await db.query.attachments.findMany({
     where: isUnusedUpload,
@@ -72,7 +102,7 @@ async function attachAnonymousEvidence(
   );
 }
 
-export async function submitBullyingReportAction(input: {
+interface SubmitReportInput {
   category: "physical" | "verbal" | "cyber" | "exclusion" | "other";
   location: string;
   incidentDate?: string;
@@ -80,9 +110,27 @@ export async function submitBullyingReportAction(input: {
   trustedTeacherId?: string;
   attachmentIds: string[];
   honestyConfirmed: boolean;
-}): Promise<SubmitReportActionResult> {
+}
+
+export async function submitBullyingReportAction(
+  input: SubmitReportInput,
+): Promise<SubmitReportActionResult> {
   const studentUser = await requireRole("student");
-  const cooldownState = reportSubmissionRateLimiter.checkBlocked(studentUser.id);
+  const result = await createAnonymousReport(studentUser.id, input);
+
+  // A refused upload still names the student, and sending it again would link them to the report.
+  if (!result.ok) {
+    await discardUnusedUploads(studentUser.id, input.attachmentIds);
+  }
+
+  return result;
+}
+
+async function createAnonymousReport(
+  studentId: string,
+  input: SubmitReportInput,
+): Promise<SubmitReportActionResult> {
+  const cooldownState = reportSubmissionRateLimiter.checkBlocked(studentId);
 
   if (cooldownState.isBlocked) {
     return {
@@ -124,6 +172,11 @@ export async function submitBullyingReportAction(input: {
     }
   }
 
+  // Documents can carry the writer's name inside, which would reveal the student.
+  if (await hasNonPhoto(attachmentIds)) {
+    return { ok: false, error: "Reports accept only photos and screenshots." };
+  }
+
   const trackingCode = generateTrackingCode();
   const trackingCodeHash = hashTrackingCode(trackingCode);
   const routedToCounselor = !trustedTeacherId;
@@ -145,7 +198,7 @@ export async function submitBullyingReportAction(input: {
   if (attachmentIds.length > 0) {
     await attachAnonymousEvidence(
       createdReport.id,
-      studentUser.id,
+      studentId,
       attachmentIds,
     );
   }
@@ -178,7 +231,7 @@ export async function submitBullyingReportAction(input: {
     })),
   );
 
-  reportSubmissionRateLimiter.recordFailure(studentUser.id);
+  reportSubmissionRateLimiter.recordFailure(studentId);
   revalidatePath("/teacher/reports");
 
   return { ok: true, trackingCode };

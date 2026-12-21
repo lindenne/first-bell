@@ -17,13 +17,14 @@ interface FileCollectorProps {
   hint: string;
   files: File[];
   onChange: (files: File[]) => void;
+  isPhotoOnly?: boolean;
   disabled?: boolean;
 }
 
 const MAX_FILES = 5;
 
 /**
- * Gathers photos and PDFs one by one. A phone camera hands over a single photo
+ * Gathers photos, and PDFs where allowed, one by one. A phone camera hands over a single photo
  * at a time, so each pick adds to what is already there.
  */
 export function FileCollector({
@@ -32,6 +33,7 @@ export function FileCollector({
   hint,
   files,
   onChange,
+  isPhotoOnly = false,
   disabled = false,
 }: FileCollectorProps) {
   const copy = useLocale().dictionary.student.work;
@@ -54,9 +56,9 @@ export function FileCollector({
       <FilePicker
         id={id}
         label={label}
-        buttonLabel={copy.addFile}
+        buttonLabel={isPhotoOnly ? copy.addPhoto : copy.addFile}
         hint={hint}
-        accept="image/*,.pdf"
+        accept={isPhotoOnly ? "image/*" : "image/*,.pdf"}
         multiple
         fileNames={[]}
         onFilesSelected={handleFilesSelected}

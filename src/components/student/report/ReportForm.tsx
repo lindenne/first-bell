@@ -202,6 +202,7 @@ export function ReportForm({ teacherOptions, onSent }: ReportFormProps) {
         hint={copy.evidenceHint}
         files={files}
         onChange={setFiles}
+        isPhotoOnly
         disabled={isPending}
       />
 

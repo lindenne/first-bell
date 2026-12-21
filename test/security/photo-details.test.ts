@@ -42,6 +42,6 @@ describe("hidden photo details", () => {
 
   it("names report evidence without the original file name", () => {
     expect(getAnonymousFileName("0b1c.jpg", 1)).toBe("photo-1.jpg");
-    expect(getAnonymousFileName("0b1c.pdf", 2)).toBe("file-2.pdf");
+    expect(getAnonymousFileName("0b1c.png", 2)).toBe("photo-2.png");
   });
 });

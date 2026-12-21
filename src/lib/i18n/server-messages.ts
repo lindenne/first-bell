@@ -55,6 +55,8 @@ const EXACT_MESSAGES: Record<string, string> = {
     "Notifikasi belum disiapkan untuk sekolah ini.",
   "Select a valid teacher.": "Pilih guru dulu.",
   "Select both a subject and a teacher.": "Pilih mata pelajaran dan guru dulu.",
+  "Reports accept only photos and screenshots.":
+    "Laporan hanya menerima foto dan screenshot.",
   "Selected teacher is not available.": "Guru yang dipilih tidak tersedia.",
   "Selected user is not an active teacher.":
     "Akun yang dipilih bukan guru aktif.",
