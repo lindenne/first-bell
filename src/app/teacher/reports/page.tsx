@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { RouteLoading } from "@/components/foundations";
-import { TeacherReportsView } from "@/components/teacher/TeacherReportsView";
+import { TeacherReports } from "@/components/teacher/reports/TeacherReports";
 import { getStaffReportList } from "@/features/reports/queries";
 import { requireRole } from "@/lib/auth";
 
@@ -9,7 +9,7 @@ async function TeacherReportsContent() {
   const reports = await getStaffReportList(teacherUser);
 
   return (
-    <TeacherReportsView
+    <TeacherReports
       reports={reports}
       isCounselor={teacherUser.isCounselor}
     />

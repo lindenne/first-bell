@@ -113,9 +113,12 @@ Keep UI components thin and readable by separating **types**, **data fetchers / 
 ## 5. Styling & Foundations Discipline
 
 * **Never write ad-hoc typography or raw hex colors in feature pages.** Always use primitives from `src/components/foundations/`:
-  * App screens: `PageTitle`, `SectionTitle`, `Body`, `Muted`, `Mono`, `Card`, `Button`, `Badge`
+  * Redesigned app screens: `PageHeader`, `SectionTitle`, `Copy`, `Caption`, `RowList` with `RowLink` or `RowButton`, `FilterRow`, `ChoiceGroup`, `Notice`, `Button`, `TextButton`
+  * Older app screens, until their redesign: `PageTitle`, `Body`, `Muted`, `Mono`, `Card`, `Badge`
   * Landing page: `DisplayTitle`, `Headline`, `EditorialTitle`, `LeadText`, `Copy`, `Caption`
   * Landing motion: `Reveal`, with its styles in `src/styles/landing.css`
+* **Ask before deleting.** Use `ConfirmButton` for anything that cannot be undone.
+* **Close a dialog before moving to another page.** Next keeps the previous page in memory, so an open dialog comes back with the Back button.
 * **Use semantic CSS tokens** (`var(--bg-canvas)`, `var(--ink-primary)`, `var(--brand-navy)`, etc.) so both **Light** and **Dark** modes work consistently everywhere.
 * Follow `.agents/skills/brand-guidelines/SKILL.md`:
   * One typeface: **Schibsted Grotesk**, Regular and Medium

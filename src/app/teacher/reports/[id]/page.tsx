@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { RouteLoading } from "@/components/foundations";
-import { TeacherReportDetailView } from "@/components/teacher/TeacherReportDetailView";
+import { TeacherReport } from "@/components/teacher/reports/TeacherReport";
 import { getStaffReportDetail } from "@/features/reports/queries";
 import { requireRole } from "@/lib/auth";
 
@@ -21,7 +21,7 @@ async function TeacherReportDetailContent({
   }
 
   return (
-    <TeacherReportDetailView
+    <TeacherReport
       detail={detail}
       isCounselor={teacherUser.isCounselor}
     />
