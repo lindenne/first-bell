@@ -84,6 +84,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `DATABASE_URL` | Yes | PostgreSQL connection string |
 | `UPLOAD_DIR` | No | Local directory for uploaded files and school logo (defaults to `./uploads`) |
 | `ALLOWED_ACTION_ORIGINS` | Prod | Comma-separated domain(s) allowed for Next.js Server Actions behind a proxy |
+| `CRON_SECRET` | Optional | Bearer secret protecting `/api/cron/reminders` |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | Optional | Web Push VAPID public key |
 | `VAPID_PRIVATE_KEY` | Optional | Web Push VAPID private key |
 | `VAPID_SUBJECT` | Optional | Contact URI for Web Push (e.g. `mailto:admin@school.sch.id`) |
