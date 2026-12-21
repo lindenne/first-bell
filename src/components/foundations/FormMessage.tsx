@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
+import { Caption } from "./Editorial";
 import { Notice } from "./Notice";
-import { InsetPanel } from "./Surface";
-import { Body } from "./Typography";
 
 interface FormMessageProps {
   tone: "error" | "success";
@@ -12,15 +11,18 @@ interface FormMessageProps {
 export function FormMessage({
   tone,
   children,
-  className,
+  className = "",
 }: FormMessageProps) {
   if (tone === "error") {
     return <Notice tone="danger">{children}</Notice>;
   }
 
   return (
-    <InsetPanel className={className}>
-      <Body className="text-xs">{children}</Body>
-    </InsetPanel>
+    <Caption
+      tone="primary"
+      className={`block rounded-lg border border-border-default bg-elevated p-3 sm:p-4 ${className}`}
+    >
+      {children}
+    </Caption>
   );
 }

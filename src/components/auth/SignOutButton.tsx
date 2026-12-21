@@ -26,7 +26,7 @@ export function SignOutButton({
   function handleSignOut() {
     startTransition(async () => {
       try {
-        // Detach this browser push endpoint so the next account on this device never gets stale alerts.
+        // Stop push here so the next account on this device never gets these alerts.
         await disableBrowserPush();
       } catch {
         // Proceed with sign out even if browser push cleanup fails.

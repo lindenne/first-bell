@@ -16,12 +16,12 @@ import type {
 } from "@/features/exams/types";
 import { useLocale } from "@/lib/i18n/context";
 
-export interface AnswerDraft {
+interface AnswerDraft {
   selectedOption: ExamOptionLetter | null;
   essayText: string;
 }
 
-export type SyncState = "saved" | "saving" | "offline";
+type SyncState = "saved" | "saving" | "offline";
 
 type AnswerMap = Record<string, AnswerDraft>;
 

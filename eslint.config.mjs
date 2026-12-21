@@ -17,7 +17,7 @@ const eslintConfig = defineConfig([
             {
               name: "next/link",
               message:
-                "Use Foundations link primitives (CardLink, BrandLink, ActionLink, BackLink, ButtonLink, NavLink) instead of raw next/link.",
+                "Use Foundations link primitives (RowLink, TextLink, ButtonLink, NavLink, BrandLink) instead of raw next/link.",
             },
             {
               name: "react",
@@ -30,6 +30,16 @@ const eslintConfig = defineConfig([
       ],
       "no-restricted-syntax": [
         "error",
+        {
+          selector: "JSXOpeningElement[name.name='a']",
+          message:
+            "Use Foundations FileLink, TextLink, or RowLink instead of a raw <a> outside src/components/foundations/.",
+        },
+        {
+          selector: "JSXOpeningElement[name.name=/^(h[1-6]|p)$/]",
+          message:
+            "Use Foundations typography (Headline, SectionTitle, Copy, Caption) instead of raw text elements outside src/components/foundations/.",
+        },
         {
           selector: "JSXOpeningElement[name.name='button']",
           message:

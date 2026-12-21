@@ -3,8 +3,8 @@
 import * as RadixDialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
-import { useBrandName } from "./BrandScope";
-import { CardTitle, Muted } from "./Typography";
+import { Caption } from "./Editorial";
+import { SectionTitle } from "./Typography";
 
 export const Dialog = RadixDialog.Root;
 export const DialogTrigger = RadixDialog.Trigger;
@@ -25,28 +25,24 @@ export function DialogContent({
   size = "md",
   children,
 }: DialogContentProps) {
-  const brandName = useBrandName();
   const widthClass = size === "lg" ? "max-w-2xl" : "max-w-lg";
 
   return (
     <RadixDialog.Portal>
-      <RadixDialog.Overlay
-        data-brand={brandName}
-        className="fixed inset-0 z-40 bg-[var(--overlay-backdrop)] backdrop-blur-[2px]" />
+      <RadixDialog.Overlay className="fixed inset-0 z-40 bg-(--overlay-backdrop) backdrop-blur-[2px]" />
 
       <RadixDialog.Content
-        data-brand={brandName}
-        className={`fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[calc(100%-2rem)] ${widthClass} -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-border-strong bg-surface p-5 sm:p-6 focus:outline-none`}
+        className={`fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[calc(100%-2rem)] ${widthClass} -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-lg border border-border-strong bg-surface p-5 sm:p-6 focus:outline-none`}
       >
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1">
             <RadixDialog.Title asChild>
-              <CardTitle>{title}</CardTitle>
+              <SectionTitle size="sm">{title}</SectionTitle>
             </RadixDialog.Title>
 
             {description ? (
               <RadixDialog.Description asChild>
-                <Muted>{description}</Muted>
+                <Caption className="block">{description}</Caption>
               </RadixDialog.Description>
             ) : null}
           </div>

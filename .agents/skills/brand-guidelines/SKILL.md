@@ -9,21 +9,13 @@ Design references in Figma:
 - Landing page: https://www.figma.com/design/PNcYnnKPToR1f9kCd2qmFH
 - App screens: https://www.figma.com/design/BWt2MwoQajoba3N7D4BTyL
 
-## Rollout
+## Where it lives
 
-The landing page, login, teacher area and student area use this brand now, through the
-`data-brand="navy"` scope in `src/styles/tokens.css`. Every teacher page is redesigned, so
-copy its patterns. The student area is done too.
-Every Admin page is redesigned too. What remains is moving the scoped colors into `:root`
-and removing the old accents and unused foundations.
+Every page uses this brand. Colors for light and dark mode are in `src/styles/tokens.css`,
+type sizes are in `src/app/globals.css`, and components are in `src/components/foundations/`.
 
 Students mostly use phones. Design their pages at 390px first, keep the menu at the
 bottom, and give a due date its own column so it is never cut off.
-
-Wrap a whole area in `BrandScope`, not a plain attribute, so its dialogs match too. When the last screen has moved,
-lift the scoped values into `:root` and delete the old accents.
-
-Do not add new orange, blue or green accents, Poppins, or Lora to any screen.
 
 ## Principles
 
@@ -125,7 +117,6 @@ must exist in the product. School details belong in the school profile.
 - Start from the usual case so people only record exceptions.
 - Keep the main action and a live summary in a bar at the bottom of long forms.
 - Say plainly when work is not saved, and never drop it when someone looks elsewhere.
-- Use the `plain` tabs and tables on a page. The boxed ones remain for older screens.
 
 ## Avoid
 

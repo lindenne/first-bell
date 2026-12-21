@@ -20,7 +20,7 @@ function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
   return outputArray;
 }
 
-export function isBrowserPushSupported(): boolean {
+function isBrowserPushSupported(): boolean {
   if (typeof window === "undefined") {
     return false;
   }

@@ -301,7 +301,7 @@ export const classComments = pgTable(
   "class_comments",
   {
     id: uuid("id").defaultRandom().primaryKey(),
-    // Monotonic sequence preserves exact order when multiple students submit in the same millisecond.
+    // Keeps the exact order when several students write in the same millisecond.
     seq: serial("seq").notNull(),
     postId: uuid("post_id").references(() => posts.id, { onDelete: "cascade" }),
     assignmentId: uuid("assignment_id").references(() => assignments.id, {

@@ -40,12 +40,12 @@ export function StudentTasks({
       <PageHeader title={copy.work.pageTitle} />
 
       <Tabs defaultValue={initialTab}>
-        <TabsList plain>
-          <TabsTrigger plain value="tasks">
+        <TabsList>
+          <TabsTrigger value="tasks">
             {copy.assignmentsTab}
           </TabsTrigger>
 
-          <TabsTrigger plain value="exams">
+          <TabsTrigger value="exams">
             {dictionary.exams.tabLabel} {openExamCount || null}
           </TabsTrigger>
         </TabsList>

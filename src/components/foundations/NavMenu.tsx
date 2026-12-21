@@ -19,7 +19,7 @@ export function NavMenu({ label, items }: NavMenuProps) {
               <Link
                 href={menuItem.href}
                 onClick={closeMenu}
-                className="block rounded-md px-3 py-2.5 font-heading text-caption transition-colors hover:bg-subtle"
+                className="block rounded-md px-3 py-2.5 text-caption transition-colors hover:bg-subtle"
               >
                 <span className="block font-medium">{menuItem.title}</span>
 

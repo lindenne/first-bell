@@ -65,7 +65,7 @@ export function TrackedReport({
       });
 
       if (!result.ok) {
-        setErrorMessage(reportCopy.staff.actionFailed);
+        setErrorMessage(dictionary.common.actionFailed);
 
         return;
       }

@@ -34,12 +34,12 @@ export function AdminClass({ detail }: AdminClassProps) {
       </PageHeader>
 
       <Tabs defaultValue="teachers">
-        <TabsList plain>
-          <TabsTrigger plain value="teachers">
+        <TabsList>
+          <TabsTrigger value="teachers">
             {copy.teachersTab}
           </TabsTrigger>
 
-          <TabsTrigger plain value="students">
+          <TabsTrigger value="students">
             {copy.studentsTab} {detail.students.length}
           </TabsTrigger>
         </TabsList>

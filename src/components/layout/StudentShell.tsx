@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { BrandScope, NavLink } from "@/components/foundations";
+import { NavLink } from "@/components/foundations";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { useLocale } from "@/lib/i18n/context";
 import { SchoolBrandLink } from "./SchoolBrandLink";
@@ -45,7 +45,7 @@ export function StudentShell({ children }: StudentShellProps) {
 
   // A running exam marks itself with data-focus-mode, which takes the menu away.
   return (
-    <BrandScope className="group/shell flex min-h-screen flex-col bg-canvas text-ink-primary">
+    <div className="group/shell flex min-h-screen flex-col bg-canvas text-ink-primary">
       <header className="group-has-data-focus-mode/shell:hidden sticky top-0 z-20 border-b border-border-default bg-canvas/85 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
           <div className="flex min-w-0 md:flex-1">
@@ -94,6 +94,6 @@ export function StudentShell({ children }: StudentShellProps) {
           ))}
         </div>
       </nav>
-    </BrandScope>
+    </div>
   );
 }

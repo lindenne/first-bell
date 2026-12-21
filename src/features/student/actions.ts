@@ -88,7 +88,7 @@ export async function submitAssignmentAction(input: {
   const submissionId = savedSubmission.id;
 
   if (attachmentIds.length > 0) {
-    // Only bind unattached files uploaded by this student so no one can hijack another user's upload.
+    // Only bind this student's own unattached files so no one can take over an upload.
     await db
       .update(attachments)
       .set({ submissionId })

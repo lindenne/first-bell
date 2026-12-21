@@ -1,4 +1,4 @@
-export type NotificationType =
+type NotificationType =
   | "material_posted"
   | "assignment_posted"
   | "assignment_graded"

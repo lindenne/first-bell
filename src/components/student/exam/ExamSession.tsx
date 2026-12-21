@@ -80,11 +80,9 @@ export function ExamSession({ data, attempt }: ExamSessionProps) {
       <header className="sticky top-0 z-10 border-b border-border-default bg-canvas">
         <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-5 py-2 sm:px-8">
           <div className="min-w-0">
-            <h1 className="truncate">
-              <Caption tone="primary" emphasis>
-                {data.title}
-              </Caption>
-            </h1>
+            <Caption as="h1" tone="primary" emphasis className="truncate">
+              {data.title}
+            </Caption>
 
             <Caption
               tone={session.syncState === "offline" ? "danger" : "secondary"}
@@ -121,7 +119,7 @@ export function ExamSession({ data, attempt }: ExamSessionProps) {
 
           <Copy
             tone="primary"
-            className="select-none whitespace-pre-wrap wrap-break-word text-lg"
+            className="select-none whitespace-pre-wrap wrap-break-word"
           >
             {question.prompt}
           </Copy>

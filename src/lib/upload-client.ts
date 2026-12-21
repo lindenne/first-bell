@@ -1,4 +1,4 @@
-export interface UploadBatchResult {
+interface UploadBatchResult {
   attachmentIds: string[];
   error?: string;
 }

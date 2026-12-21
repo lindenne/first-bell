@@ -62,10 +62,7 @@ This document defines the coding conventions for the **School SI** codebase. Eve
   ```tsx
   return (
     <PageContainer>
-      <header>
-        <Kicker>Homeroom Class</Kicker>
-        <PageTitle>Class 7A</PageTitle>
-      </header>
+      <PageHeader title="Class 7A" />
 
       <section>
         <SectionTitle>Due Soon</SectionTitle>
@@ -113,8 +110,7 @@ Keep UI components thin and readable by separating **types**, **data fetchers / 
 ## 5. Styling & Foundations Discipline
 
 * **Never write ad-hoc typography or raw hex colors in feature pages.** Always use primitives from `src/components/foundations/`:
-  * Redesigned app screens: `PageHeader`, `SectionTitle`, `Copy`, `Caption`, `RowList` with `RowLink` or `RowButton`, `FilterRow`, `ChoiceGroup`, `Notice`, `Button`, `TextButton`
-  * Older app screens, until their redesign: `PageTitle`, `Body`, `Muted`, `Mono`, `Card`, `Badge`
+  * App screens: `PageHeader`, `SectionTitle`, `Copy`, `Caption`, `RowList` with `RowLink` or `RowButton`, `FilterRow`, `ChoiceGroup`, `Notice`, `Button`, `TextButton`
   * Landing page: `DisplayTitle`, `Headline`, `EditorialTitle`, `LeadText`, `Copy`, `Caption`
   * Landing motion: `Reveal`, with its styles in `src/styles/landing.css`
 * **Ask before deleting.** Use `ConfirmButton` for anything that cannot be undone.
@@ -124,7 +120,8 @@ Keep UI components thin and readable by separating **types**, **data fetchers / 
   * One typeface: **Schibsted Grotesk**, Regular and Medium
   * Navy and white, with red only for late, absent or below KKM
   * Hairlines and space instead of nested cards and badges
-* **The new brand is rolling out screen by screen.** New and redesigned screens opt in with `data-brand="navy"`. Do not add new uses of the older orange, blue and green accents, Poppins, or Lora.
+* **Do not add colored accents or a second typeface.** `src/styles/tokens.css` holds every color for both modes.
+* **ESLint enforces this.** Raw links, text elements, buttons, tables and form fields fail the lint check outside `src/components/foundations/`.
 
 ---
 

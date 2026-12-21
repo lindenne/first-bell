@@ -85,9 +85,9 @@ export function TeacherClassView({
       </PageHeader>
 
       <Tabs defaultValue={initialTab}>
-        <TabsList plain>
+        <TabsList>
           {tabs.map((tab) => (
-            <TabsTrigger key={tab.value} plain value={tab.value}>
+            <TabsTrigger key={tab.value} value={tab.value}>
               {tab.label} {tab.count}
             </TabsTrigger>
           ))}

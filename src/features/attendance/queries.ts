@@ -23,7 +23,11 @@ export async function getDatabaseCurrentDate(): Promise<{
   currentMonth: string;
 }> {
   const result = await db.execute<{ today_date: string; month_key: string }>(
-    sql`SELECT TO_CHAR(CURRENT_DATE, 'YYYY-MM-DD') AS today_date, TO_CHAR(CURRENT_DATE, 'YYYY-MM') AS month_key`,
+    sql`
+      SELECT
+        TO_CHAR(CURRENT_DATE, 'YYYY-MM-DD') AS today_date,
+        TO_CHAR(CURRENT_DATE, 'YYYY-MM') AS month_key
+    `,
   );
 
   return {

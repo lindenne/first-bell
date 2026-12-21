@@ -9,7 +9,7 @@ import type { LandingBrandedProps } from "./types";
 
 export function LandingPage({ copy, appName }: LandingBrandedProps) {
   return (
-    <div data-brand="navy" className="min-h-screen bg-canvas text-ink-primary">
+    <div className="min-h-screen bg-canvas text-ink-primary">
       <LandingTopBar copy={copy} appName={appName} />
 
       <main>

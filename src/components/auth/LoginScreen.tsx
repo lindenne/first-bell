@@ -28,7 +28,6 @@ export function LoginScreen({ dictionary, schoolProfile }: LoginScreenProps) {
 
   return (
     <div
-      data-brand="navy"
       className="relative flex min-h-svh flex-col bg-canvas text-ink-primary lg:grid lg:grid-cols-[minmax(30rem,5fr)_7fr]"
     >
       <header className="absolute top-7 left-7 z-10 text-brand-on-navy sm:left-9 lg:top-10 lg:left-20 lg:text-ink-primary">

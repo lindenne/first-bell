@@ -79,7 +79,7 @@ export function QuestionDialog({
       });
 
       if (!result.ok) {
-        setErrorMessage(result.error ?? copy.teacher.actionFailed);
+        setErrorMessage(result.error ?? dictionary.common.actionFailed);
 
         return;
       }

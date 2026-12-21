@@ -38,7 +38,7 @@ export function ImportPeople({ initialKind }: ImportPeopleProps) {
       const preview = await previewImportAction({ kind, text });
 
       if (!preview.ok || !preview.rows) {
-        setErrorMessage(preview.error ?? dictionary.admin.actionFailed);
+        setErrorMessage(preview.error ?? dictionary.common.actionFailed);
 
         return;
       }
@@ -55,7 +55,7 @@ export function ImportPeople({ initialKind }: ImportPeopleProps) {
       const savedResult = await runImportAction({ kind, text, sharedPassword });
 
       if (!savedResult.ok) {
-        setErrorMessage(savedResult.error ?? dictionary.admin.actionFailed);
+        setErrorMessage(savedResult.error ?? dictionary.common.actionFailed);
 
         return;
       }

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 const ROW_CLASS =
-  "-mx-3 flex w-[calc(100%+1.5rem)] cursor-pointer items-center gap-4 rounded-md px-3 text-left font-heading text-caption transition-colors hover:bg-subtle";
+  "-mx-3 flex w-[calc(100%+1.5rem)] cursor-pointer items-center gap-4 rounded-md px-3 text-left text-caption transition-colors hover:bg-subtle";
 
 interface RowListProps {
   children: ReactNode;
@@ -19,12 +19,13 @@ export function RowList({ children }: RowListProps) {
 
 interface RowLinkProps {
   href: string;
+  onClick?: () => void;
   children: ReactNode;
 }
 
-export function RowLink({ href, children }: RowLinkProps) {
+export function RowLink({ href, onClick, children }: RowLinkProps) {
   return (
-    <Link href={href} className={`${ROW_CLASS} py-4`}>
+    <Link href={href} onClick={onClick} className={`${ROW_CLASS} py-4`}>
       {children}
     </Link>
   );
@@ -49,7 +50,7 @@ export function MenuButton({
   return (
     <button
       type="button"
-      className="block w-full cursor-pointer rounded-md px-3 py-2.5 text-left font-heading text-caption font-medium transition-colors hover:bg-subtle disabled:opacity-50"
+      className="block w-full cursor-pointer rounded-md px-3 py-2.5 text-left text-caption font-medium transition-colors hover:bg-subtle disabled:opacity-50"
       {...restProps}
     >
       {children}
@@ -69,7 +70,7 @@ export function TextButton({
   return (
     <button
       type="button"
-      className={`cursor-pointer whitespace-nowrap font-heading text-caption font-medium underline-offset-4 hover:underline disabled:cursor-not-allowed disabled:opacity-50 ${
+      className={`cursor-pointer whitespace-nowrap text-caption font-medium underline-offset-4 hover:underline disabled:cursor-not-allowed disabled:opacity-50 ${
         tone === "danger" ? "text-accent-danger" : ""
       }`}
       {...restProps}

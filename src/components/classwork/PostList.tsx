@@ -15,7 +15,7 @@ import { VideoEmbed } from "@/components/media/VideoEmbed";
 import { formatShortDateTime } from "@/lib/date";
 import { useLocale } from "@/lib/i18n/context";
 
-export interface ClassPost {
+interface ClassPost {
   id: string;
   type: "announcement" | "material";
   title: string;

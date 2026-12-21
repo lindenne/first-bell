@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition, type SubmitEvent } from "react";
 import {
   Button,
+  Caption,
+  CheckRow,
   Dialog,
   DialogClose,
   DialogContent,
@@ -13,7 +15,7 @@ import {
   FormMessage,
   Input,
   Label,
-  SelectChip,
+  RowList,
   Textarea,
 } from "@/components/foundations";
 import { VideoEmbed } from "@/components/media/VideoEmbed";
@@ -152,17 +154,20 @@ function PublishForm({ kind, classes, onPublished }: PublishFormProps) {
         <div className="space-y-2">
           <Label className="block">{copy.publishClassesLabel}</Label>
 
-          <div className="flex flex-wrap gap-2">
+          <RowList>
             {classes.map((taughtClass) => (
-              <SelectChip
-                key={taughtClass.classSubjectId}
-                selected={selectedClassIds.includes(taughtClass.classSubjectId)}
-                onClick={() => toggleClass(taughtClass.classSubjectId)}
-              >
-                {taughtClass.className} {taughtClass.subjectName}
-              </SelectChip>
+              <li key={taughtClass.classSubjectId}>
+                <CheckRow
+                  checked={selectedClassIds.includes(taughtClass.classSubjectId)}
+                  onChange={() => toggleClass(taughtClass.classSubjectId)}
+                >
+                  <Caption tone="primary">
+                    {taughtClass.className} {taughtClass.subjectName}
+                  </Caption>
+                </CheckRow>
+              </li>
             ))}
-          </div>
+          </RowList>
         </div>
       ) : null}
 

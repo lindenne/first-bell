@@ -20,7 +20,7 @@ import type {
   TeacherExamDetail,
 } from "./types";
 
-export async function getDatabaseNow(): Promise<Date> {
+async function getDatabaseNow(): Promise<Date> {
   const result = await db.execute<{ now_ts: Date | string }>(
     sql`SELECT NOW() AS now_ts`,
   );

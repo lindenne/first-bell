@@ -103,12 +103,12 @@ export function StudentReport({ teacherOptions }: StudentReportProps) {
           setErrorMessage(null);
         }}
       >
-        <TabsList plain>
-          <TabsTrigger plain value="submit">
+        <TabsList>
+          <TabsTrigger value="submit">
             {reportCopy.submitTab}
           </TabsTrigger>
 
-          <TabsTrigger plain value="track">
+          <TabsTrigger value="track">
             {copy.trackTab}
           </TabsTrigger>
         </TabsList>

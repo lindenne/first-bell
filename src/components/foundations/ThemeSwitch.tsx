@@ -12,7 +12,7 @@ export function ThemeSwitch() {
     <button
       type="button"
       onClick={toggleTheme}
-      className="cursor-pointer font-heading text-caption font-medium underline-offset-4 hover:underline"
+      className="cursor-pointer text-caption font-medium underline-offset-4 hover:underline"
     >
       {theme === "light"
         ? dictionary.common.switchToDark

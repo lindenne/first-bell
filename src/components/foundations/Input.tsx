@@ -3,10 +3,11 @@ import type {
   ReactNode,
   TextareaHTMLAttributes,
 } from "react";
-import { Body, Label, Muted } from "./Typography";
+import { Caption } from "./Editorial";
+import { Label } from "./Typography";
 
 const SHARED_INPUT_CLASS =
-  "w-full rounded-control border border-border-strong bg-surface px-3.5 font-body text-control text-ink-primary placeholder:text-ink-muted transition-colors autofill:shadow-[inset_0_0_0_100rem_var(--bg-surface)] autofill:[-webkit-text-fill-color:var(--ink-primary)] focus:border-focus focus:outline-none aria-invalid:border-accent-danger disabled:opacity-50";
+  "w-full rounded-control border border-border-strong bg-surface px-3.5 text-control text-ink-primary placeholder:text-ink-secondary transition-colors autofill:shadow-[inset_0_0_0_100rem_var(--bg-surface)] autofill:[-webkit-text-fill-color:var(--ink-primary)] focus:border-focus focus:outline-none aria-invalid:border-accent-danger disabled:opacity-50";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   compact?: boolean;
@@ -67,10 +68,10 @@ export function Checkbox({
         checked={checked}
         disabled={disabled}
         onChange={(event) => onChange(event.target.checked)}
-        className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-accent-orange disabled:opacity-50"
+        className="mt-0.75 h-4 w-4 shrink-0 cursor-pointer accent-ink-primary disabled:opacity-50"
       />
 
-      <Body className="text-xs">{label}</Body>
+      <Caption tone="primary">{label}</Caption>
     </label>
   );
 }
@@ -99,10 +100,12 @@ export function FormField({
       <div>{children}</div>
 
       {error ? (
-        <p className="font-heading text-xs text-accent-danger">{error}</p>
+        <Caption tone="danger" className="block">
+          {error}
+        </Caption>
       ) : null}
 
-      {!error && hint ? <Muted className="text-xs">{hint}</Muted> : null}
+      {!error && hint ? <Caption className="block">{hint}</Caption> : null}
     </div>
   );
 }

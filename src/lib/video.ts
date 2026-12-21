@@ -1,4 +1,4 @@
-export interface ParsedVideoLink {
+interface ParsedVideoLink {
   kind: "embed" | "external";
   embedUrl: string | null;
   originalUrl: string;

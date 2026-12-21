@@ -74,7 +74,7 @@ export interface AdminClassRow {
   subjectCount: number;
 }
 
-export interface AdminYearOption {
+interface AdminYearOption {
   id: string;
   name: string;
   isActive: boolean;
@@ -161,14 +161,14 @@ export interface AdminClassSubject {
   isUsed: boolean;
 }
 
-export interface AdminStudentOption {
+interface AdminStudentOption {
   id: string;
   username: string;
   fullName: string;
   className: string | null;
 }
 
-export interface AdminOtherClass {
+interface AdminOtherClass {
   id: string;
   name: string;
   teacherBySubject: Record<string, string>;
@@ -234,7 +234,7 @@ export interface ImportPreviewResult {
   rows?: ImportRow[];
 }
 
-export interface ImportCredential {
+interface ImportCredential {
   username: string;
   fullName: string;
   className: string;

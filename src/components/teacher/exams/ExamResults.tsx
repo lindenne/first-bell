@@ -71,7 +71,7 @@ export function ExamResults({ detail, onChanged }: ExamResultsProps) {
       const result = await action();
 
       if (!result.ok) {
-        setErrorMessage(result.error ?? copy.actionFailed);
+        setErrorMessage(result.error ?? dictionary.common.actionFailed);
       }
 
       await onChanged();

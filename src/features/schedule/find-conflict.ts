@@ -59,12 +59,15 @@ export async function findScheduleConflict(input: {
       continue;
     }
 
-    if (existingSlot.classSubject.classId === targetPair.classId) {
-      return `Class ${targetPair.schoolClass.name} already has ${existingSlot.classSubject.subject.name} (${existingSlot.startTime} - ${existingSlot.endTime}).`;
+    const { classSubject: busyPair, startTime, endTime } = existingSlot;
+    const busyTime = `${startTime} - ${endTime}`;
+
+    if (busyPair.classId === targetPair.classId) {
+      return `Class ${targetPair.schoolClass.name} already has ${busyPair.subject.name} (${busyTime}).`;
     }
 
-    if (existingSlot.classSubject.teacherId === targetPair.teacherId) {
-      return `${targetPair.teacher.fullName} already teaches ${existingSlot.classSubject.schoolClass.name} (${existingSlot.startTime} - ${existingSlot.endTime}).`;
+    if (busyPair.teacherId === targetPair.teacherId) {
+      return `${targetPair.teacher.fullName} already teaches ${busyPair.schoolClass.name} (${busyTime}).`;
     }
   }
 

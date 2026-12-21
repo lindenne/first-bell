@@ -41,7 +41,7 @@ export function ChoiceGroup<ValueType extends string>({
       {options.map((option) => (
         <label
           key={option.value}
-          className={`relative flex min-h-11 cursor-pointer items-center justify-center whitespace-nowrap rounded-control border border-transparent px-3 font-heading text-caption font-medium text-ink-secondary transition-colors hover:text-ink-primary has-disabled:cursor-not-allowed has-disabled:opacity-60 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus ${SELECTED_CLASSES[option.emphasis ?? "quiet"]}`}
+          className={`relative flex min-h-11 cursor-pointer items-center justify-center whitespace-nowrap rounded-control border border-transparent px-3 text-caption font-medium text-ink-secondary transition-colors hover:text-ink-primary has-disabled:cursor-not-allowed has-disabled:opacity-60 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus ${SELECTED_CLASSES[option.emphasis ?? "quiet"]}`}
         >
           <input
             type="radio"

@@ -267,7 +267,7 @@ export const addReportCollaboratorSchema = z.object({
   teacherId: z.uuid(),
 });
 
-export const announcementAudienceSchema = z.enum([
+const announcementAudienceSchema = z.enum([
   "all",
   "students",
   "teachers",
@@ -340,14 +340,14 @@ export const updateClassCommentSchema = z.object({
     .max(1000, "Comment must be 1000 characters or fewer."),
 });
 
-export const attendanceStatusSchema = z.enum([
+const attendanceStatusSchema = z.enum([
   "present",
   "sick",
   "excused",
   "absent",
 ]);
 
-export const attendanceDateSchema = z
+const attendanceDateSchema = z
   .string()
   .trim()
   .regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD date format.");
@@ -403,9 +403,9 @@ export const updateSchoolProfileSchema = z.object({
     .transform((value) => (value && value.length > 0 ? value : null)),
 });
 
-export const examOptionLetterSchema = z.enum(["A", "B", "C", "D"]);
+const examOptionLetterSchema = z.enum(["A", "B", "C", "D"]);
 
-export const examQuestionTypeSchema = z.enum(["multiple_choice", "essay"]);
+const examQuestionTypeSchema = z.enum(["multiple_choice", "essay"]);
 
 const optionalExamDateSchema = z
   .string()

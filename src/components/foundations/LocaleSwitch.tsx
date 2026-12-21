@@ -14,7 +14,7 @@ export function LocaleSwitch() {
       type="button"
       lang={nextLocale}
       onClick={() => setLocale(nextLocale)}
-      className="cursor-pointer font-heading text-caption font-medium underline-offset-4 hover:underline"
+      className="cursor-pointer text-caption font-medium underline-offset-4 hover:underline"
     >
       {nextLocaleName}
     </button>

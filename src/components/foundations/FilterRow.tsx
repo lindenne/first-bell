@@ -28,7 +28,7 @@ export function FilterRow<ValueType extends string | number>({
           type="button"
           aria-pressed={option.value === value}
           onClick={() => onChange(option.value)}
-          className="min-h-11 shrink-0 cursor-pointer whitespace-nowrap font-heading text-caption font-medium text-ink-secondary underline-offset-8 transition-colors hover:text-ink-primary aria-pressed:text-ink-primary aria-pressed:underline aria-pressed:decoration-2"
+          className="min-h-11 shrink-0 cursor-pointer whitespace-nowrap text-caption font-medium text-ink-secondary underline-offset-8 transition-colors hover:text-ink-primary aria-pressed:text-ink-primary aria-pressed:underline aria-pressed:decoration-2"
         >
           {option.label}{" "}
           <span className="font-normal tabular-nums">{option.count}</span>

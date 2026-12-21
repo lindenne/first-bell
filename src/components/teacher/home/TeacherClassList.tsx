@@ -2,6 +2,7 @@
 
 import {
   Caption,
+  Copy,
   RowLink,
   RowList,
   SectionTitle,
@@ -30,9 +31,9 @@ export function TeacherClassList({ classes }: TeacherClassListProps) {
           {classes.map((taughtClass) => (
             <li key={taughtClass.classSubjectId}>
               <RowLink href={`/teacher/classes/${taughtClass.classSubjectId}`}>
-                <span className="w-12 shrink-0 text-lg font-medium">
+                <Copy tone="primary" emphasis className="w-12 shrink-0">
                   {taughtClass.className}
-                </span>
+                </Copy>
 
                 <span className="min-w-0 flex-1">
                   <Caption tone="primary" emphasis className="block truncate">

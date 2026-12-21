@@ -38,7 +38,7 @@ export interface StudentClassOverview {
   upcomingTasks: StudentTaskSummary[];
 }
 
-export interface StudentPostItem {
+interface StudentPostItem {
   id: string;
   type: "announcement" | "material";
   title: string;

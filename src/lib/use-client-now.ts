@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-// Resolve current time only on the client after mount so Next.js prerendering and hydration stay deterministic.
+// Read the time only after mount so the server and the browser draw the same page.
 export function useClientNowMs(): number | null {
   const [nowMs, setNowMs] = useState<number | null>(null);
 

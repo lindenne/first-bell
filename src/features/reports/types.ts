@@ -52,7 +52,7 @@ export interface StaffReportListItem {
   createdAt: Date;
 }
 
-export interface ReportCollaboratorItem {
+interface ReportCollaboratorItem {
   teacherId: string;
   fullName: string;
   isCounselor: boolean;

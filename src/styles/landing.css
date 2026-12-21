@@ -97,7 +97,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html:has([data-brand="navy"]) {
+  html {
     scroll-behavior: smooth;
   }
 

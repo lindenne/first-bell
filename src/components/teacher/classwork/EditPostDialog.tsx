@@ -48,7 +48,7 @@ export function EditPostDialog({ post, onClose }: EditPostDialogProps) {
       const result = await action();
 
       if (!result.ok) {
-        setErrorMessage(result.error ?? copy.actionFailed);
+        setErrorMessage(result.error ?? dictionary.common.actionFailed);
 
         return;
       }

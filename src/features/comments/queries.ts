@@ -5,7 +5,7 @@ import { canStudentAccessClass, isValidUuid } from "@/lib/access";
 import type { AuthenticatedUser } from "@/lib/auth";
 import type { ClassCommentItem, CommentTarget } from "./types";
 
-export interface AuthorizedCommentContext {
+interface AuthorizedCommentContext {
   targetType: "post" | "assignment";
   targetId: string;
   title: string;

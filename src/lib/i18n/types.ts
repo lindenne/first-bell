@@ -5,39 +5,32 @@ export type Locale = "en" | "id";
 export const LOCALE_COOKIE_NAME = "school_si_locale";
 export const DEFAULT_LOCALE: Locale = "en";
 
-export interface LandingMenuCopy {
+interface LandingMenuCopy {
   title: string;
   description: string;
 }
 
 export interface Dictionary {
   common: {
+    actionFailed: string;
     switchToDark: string;
     switchToLight: string;
     appName: string;
-    appTagline: string;
     lightMode: string;
     darkMode: string;
     languageLabel: string;
     save: string;
     cancel: string;
     close: string;
-    open: string;
     view: string;
-    back: string;
     loading: string;
     signOut: string;
-    previewBanner: string;
     active: string;
     inactive: string;
-    searchPlaceholder: string;
     all: string;
-    students: string;
-    noData: string;
-    previous: string;
-    next: string;
     download: string;
     openOriginal: string;
+    openVideo: string;
   };
   landing: {
     navStudents: string;
@@ -102,20 +95,6 @@ export interface Dictionary {
       counselorReply: string;
     };
   };
-  portal: {
-    kicker: string;
-    title: string;
-    subtitle: string;
-    openLogin: string;
-    openStudent: string;
-    openTeacher: string;
-    openAdmin: string;
-    openFoundations: string;
-    studentSummary: string;
-    teacherSummary: string;
-    adminSummary: string;
-    foundationsSummary: string;
-  };
   auth: {
     signingIn: string;
     showPassword: string;
@@ -127,12 +106,9 @@ export interface Dictionary {
     loginTitle: string;
     loginSubtitle: string;
     usernameLabel: string;
-    usernamePlaceholder: string;
     passwordLabel: string;
-    passwordPlaceholder: string;
     signInButton: string;
     forgotNote: string;
-    quickPreviewLabel: string;
     changePasswordButton: string;
     changePasswordTitle: string;
     changePasswordDescription: string;
@@ -142,9 +118,9 @@ export interface Dictionary {
     passwordUpdatedMessage: string;
   };
   roles: {
+    admin: string;
     student: string;
     teacher: string;
-    admin: string;
   };
   student: {
     account: {
@@ -179,7 +155,6 @@ export interface Dictionary {
       fileLimit: string;
       addFile: string;
       removeFile: string;
-      sendFailed: string;
     };
     home: {
       today: string;
@@ -211,19 +186,15 @@ export interface Dictionary {
       noClassBody: string;
     };
     homeroomLabel: string;
-    pendingCount: string;
-    yourSubjects: string;
     navTasks: string;
     navReport: string;
     navAccount: string;
     materialsTab: string;
     assignmentsTab: string;
     turnIn: string;
-    notTurnedIn: string;
     submitted: string;
     graded: string;
     noDueDate: string;
-    maxScoreLabel: string;
     yourAnswerLabel: string;
     yourAnswerPlaceholder: string;
     attachPhotoLabel: string;
@@ -242,7 +213,6 @@ export interface Dictionary {
     assignment: {
       maxBelowScore: string;
       outOf: string;
-      overview: string;
       filterLabel: string;
       filterToGrade: string;
       filterGraded: string;
@@ -272,7 +242,6 @@ export interface Dictionary {
       emptyStudents: string;
       editTitle: string;
       deleteQuestion: string;
-      actionFailed: string;
     };
     grades: {
       classAverage: string;
@@ -316,17 +285,10 @@ export interface Dictionary {
       showAll: string;
       showLess: string;
     };
-    deskKicker: string;
-    greetingPrefix: string;
-    teachingCountPrefix: string;
-    classesUnit: string;
-    yourClasses: string;
     postMaterial: string;
     newAssignment: string;
     toGrade: string;
-    missing: string;
     turnedIn: string;
-    latestLabel: string;
     openClass: string;
     rosterTab: string;
     publishClassesLabel: string;
@@ -341,13 +303,9 @@ export interface Dictionary {
     studentColumn: string;
     statusColumn: string;
     scoreColumn: string;
-    actionColumn: string;
     notSubmittedYet: string;
     editPost: string;
     deletePost: string;
-    filterGraded: string;
-    filterMissing: string;
-    searchStudentPlaceholder: string;
     noMatchingStudents: string;
     videoUrlLabel: string;
     videoUrlHint: string;
@@ -664,7 +622,6 @@ export interface Dictionary {
       academicYearsHint: string;
       schoolHint: string;
     };
-    actionFailed: string;
     noMatch: string;
     academicYears: string;
     schoolSettings: string;
@@ -675,21 +632,6 @@ export interface Dictionary {
     subjects: string;
     users: string;
     classColumn: string;
-  };
-  foundations: {
-    kicker: string;
-    title: string;
-    subtitle: string;
-    paletteHeading: string;
-    typographyHeading: string;
-    controlsHeading: string;
-    interactiveHeading: string;
-    dialogTrigger: string;
-    dialogTitle: string;
-    dialogDescription: string;
-    emptyTitle: string;
-    emptyDescription: string;
-    sampleBody: string;
   };
   reports: {
     student: {
@@ -743,7 +685,6 @@ export interface Dictionary {
       internalHint: string;
       saveNote: string;
       escalateAsk: string;
-      actionFailed: string;
     };
     studentTitle: string;
     submitTab: string;
@@ -795,7 +736,6 @@ export interface Dictionary {
     staffReplyPlaceholder: string;
     internalNotePlaceholder: string;
     counselorBadge: string;
-    toggleCounselorAction: string;
     involvedStaffTitle: string;
     involveTeacherPlaceholder: string;
     involveTeacherAction: string;
@@ -804,8 +744,7 @@ export interface Dictionary {
   notifications: {
     buttonLabel: string;
     title: string;
-    emptyTitle: string;
-    emptyDescription: string;
+    empty: string;
     markAllRead: string;
     unreadBadge: string;
     pushLabel: string;
@@ -875,7 +814,6 @@ export interface Dictionary {
     clashDetail: string;
     unscheduledTitle: string;
     untilTime: string;
-    pageTitle: string;
     weeklyDialogTitle: string;
     dayLabel: string;
     subjectTeacherLabel: string;
@@ -905,7 +843,6 @@ export interface Dictionary {
   };
   comments: {
     deleteQuestion: string;
-    actionFailed: string;
     heading: string;
     buttonLabel: string;
     placeholder: string;
@@ -1054,7 +991,6 @@ export interface Dictionary {
       correct: string;
       deleteQuestionAsk: string;
       deleteExamAsk: string;
-      actionFailed: string;
       answeredWith: string;
       correctAnswer: string;
       noAnswer: string;

@@ -76,16 +76,16 @@ export function StudentSubject({ detail, exams }: StudentSubjectProps) {
       ) : null}
 
       <Tabs defaultValue="assignments">
-        <TabsList plain>
-          <TabsTrigger plain value="assignments">
+        <TabsList>
+          <TabsTrigger value="assignments">
             {copy.assignmentsTab} {detail.assignments.length}
           </TabsTrigger>
 
-          <TabsTrigger plain value="materials">
+          <TabsTrigger value="materials">
             {copy.materialsTab} {detail.posts.length}
           </TabsTrigger>
 
-          <TabsTrigger plain value="exams">
+          <TabsTrigger value="exams">
             {dictionary.exams.tabLabel} {exams.length}
           </TabsTrigger>
         </TabsList>

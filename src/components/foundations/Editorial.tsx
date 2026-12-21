@@ -31,7 +31,7 @@ export function DisplayTitle({
 }: EditorialTextProps) {
   return (
     <h1
-      className={`text-balance font-heading text-display md:whitespace-pre-line font-medium ${className}`}
+      className={`text-balance text-display md:whitespace-pre-line font-medium ${className}`}
       {...restProps}
     >
       {children}
@@ -48,7 +48,7 @@ export function Headline({
 }: TitleProps) {
   return (
     <TitleElement
-      className={`whitespace-pre-line font-heading text-headline font-medium ${TONE_CLASSES[tone]} ${className}`}
+      className={`whitespace-pre-line text-headline font-medium ${TONE_CLASSES[tone]} ${className}`}
       {...restProps}
     >
       {children}
@@ -65,7 +65,7 @@ export function EditorialTitle({
 }: TitleProps) {
   return (
     <TitleElement
-      className={`whitespace-pre-line font-heading text-title font-medium ${TONE_CLASSES[tone]} ${className}`}
+      className={`whitespace-pre-line text-title font-medium ${TONE_CLASSES[tone]} ${className}`}
       {...restProps}
     >
       {children}
@@ -80,7 +80,7 @@ export function LeadText({
 }: EditorialTextProps) {
   return (
     <p
-      className={`font-body text-lead text-ink-primary ${className}`}
+      className={`text-lead text-ink-primary ${className}`}
       {...restProps}
     >
       {children}
@@ -97,7 +97,7 @@ export function Copy({
 }: TonedTextProps) {
   return (
     <p
-      className={`font-body text-copy ${TONE_CLASSES[tone]} ${
+      className={`text-copy ${TONE_CLASSES[tone]} ${
         emphasis ? "font-medium" : ""
       } ${className}`}
       {...restProps}
@@ -107,21 +107,26 @@ export function Copy({
   );
 }
 
+interface CaptionProps extends TonedTextProps {
+  as?: "span" | "h1";
+}
+
 export function Caption({
   children,
   tone = "secondary",
+  as: TextElement = "span",
   emphasis = false,
   className = "",
   ...restProps
-}: TonedTextProps) {
+}: CaptionProps) {
   return (
-    <span
-      className={`font-body text-caption ${TONE_CLASSES[tone]} ${
+    <TextElement
+      className={`text-caption ${TONE_CLASSES[tone]} ${
         emphasis ? "font-medium" : ""
       } ${className}`}
       {...restProps}
     >
       {children}
-    </span>
+    </TextElement>
   );
 }

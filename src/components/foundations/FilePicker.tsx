@@ -28,9 +28,9 @@ export function FilePicker({
     <FormField id={id} label={label} hint={hint}>
       <label
         htmlFor={id}
-        className="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-border-strong bg-elevated px-3 py-2.5 font-heading text-xs font-medium text-ink-primary transition-colors hover:bg-subtle"
+        className="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-border-strong bg-elevated px-3 py-2.5 text-xs font-medium text-ink-primary transition-colors hover:bg-subtle"
       >
-        <Upload className="h-4 w-4 shrink-0 text-accent-orange" />
+        <Upload className="h-4 w-4 shrink-0 text-ink-primary" />
         <span className="truncate">
           {fileNames.length > 0 ? fileNames.join(", ") : buttonLabel}
         </span>

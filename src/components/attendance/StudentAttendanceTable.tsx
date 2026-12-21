@@ -45,8 +45,8 @@ export function StudentAttendanceTable<
   return (
     <>
       <div className="hidden border-y border-border-default sm:block">
-        <DataTable plain>
-          <TableHead plain>
+        <DataTable>
+          <TableHead>
             <TableHeaderCell>{dictionary.teacher.studentColumn}</TableHeaderCell>
             <TableHeaderCell align="right">{copy.statusPresent}</TableHeaderCell>
             <TableHeaderCell align="right">{copy.statusSick}</TableHeaderCell>

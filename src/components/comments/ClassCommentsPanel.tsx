@@ -113,7 +113,7 @@ export function ClassCommentsPanel({
       });
 
       if (!result.ok) {
-        setErrorMessage(result.error ?? copy.actionFailed);
+        setErrorMessage(result.error ?? dictionary.common.actionFailed);
 
         return;
       }
@@ -142,7 +142,7 @@ export function ClassCommentsPanel({
       });
 
       if (!result.ok) {
-        setErrorMessage(result.error ?? copy.actionFailed);
+        setErrorMessage(result.error ?? dictionary.common.actionFailed);
 
         return;
       }
@@ -197,7 +197,7 @@ export function ClassCommentsPanel({
     startTransition(async () => {
       const result = await deleteClassCommentAction(commentId);
       if (!result.ok) {
-        setErrorMessage(result.error ?? copy.actionFailed);
+        setErrorMessage(result.error ?? dictionary.common.actionFailed);
 
         return;
       }

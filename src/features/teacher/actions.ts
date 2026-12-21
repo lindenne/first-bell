@@ -101,7 +101,7 @@ export async function createPostAction(input: {
             ),
           );
       } else {
-        // Clone metadata rows referencing the same stored file so multi class posts stay independent.
+        // Each class gets its own row for the same stored file, so posts stay independent.
         await db.insert(attachments).values(
           uploadedFiles.map((fileRecord) => ({
             postId: createdPost.id,
@@ -397,7 +397,7 @@ export async function updateAssignmentAction(input: {
   if (highestScore !== null && maxScore < highestScore) {
     return {
       ok: false,
-      error: `A student already has ${highestScore}, so the max score cannot be lower than ${highestScore}.`,
+      error: `A student already has ${highestScore}, so the max score cannot be lower.`,
     };
   }
 

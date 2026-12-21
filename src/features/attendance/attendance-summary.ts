@@ -17,7 +17,7 @@ export function calculateAttendanceRate(
   return Math.round((presentCount / totalSessions) * 100);
 }
 
-export interface StatusTotal {
+interface StatusTotal {
   studentId: string;
   status: AttendanceStatus;
   lessonCount: number;

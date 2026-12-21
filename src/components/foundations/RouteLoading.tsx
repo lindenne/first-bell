@@ -1,4 +1,4 @@
-import { Card, PageContainer } from "./Surface";
+import { PageContainer } from "./Surface";
 
 export function RouteLoading() {
   return (
@@ -8,11 +8,11 @@ export function RouteLoading() {
         <div className="h-7 w-48 rounded bg-subtle" />
       </div>
 
-      <Card className="space-y-3">
+      <div className="space-y-3 border-y border-border-default py-5">
         <div className="h-4 w-32 rounded bg-subtle" />
         <div className="h-14 w-full rounded-lg bg-elevated" />
         <div className="h-14 w-full rounded-lg bg-elevated" />
-      </Card>
+      </div>
     </PageContainer>
   );
 }

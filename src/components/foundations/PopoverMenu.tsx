@@ -90,7 +90,7 @@ export function PopoverMenu({
         aria-controls={panelId}
         // Hover already opened the menu for a mouse, so a click must not close it again.
         onClick={() => setIsOpen((wasOpen) => isHoveredRef.current || !wasOpen)}
-        className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap py-2 font-heading text-caption font-medium"
+        className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap py-2 text-caption font-medium"
       >
         {label}
 
@@ -108,7 +108,7 @@ export function PopoverMenu({
         data-open={isOpen}
         className={`nav-menu-panel absolute top-full z-30 w-80 pt-3 ${ALIGN_CLASSES[align]}`}
       >
-        <div className="max-h-[70vh] overflow-y-auto rounded-xl border border-border-default bg-surface p-2 text-ink-primary">
+        <div className="max-h-[70vh] overflow-y-auto rounded-lg border border-border-default bg-surface p-2 text-ink-primary">
           {children(closeMenu)}
         </div>
       </div>

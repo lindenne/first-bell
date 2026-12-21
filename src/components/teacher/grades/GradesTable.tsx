@@ -30,8 +30,8 @@ export function GradesTable({ rows, kkm, onOpenStudent }: GradesTableProps) {
 
   return (
     <div className="border-y border-border-default">
-      <DataTable plain>
-        <TableHead plain>
+      <DataTable>
+        <TableHead>
           <TableHeaderCell>{teacherCopy.studentColumn}</TableHeaderCell>
 
           <TableHeaderCell align="right">{copy.gradedColumn}</TableHeaderCell>

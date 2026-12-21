@@ -46,7 +46,7 @@ export function ExamQuestions({
       const result = await deleteExamQuestionAction(examId, questionId);
 
       if (!result.ok) {
-        setErrorMessage(result.error ?? copy.actionFailed);
+        setErrorMessage(result.error ?? dictionary.common.actionFailed);
 
         return;
       }

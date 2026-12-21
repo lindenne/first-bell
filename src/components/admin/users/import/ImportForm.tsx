@@ -112,8 +112,8 @@ export function ImportForm({
           {kind === "student" ? copy.studentColumns : copy.teacherColumns}
         </Caption>
 
-        <DataTable plain>
-          <TableHead plain>
+        <DataTable>
+          <TableHead>
             {columns.map((column) => (
               <TableHeaderCell key={column}>{column}</TableHeaderCell>
             ))}

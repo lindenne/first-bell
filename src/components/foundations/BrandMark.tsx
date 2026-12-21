@@ -21,7 +21,7 @@ export function BrandMark({
   const resolvedShortName = shortName ?? schoolProfile.shortName;
   const resolvedSchoolName = schoolName ?? schoolProfile.schoolName;
   const dimensionClass =
-    size === "lg" ? "h-14 w-14 rounded-xl text-base" : "h-8 w-8 rounded-lg text-xs";
+    size === "lg" ? "h-14 w-14 rounded-lg text-base" : "h-8 w-8 rounded-lg text-xs";
 
   if (resolvedLogoUrl) {
     return (
@@ -40,7 +40,7 @@ export function BrandMark({
 
   return (
     <div
-      className={`flex shrink-0 items-center justify-center bg-accent-orange font-heading font-semibold text-accent-on ${dimensionClass}`}
+      className={`flex shrink-0 items-center justify-center bg-ink-primary font-medium text-ink-inverse ${dimensionClass}`}
     >
       {resolvedShortName}
     </div>

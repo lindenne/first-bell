@@ -98,7 +98,7 @@ export function ReportForm({ teacherOptions, onSent }: ReportFormProps) {
         setErrorMessage(
           result.reason === "limit"
             ? copy.submitLimit
-            : (result.error ?? reportCopy.staff.actionFailed),
+            : (result.error ?? dictionary.common.actionFailed),
         );
 
         return;

@@ -63,7 +63,7 @@ export function GradeDialog({
       });
 
       if (!result.ok) {
-        setErrorMessage(result.error ?? teacherCopy.classwork.actionFailed);
+        setErrorMessage(result.error ?? dictionary.common.actionFailed);
 
         return;
       }

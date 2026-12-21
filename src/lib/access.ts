@@ -8,7 +8,6 @@ import {
   classStudents,
   classSubjects,
   posts,
-  submissions,
 } from "@/db/schema";
 import type { AuthenticatedUser } from "./auth";
 import { hashTrackingCode } from "./report-code";
@@ -197,7 +196,7 @@ export async function getStudentActiveGradeLevel(
   return activeEnrollment?.schoolClass.gradeLevel ?? null;
 }
 
-export async function canUserViewAnnouncementAudience(
+async function canUserViewAnnouncementAudience(
   user: AuthenticatedUser,
   audience: AnnouncementAudienceValue,
 ): Promise<boolean> {
@@ -283,7 +282,7 @@ export async function canUserAccessAttachment(
   };
 
   if (attachmentRecord.report) {
-    // Admin intentionally cannot view anonymous bullying report evidence to preserve counseling privacy.
+    // Admins cannot open bullying report evidence, to keep counseling private.
     if (user.role === "teacher") {
       const allowed = canTeacherViewReportRecord(user, attachmentRecord.report);
 
@@ -347,22 +346,4 @@ export async function canUserAccessAttachment(
   }
 
   return { allowed: false, record: null };
-}
-
-export async function isSubmissionOwnedByStudent(
-  studentId: string,
-  submissionId: string,
-): Promise<boolean> {
-  if (!isValidUuid(studentId) || !isValidUuid(submissionId)) {
-    return false;
-  }
-
-  const submissionRecord = await db.query.submissions.findFirst({
-    where: and(
-      eq(submissions.id, submissionId),
-      eq(submissions.studentId, studentId),
-    ),
-  });
-
-  return Boolean(submissionRecord);
 }

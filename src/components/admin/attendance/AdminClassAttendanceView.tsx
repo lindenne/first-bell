@@ -74,12 +74,12 @@ export function AdminClassAttendanceView({
         <Notice>{copy.noSessionsInMonth}</Notice>
       ) : (
         <Tabs defaultValue="students">
-          <TabsList plain>
-            <TabsTrigger plain value="students">
+          <TabsList>
+            <TabsTrigger value="students">
               {dictionary.admin.classPage.studentsTab} {students.length}
             </TabsTrigger>
 
-            <TabsTrigger plain value="sessions">
+            <TabsTrigger value="sessions">
               {copy.sessionsTab} {sessions.length}
             </TabsTrigger>
           </TabsList>

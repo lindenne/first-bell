@@ -62,7 +62,7 @@ export function AnswerForm({ detail, onClose }: AnswerFormProps) {
       });
 
       if (!result.ok) {
-        setErrorMessage(result.error ?? copy.work.sendFailed);
+        setErrorMessage(result.error ?? dictionary.common.actionFailed);
 
         return;
       }

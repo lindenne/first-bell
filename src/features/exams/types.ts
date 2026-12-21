@@ -1,6 +1,6 @@
 export type ExamQuestionType = "multiple_choice" | "essay";
 export type ExamOptionLetter = "A" | "B" | "C" | "D";
-export type ExamGradingStatus = "in_progress" | "pending_review" | "graded";
+type ExamGradingStatus = "in_progress" | "pending_review" | "graded";
 
 export interface ExamSettings {
   title: string;
@@ -110,7 +110,7 @@ export interface StudentExamListItem {
   showScoreImmediately: boolean;
 }
 
-export interface StudentExamOptionView {
+interface StudentExamOptionView {
   letter: ExamOptionLetter;
   text: string;
 }

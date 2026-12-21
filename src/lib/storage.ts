@@ -4,7 +4,7 @@ import path from "node:path";
 
 export const MAX_UPLOAD_SIZE_BYTES = 10 * 1024 * 1024;
 
-export interface VerifiedFileType {
+interface VerifiedFileType {
   mimeType: string;
   extension: string;
 }
@@ -110,7 +110,7 @@ export function sanitizeDownloadFileName(rawName: string): string {
   return cleaned.length > 0 ? cleaned.slice(0, 120) : "attachment";
 }
 
-export function getUploadRootDirectory(): string {
+function getUploadRootDirectory(): string {
   const configuredDir = process.env.UPLOAD_DIR ?? "./uploads";
 
   return path.resolve(/*turbopackIgnore: true*/ process.cwd(), configuredDir);

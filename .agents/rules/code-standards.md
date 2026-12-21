@@ -15,6 +15,6 @@ Follow these rules in every file created or edited in this project:
    - Place domain interfaces and DTOs in dedicated `types.ts` files (`src/features/<domain>/types.ts`).
    - Place read queries in `queries.ts` and Server Actions/writes in `actions.ts`.
    - Keep `page.tsx` and UI components focused on rendering and interaction—never put raw Drizzle queries or large inline type definitions inside components.
-6. **Use local Foundations primitives and semantic CSS tokens.** Never write ad-hoc typography or raw hex color classes on feature pages. Use `src/components/foundations/` and `src/styles/tokens.css` aligned with `.agents/skills/brand-guidelines/SKILL.md` (Poppins headings, Lora body, Light `#faf9f5` and Dark `#141413` themes, rotating Orange `#d97757` / Blue `#6a9bcc` / Green `#788c5d` accents).
+6. **Use local Foundations primitives and semantic CSS tokens.** Never write ad-hoc typography or raw hex color classes on feature pages. Use `src/components/foundations/` and `src/styles/tokens.css` aligned with `.agents/skills/brand-guidelines/SKILL.md` (one typeface, Schibsted Grotesk; navy and white; red only for problems).
 7. **Localize all user-facing copy.** Keep English (`en.ts`) as default and Indonesian (`id.ts`) as switchable locale; avoid hardcoded UI text in components.
 8. **Enforce authorization inside every fetcher and action.** Always verify both user role and class/subject ownership or enrollment on the server.

@@ -35,7 +35,7 @@ export function PasswordInput({
             : dictionary.auth.showPasswordLabel
         }
         onClick={() => setIsRevealed((wasRevealed) => !wasRevealed)}
-        className="absolute inset-y-0 right-0 cursor-pointer rounded-control px-4 font-heading text-label font-medium text-ink-secondary transition-colors hover:text-ink-primary"
+        className="absolute inset-y-0 right-0 cursor-pointer rounded-control px-4 text-label font-medium text-ink-secondary transition-colors hover:text-ink-primary"
       >
         {isRevealed ? dictionary.auth.hidePassword : dictionary.auth.showPassword}
       </button>

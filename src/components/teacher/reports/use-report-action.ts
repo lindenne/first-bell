@@ -8,7 +8,7 @@ import { useLocale } from "@/lib/i18n/context";
 /** Runs one change to a report, then shows the new state or the reason it failed. */
 export function useReportAction() {
   const router = useRouter();
-  const { actionFailed } = useLocale().dictionary.reports.staff;
+  const { actionFailed } = useLocale().dictionary.common;
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 

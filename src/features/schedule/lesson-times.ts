@@ -1,7 +1,7 @@
 import { parseTimeToMinutes, type ScheduleDayOfWeek } from "@/lib/schedule";
 import type { ScheduleSlotItem } from "./types";
 
-export interface LessonTime {
+interface LessonTime {
   startTime: string;
   endTime: string;
 }

@@ -35,7 +35,7 @@ export function sortTasksByUrgency(
 }
 
 /** Whether a student can enter an exam at this moment. */
-export function isExamOpen(exam: StudentExamListItem, now: Date): boolean {
+function isExamOpen(exam: StudentExamListItem, now: Date): boolean {
   if (exam.status === "in_progress") {
     return true;
   }

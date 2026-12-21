@@ -11,8 +11,6 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
     "bg-ink-primary text-ink-inverse border border-ink-primary hover:opacity-90",
-  accent:
-    "bg-accent-orange text-accent-on border border-accent-orange hover:bg-accent-orange-hover",
   light:
     "bg-brand-on-navy text-brand-shade border border-brand-on-navy hover:opacity-90",
   secondary:
@@ -40,7 +38,7 @@ export function getButtonClasses(options: {
   const widthClass = options.fullWidth ? "w-full" : "";
   const extraClass = options.className ?? "";
 
-  return `inline-flex items-center justify-center gap-2 rounded-control font-heading font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${widthClass} ${extraClass}`;
+  return `inline-flex items-center justify-center gap-2 rounded-control font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${widthClass} ${extraClass}`;
 }
 
 export function Button({

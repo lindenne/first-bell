@@ -37,7 +37,7 @@ export function EditAssignmentDialog({
   const router = useRouter();
   const { dictionary } = useLocale();
   const teacherCopy = dictionary.teacher;
-  const actionFailed = teacherCopy.classwork.actionFailed;
+  const actionFailed = dictionary.common.actionFailed;
 
   const highestScore = Math.max(0, ...detail.rows.map((row) => row.score ?? 0));
 

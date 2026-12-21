@@ -27,7 +27,7 @@ export function Select({
           MozAppearance: "none",
           ...style,
         }}
-        className={`${sizeClass} w-full appearance-none rounded-control border border-border-strong bg-surface pl-3.5 pr-10 font-body text-sm text-ink-primary transition-colors focus:border-accent-orange focus:outline-none disabled:opacity-50`}
+        className={`${sizeClass} w-full appearance-none rounded-control border border-border-strong bg-surface pl-3.5 pr-10 text-sm text-ink-primary transition-colors focus:border-focus focus:outline-none disabled:opacity-50`}
         {...restProps}
       >
         {children}

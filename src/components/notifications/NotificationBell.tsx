@@ -1,21 +1,17 @@
 "use client";
 
-import { Bell, CheckCheck } from "lucide-react";
+import { Bell } from "lucide-react";
 import { useCallback, useEffect, useState, useTransition } from "react";
 import {
-  Badge,
-  Body,
   Button,
-  CardLink,
-  CardTitle,
+  Caption,
   Dialog,
   DialogContent,
   DialogTrigger,
-  Divider,
-  EmptyState,
-  InsetPanel,
-  Mono,
-  Muted,
+  Notice,
+  RowLink,
+  RowList,
+  TextButton,
 } from "@/components/foundations";
 import {
   markAllNotificationsReadAction,
@@ -133,70 +129,55 @@ export function NotificationBell() {
           <Bell className="h-4 w-4" />
 
           {unreadCount > 0 ? (
-            <Badge tone="orange" mono>
+            <Caption tone="primary" emphasis>
               {unreadCount > 99 ? "99+" : unreadCount}
-            </Badge>
+            </Caption>
           ) : null}
         </Button>
       </DialogTrigger>
 
-      <DialogContent
-        title={copy.title}
-        closeLabel={dictionary.common.close}
-      >
-        <div className="space-y-4">
-          <InsetPanel>
-            <PushNotificationToggle vapidPublicKey={vapidPublicKey} />
-          </InsetPanel>
+      <DialogContent title={copy.title} closeLabel={dictionary.common.close}>
+        <div className="space-y-5">
+          <PushNotificationToggle vapidPublicKey={vapidPublicKey} />
 
           {unreadCount > 0 ? (
-            <div className="flex justify-end">
-              <Button
-                size="sm"
-                variant="ghost"
-                disabled={isPending}
-                onClick={handleMarkAllRead}
-              >
-                <CheckCheck className="h-3.5 w-3.5" />
-                <span>{copy.markAllRead}</span>
-              </Button>
-            </div>
+            <TextButton disabled={isPending} onClick={handleMarkAllRead}>
+              {copy.markAllRead}
+            </TextButton>
           ) : null}
 
-          <Divider />
-
           {items.length === 0 ? (
-            <EmptyState
-              title={copy.emptyTitle}
-              description={copy.emptyDescription}
-            />
+            <Notice>{copy.empty}</Notice>
           ) : (
-            <div className="max-h-[55vh] space-y-2 overflow-y-auto pr-1">
+            <RowList>
               {items.map((item) => (
-                <CardLink
-                  key={item.id}
-                  href={item.href}
-                  compact
-                  onClick={() => handleItemClick(item)}
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <CardTitle size="sm">{item.title}</CardTitle>
+                <li key={item.id}>
+                  <RowLink href={item.href} onClick={() => handleItemClick(item)}>
+                    <span className="min-w-0 flex-1 space-y-1">
+                      <Caption
+                        tone="primary"
+                        emphasis={!item.isRead}
+                        className="block"
+                      >
+                        {item.title}
+                      </Caption>
+
+                      <Caption className="block">{item.body}</Caption>
+
+                      <Caption className="block">
+                        {formatShortDateTime(item.createdAt, locale)}
+                      </Caption>
+                    </span>
 
                     {!item.isRead ? (
-                      <Badge tone="orange">{copy.unreadBadge}</Badge>
+                      <Caption tone="primary" emphasis className="shrink-0">
+                        {copy.unreadBadge}
+                      </Caption>
                     ) : null}
-                  </div>
-
-                  <Body size="sm" className="mt-1">
-                    {item.body}
-                  </Body>
-
-                  <Muted size="sm" className="mt-1.5">
-                    <Mono>{formatShortDateTime(item.createdAt, locale)}</Mono>
-                  </Muted>
-                </CardLink>
+                  </RowLink>
+                </li>
               ))}
-            </div>
+            </RowList>
           )}
         </div>
       </DialogContent>

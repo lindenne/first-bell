@@ -70,7 +70,7 @@ export function EditClassDialog({ detail }: EditClassDialogProps) {
       const result = await deleteClassAction(detail.id);
 
       if (!result.ok) {
-        setDeleteError(result.error ?? dictionary.admin.actionFailed);
+        setDeleteError(result.error ?? dictionary.common.actionFailed);
 
         return;
       }

@@ -59,7 +59,7 @@ export function TeacherExam({ initialDetail }: TeacherExamProps) {
     const result = await action;
 
     if (!result.ok) {
-      setErrorMessage(result.error ?? copy.actionFailed);
+      setErrorMessage(result.error ?? dictionary.common.actionFailed);
     }
 
     return result.ok;
@@ -138,12 +138,12 @@ export function TeacherExam({ initialDetail }: TeacherExamProps) {
       <Tabs
         defaultValue={detail.questions.length === 0 ? "questions" : "results"}
       >
-        <TabsList plain>
-          <TabsTrigger plain value="results">
+        <TabsList>
+          <TabsTrigger value="results">
             {examCopy.monitorTab}
           </TabsTrigger>
 
-          <TabsTrigger plain value="questions">
+          <TabsTrigger value="questions">
             {examCopy.questionsTab} {detail.questions.length}
           </TabsTrigger>
         </TabsList>

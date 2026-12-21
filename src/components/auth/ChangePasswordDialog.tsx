@@ -60,7 +60,7 @@ export function ChangePasswordDialog({
       });
 
       if (!result.ok) {
-        setErrorMessage(result.error ?? "Failed to update password.");
+        setErrorMessage(result.error ?? dictionary.common.actionFailed);
 
         return;
       }

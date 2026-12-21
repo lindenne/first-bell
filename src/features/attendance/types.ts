@@ -12,14 +12,6 @@ export interface RollCallDraft {
   statuses: Record<string, RollCallEntry>;
 }
 
-export interface AttendanceRecordEntry {
-  studentId: string;
-  studentName: string;
-  studentUsername: string;
-  status: AttendanceStatus;
-  note: string | null;
-}
-
 export interface AttendanceSessionSummary {
   sessionId: string;
   sessionDate: string;
@@ -28,14 +20,6 @@ export interface AttendanceSessionSummary {
   sickCount: number;
   excusedCount: number;
   absentCount: number;
-}
-
-export interface TeacherAttendanceSessionDetail {
-  sessionId: string | null;
-  classSubjectId: string;
-  sessionDate: string;
-  topicNote: string;
-  entries: AttendanceRecordEntry[];
 }
 
 export interface StudentAttendanceRecapRow {

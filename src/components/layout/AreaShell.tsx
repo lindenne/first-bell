@@ -3,7 +3,6 @@
 import { Menu } from "lucide-react";
 import { Suspense, useState, type ReactNode } from "react";
 import {
-  BrandScope,
   Button,
   Dialog,
   DialogContent,
@@ -55,7 +54,7 @@ export function AreaShell({
   const menuClasses = MENU_CLASSES[menuFitsFrom];
 
   return (
-    <BrandScope className="flex min-h-screen flex-col bg-canvas text-ink-primary">
+    <div className="flex min-h-screen flex-col bg-canvas text-ink-primary">
       <header className="sticky top-0 z-20 border-b border-border-default bg-canvas/85 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8 xl:gap-8">
           <div className={`flex min-w-0 ${menuClasses.side}`}>
@@ -108,6 +107,6 @@ export function AreaShell({
       <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-8 sm:px-8 sm:py-12">
         {children}
       </main>
-    </BrandScope>
+    </div>
   );
 }

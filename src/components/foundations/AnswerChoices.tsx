@@ -23,7 +23,7 @@ export function AnswerChoices<ValueType extends string>({
       {options.map((option, optionIndex) => (
         <label
           key={option.value}
-          className="group relative flex min-h-14 cursor-pointer items-center gap-4 rounded-control border border-border-strong px-4 py-3 font-body text-base text-ink-primary transition-colors hover:bg-subtle has-checked:border-ink-primary has-checked:bg-ink-primary has-checked:text-ink-inverse has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
+          className="group relative flex min-h-14 cursor-pointer items-center gap-4 rounded-control border border-border-strong px-4 py-3 text-base text-ink-primary transition-colors hover:bg-subtle has-checked:border-ink-primary has-checked:bg-ink-primary has-checked:text-ink-inverse has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
         >
           <input
             type="radio"
@@ -34,7 +34,7 @@ export function AnswerChoices<ValueType extends string>({
             className="absolute inset-0 cursor-pointer appearance-none opacity-0"
           />
 
-          <span className="w-4 shrink-0 font-heading font-medium text-ink-secondary group-has-checked:text-ink-inverse">
+          <span className="w-4 shrink-0 font-medium text-ink-secondary group-has-checked:text-ink-inverse">
             {LETTERS[optionIndex] ?? option.value}
           </span>
 

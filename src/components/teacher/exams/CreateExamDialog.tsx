@@ -47,7 +47,7 @@ export function CreateExamDialog({ classSubjectId }: CreateExamDialogProps) {
       });
 
       if (!result.ok || !result.examId) {
-        setErrorMessage(result.error ?? copy.teacher.actionFailed);
+        setErrorMessage(result.error ?? dictionary.common.actionFailed);
 
         return;
       }
