@@ -1,9 +1,9 @@
 ---
 trigger: always_on
-description: Enforce School SI code standards for naming, inline comments, line wrapping, JSX layout spacing, separated types and fetchers, brand foundations, and EN/ID localization.
+description: Enforce First Bell code standards for naming, inline comments, line wrapping, JSX layout spacing, separated types and fetchers, brand foundations, and EN/ID localization.
 ---
 
-# School SI Code Standards
+# First Bell Code Standards
 
 Follow these rules in every file created or edited in this project:
 

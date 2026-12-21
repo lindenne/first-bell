@@ -1,6 +1,6 @@
 # Brand Guidelines
 
-School SI should feel like a well-kept school: calm, precise and quietly expensive.
+First Bell should feel like a well-kept school: calm, precise and quietly expensive.
 The identity comes from two things every Indonesian middle school knows: the navy and
 white SMP uniform, and the *roster* (breeze-block) wall in morning sun.
 

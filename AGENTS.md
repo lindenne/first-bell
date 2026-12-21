@@ -15,3 +15,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Project Rules & Skills
+
+Read and follow the project instructions in `.agents/` before making changes:
+
+- **Code standards (always on):** [`.agents/rules/code-standards.md`](.agents/rules/code-standards.md)
+- **Brand & UI guidelines:** [`.agents/skills/brand-guidelines/SKILL.md`](.agents/skills/brand-guidelines/SKILL.md)
+
