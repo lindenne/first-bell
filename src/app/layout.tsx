@@ -23,7 +23,7 @@ const PREFERENCES_SCRIPT = `
 `;
 
 export const metadata: Metadata = {
-  title: "School SI",
+  title: "First Bell",
   description: "Middle school classroom platform",
   manifest: "/manifest.webmanifest",
   icons: {

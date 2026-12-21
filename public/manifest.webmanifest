@@ -1,6 +1,6 @@
 {
-  "name": "School SI",
-  "short_name": "School SI",
+  "name": "First Bell",
+  "short_name": "First Bell",
   "description": "Middle school classroom platform",
   "start_url": "/login",
   "display": "standalone",

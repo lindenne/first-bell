@@ -20,7 +20,7 @@ export async function POST() {
     { title: string; body: string; href: string }
   >();
   pushMap.set(currentUser.id, {
-    title: "School SI — Test Notification",
+    title: "First Bell — Test Notification",
     body: `Push notifications are working for ${currentUser.fullName}.`,
     href: getRoleHomePath(currentUser.role),
   });

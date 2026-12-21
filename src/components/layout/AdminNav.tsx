@@ -59,7 +59,7 @@ export function AdminNav() {
   return (
     <nav
       aria-label={dictionary.teacher.menuLabel}
-      className="flex items-center gap-6"
+      className="flex items-center gap-5"
     >
       {weeklyItems.map((item) => (
         <NavLink

@@ -4,7 +4,7 @@ self.addEventListener("push", (event) => {
   }
 
   let payload = {
-    title: "School SI",
+    title: "First Bell",
     body: "",
     href: "/",
   };
@@ -12,7 +12,7 @@ self.addEventListener("push", (event) => {
   try {
     const parsed = event.data.json();
     payload = {
-      title: parsed.title || "School SI",
+      title: parsed.title || "First Bell",
       body: parsed.body || "",
       href: parsed.href || "/",
     };

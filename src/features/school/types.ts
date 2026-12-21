@@ -10,8 +10,8 @@ export interface SchoolProfileData {
 export const SCHOOL_PROFILE_SINGLETON_ID = "default";
 
 export const DEFAULT_SCHOOL_PROFILE: SchoolProfileData = {
-  schoolName: "School SI",
-  shortName: "SI",
+  schoolName: "First Bell",
+  shortName: "FB",
   npsn: null,
   address: null,
   logoUrl: null,

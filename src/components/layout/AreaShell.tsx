@@ -56,7 +56,7 @@ export function AreaShell({
   return (
     <div className="flex min-h-screen flex-col bg-canvas text-ink-primary">
       <header className="sticky top-0 z-20 border-b border-border-default bg-canvas/85 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8 xl:gap-8">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8 xl:gap-6">
           <div className={`flex min-w-0 ${menuClasses.side}`}>
             <SchoolBrandLink href={homeHref} />
           </div>

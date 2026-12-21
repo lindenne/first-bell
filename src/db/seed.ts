@@ -69,7 +69,7 @@ async function upsertUser(input: {
 }
 
 async function seed() {
-  console.log("Seeding School SI database...");
+  console.log("Seeding First Bell database...");
 
   const adminUser = await upsertUser({
     username: "admin",
