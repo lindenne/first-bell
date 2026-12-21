@@ -14,8 +14,16 @@ import {
   revokeAllUserSessions,
 } from "@/lib/auth";
 import { getServerI18n } from "@/lib/i18n/server";
-import { hashPassword, verifyPassword } from "@/lib/password";
-import { loginRateLimiter } from "@/lib/rate-limit";
+import {
+  hashPassword,
+  hashPasswordInBackground,
+  verifyPassword,
+} from "@/lib/password";
+import {
+  accountLoginRateLimiter,
+  loginRateLimiter,
+  passwordChangeRateLimiter,
+} from "@/lib/rate-limit";
 import { changeOwnPasswordSchema, loginInputSchema } from "@/lib/validators";
 
 // Precompute one dummy hash so unknown usernames still run scrypt and resist timing enumeration.
@@ -43,9 +51,13 @@ export async function signInAction(input: {
 
   const { username, password } = parsed.data;
   const rateLimitKey = await getClientKey(username);
-  const limitState = loginRateLimiter.checkBlocked(rateLimitKey);
+  const accountKey = username.toLowerCase();
+  const limitState = [
+    loginRateLimiter.checkBlocked(rateLimitKey),
+    accountLoginRateLimiter.checkBlocked(accountKey),
+  ].find((state) => state.isBlocked);
 
-  if (limitState.isBlocked) {
+  if (limitState) {
     return {
       ok: false,
       error: dictionary.auth.tooManyAttempts.replace(
@@ -59,21 +71,20 @@ export async function signInAction(input: {
     where: eq(users.username, username),
   });
 
-  if (!userRecord || !userRecord.isActive) {
-    verifyPassword(password, DUMMY_PASSWORD_HASH);
-    loginRateLimiter.recordFailure(rateLimitKey);
+  const isPasswordValid = await verifyPassword(
+    password,
+    userRecord?.passwordHash ?? DUMMY_PASSWORD_HASH,
+  );
 
-    return { ok: false, error: dictionary.auth.invalidCredentials };
-  }
-
-  const isPasswordValid = verifyPassword(password, userRecord.passwordHash);
-  if (!isPasswordValid) {
+  if (!userRecord?.isActive || !isPasswordValid) {
     loginRateLimiter.recordFailure(rateLimitKey);
+    accountLoginRateLimiter.recordFailure(accountKey);
 
     return { ok: false, error: dictionary.auth.invalidCredentials };
   }
 
   loginRateLimiter.reset(rateLimitKey);
+  accountLoginRateLimiter.reset(accountKey);
   await createSession(userRecord.id);
   redirect(getRoleHomePath(userRecord.role));
 }
@@ -89,6 +100,15 @@ export async function changeOwnPasswordAction(input: {
   confirmPassword: string;
 }): Promise<ActionResult> {
   const currentUser = await requireUser();
+  const limitState = passwordChangeRateLimiter.checkBlocked(currentUser.id);
+
+  if (limitState.isBlocked) {
+    return {
+      ok: false,
+      error: `Too many attempts. Please wait ${limitState.retryAfterSeconds} seconds.`,
+    };
+  }
+
   const parsed = changeOwnPasswordSchema.safeParse(input);
 
   if (!parsed.success) {
@@ -106,18 +126,24 @@ export async function changeOwnPasswordAction(input: {
     return { ok: false, error: "Account not available." };
   }
 
-  const isCurrentValid = verifyPassword(
+  const isCurrentValid = await verifyPassword(
     parsed.data.currentPassword,
     userRecord.passwordHash,
   );
 
   if (!isCurrentValid) {
+    passwordChangeRateLimiter.recordFailure(currentUser.id);
+
     return { ok: false, error: "Current password is incorrect." };
   }
 
+  passwordChangeRateLimiter.reset(currentUser.id);
+
+  const passwordHash = await hashPasswordInBackground(parsed.data.newPassword);
+
   await db
     .update(users)
-    .set({ passwordHash: hashPassword(parsed.data.newPassword) })
+    .set({ passwordHash })
     .where(eq(users.id, currentUser.id));
 
   // Rotate sessions so any other signed in devices are logged out after a password change.

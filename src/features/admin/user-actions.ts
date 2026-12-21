@@ -8,7 +8,7 @@ import { createAndSendNotifications } from "@/features/notifications/service";
 import type { ActionResult } from "@/features/types";
 import { isValidUuid } from "@/lib/access";
 import { requireRole, revokeAllUserSessions } from "@/lib/auth";
-import { hashPassword } from "@/lib/password";
+import { hashPasswordInBackground } from "@/lib/password";
 import {
   assignTeacherSchema,
   createUserSchema,
@@ -47,7 +47,7 @@ export async function createUserAction(input: {
           username,
           fullName,
           role,
-          passwordHash: hashPassword(password),
+          passwordHash: await hashPasswordInBackground(password),
         })
         .returning();
 
@@ -287,7 +287,7 @@ export async function resetUserPasswordAction(input: {
 
   await db
     .update(users)
-    .set({ passwordHash: hashPassword(parsed.data.newPassword) })
+    .set({ passwordHash: await hashPasswordInBackground(parsed.data.newPassword) })
     .where(eq(users.id, parsed.data.userId));
 
   // Force reauthentication on all devices after an admin password reset.

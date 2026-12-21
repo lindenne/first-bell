@@ -2,12 +2,36 @@ import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { attachments } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
+import { uploadRateLimiter } from "@/lib/rate-limit";
 import { MAX_UPLOAD_SIZE_BYTES, saveUploadedFile } from "@/lib/storage";
+
+const FORM_OVERHEAD_BYTES = 64 * 1024;
 
 export async function POST(request: Request) {
   const currentUser = await getCurrentUser();
   if (!currentUser) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const limitState = uploadRateLimiter.checkBlocked(currentUser.id);
+  if (limitState.isBlocked) {
+    return NextResponse.json(
+      {
+        error: `Too many uploads. Please wait ${limitState.retryAfterSeconds} seconds.`,
+      },
+      { status: 429 },
+    );
+  }
+
+  uploadRateLimiter.recordFailure(currentUser.id);
+
+  // Turn away huge requests before the whole body is read into memory.
+  const requestSize = Number(request.headers.get("content-length"));
+  if (requestSize > MAX_UPLOAD_SIZE_BYTES + FORM_OVERHEAD_BYTES) {
+    return NextResponse.json(
+      { error: "File must be between 1 byte and 10 MB" },
+      { status: 413 },
+    );
   }
 
   let formData: FormData;

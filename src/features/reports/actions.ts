@@ -243,7 +243,17 @@ export async function sendStudentReportReplyAction(input: {
   trackingCode: string;
   message: string;
 }): Promise<ActionResult> {
-  await requireRole("student");
+  const studentUser = await requireRole("student");
+  // Replies share the lookup limit, or guessing a tracking code here would be free.
+  const limitState = reportLookupRateLimiter.checkBlocked(studentUser.id);
+
+  if (limitState.isBlocked) {
+    return {
+      ok: false,
+      error: `Too many lookup attempts. Please wait ${limitState.retryAfterSeconds} seconds.`,
+    };
+  }
+
   const parsed = studentReportReplySchema.safeParse(input);
 
   if (!parsed.success) {
@@ -260,6 +270,8 @@ export async function sendStudentReportReplyAction(input: {
   });
 
   if (!reportRecord) {
+    reportLookupRateLimiter.recordFailure(studentUser.id);
+
     return { ok: false, error: "Report not found." };
   }
 
@@ -507,7 +519,9 @@ export async function addReportCollaboratorAction(input: {
         userId: targetTeacher.id,
         type: "report_escalated",
         title: "Added to an anonymous bullying report",
-        body: `${teacherUser.fullName} invited you to collaborate on a confidential report (${existingReport.location}).`,
+        body:
+          `${teacherUser.fullName} invited you to collaborate on a confidential ` +
+          `report (${existingReport.location}).`,
         href: `/teacher/reports/${reportId}`,
         dedupeKey: `report_collab:${reportId}:${targetTeacher.id}`,
       },

@@ -20,7 +20,7 @@ export function hashPassword(plainPassword: string): string {
   return `${salt}:${derivedKey}`;
 }
 
-/** Same result as hashPassword, without holding up other visitors in a big import. */
+/** Same result as hashPassword, without holding up other visitors. */
 export async function hashPasswordInBackground(
   plainPassword: string,
 ): Promise<string> {
@@ -30,10 +30,10 @@ export async function hashPasswordInBackground(
   return `${salt}:${derivedKey.toString("hex")}`;
 }
 
-export function verifyPassword(
+export async function verifyPassword(
   plainPassword: string,
   storedHash: string,
-): boolean {
+): Promise<boolean> {
   const parts = storedHash.split(":");
   if (parts.length !== 2) {
     return false;
@@ -41,7 +41,7 @@ export function verifyPassword(
 
   const [salt, expectedHex] = parts;
   const expectedBuffer = Buffer.from(expectedHex, "hex");
-  const derivedBuffer = scryptSync(plainPassword, salt, KEY_LENGTH_BYTES);
+  const derivedBuffer = await scryptAsync(plainPassword, salt, KEY_LENGTH_BYTES);
 
   // Use constant time comparison so attackers cannot infer hash bytes from latency.
   if (expectedBuffer.length !== derivedBuffer.length) {

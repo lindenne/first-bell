@@ -1,12 +1,12 @@
 import { createHash, randomBytes } from "node:crypto";
-import { and, eq, gt, sql } from "drizzle-orm";
+import { and, eq, gt, lt, sql } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { db } from "@/db";
 import { sessions, users } from "@/db/schema";
 
-export const SESSION_COOKIE_NAME = "school_si_session";
+const SESSION_COOKIE_NAME = "school_si_session";
 const SESSION_TTL_SECONDS = 7 * 24 * 60 * 60;
 const SESSION_TOKEN_BYTES = 32;
 
@@ -40,6 +40,8 @@ export async function createSession(userId: string): Promise<void> {
   const rawToken = randomBytes(SESSION_TOKEN_BYTES).toString("base64url");
   const tokenHash = hashSessionToken(rawToken);
   const expiresAt = new Date(Date.now() + SESSION_TTL_SECONDS * 1000);
+
+  await db.delete(sessions).where(lt(sessions.expiresAt, sql`NOW()`));
 
   // Store only the SHA256 digest so a leaked sessions table cannot be replayed as cookies.
   await db.insert(sessions).values({
@@ -80,29 +82,25 @@ export async function getUserBySessionToken(
   const tokenHash = hashSessionToken(rawToken);
 
   // Compare expiration with Postgres NOW() to avoid clock skew and Next.js prerender time checks.
-  const sessionRecord = await db.query.sessions.findFirst({
-    where: and(eq(sessions.id, tokenHash), gt(sessions.expiresAt, sql`NOW()`)),
-  });
+  const [sessionUser] = await db
+    .select({
+      id: users.id,
+      username: users.username,
+      fullName: users.fullName,
+      role: users.role,
+      isCounselor: users.isCounselor,
+    })
+    .from(sessions)
+    .innerJoin(users, eq(sessions.userId, users.id))
+    .where(
+      and(
+        eq(sessions.id, tokenHash),
+        gt(sessions.expiresAt, sql`NOW()`),
+        eq(users.isActive, true),
+      ),
+    );
 
-  if (!sessionRecord) {
-    return null;
-  }
-
-  const userRecord = await db.query.users.findFirst({
-    where: and(eq(users.id, sessionRecord.userId), eq(users.isActive, true)),
-  });
-
-  if (!userRecord) {
-    return null;
-  }
-
-  return {
-    id: userRecord.id,
-    username: userRecord.username,
-    fullName: userRecord.fullName,
-    role: userRecord.role,
-    isCounselor: userRecord.isCounselor,
-  };
+  return sessionUser ?? null;
 }
 
 export const getCurrentUser = cache(

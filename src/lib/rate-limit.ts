@@ -79,6 +79,13 @@ export class SlidingWindowRateLimiter {
 
 export const loginRateLimiter = new SlidingWindowRateLimiter();
 
+// Visitors can fake their address, so each account also has a limit of its own.
+export const accountLoginRateLimiter = new SlidingWindowRateLimiter(30);
+
+export const passwordChangeRateLimiter = new SlidingWindowRateLimiter();
+
+export const uploadRateLimiter = new SlidingWindowRateLimiter(100);
+
 // Separate per student cooldown for anonymous reports without linking any report ID.
 export const reportSubmissionRateLimiter = new SlidingWindowRateLimiter(
   2,

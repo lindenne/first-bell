@@ -4,17 +4,10 @@ import { z } from "zod";
 import { db } from "@/db";
 import { pushSubscriptions } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
+import { isPushServiceUrl } from "@/lib/push-endpoint";
 
 const saveSubscriptionSchema = z.object({
-  endpoint: z
-    .string()
-    .trim()
-    .pipe(
-      z.url({
-        protocol: /^https$/,
-        error: "Push endpoint must use HTTPS.",
-      }),
-    ),
+  endpoint: z.string().trim().max(1000).refine(isPushServiceUrl),
   keys: z.object({
     p256dh: z.string().trim().min(10).max(500),
     auth: z.string().trim().min(10).max(500),
