@@ -5,16 +5,21 @@ import {
   BrandLink,
   ButtonLink,
   Caption,
-  LocaleSwitch,
+  LocaleLink,
   NavMenu,
   RosterMark,
   TextLink,
 } from "@/components/foundations";
+import { getLandingPath } from "@/lib/i18n/types";
 import type { LandingBrandedProps } from "./types";
 
 const COMPACT_AFTER_PX = 12;
 
-export function LandingTopBar({ copy, appName }: LandingBrandedProps) {
+export function LandingTopBar({
+  copy,
+  appName,
+  locale,
+}: LandingBrandedProps) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -37,7 +42,7 @@ export function LandingTopBar({ copy, appName }: LandingBrandedProps) {
         className="top-bar mx-auto flex items-center justify-between gap-6 [--top-bar-width:22rem] md:[--top-bar-width:54rem]"
       >
         <div className="flex flex-1">
-          <BrandLink href="/">
+          <BrandLink href={getLandingPath(locale)}>
             <RosterMark />
 
             <Caption tone="inherit" emphasis>
@@ -70,7 +75,7 @@ export function LandingTopBar({ copy, appName }: LandingBrandedProps) {
 
         <div className="flex flex-1 items-center justify-end gap-5 whitespace-nowrap">
           <div className="hidden md:block">
-            <LocaleSwitch />
+            <LocaleLink locale={locale} />
           </div>
 
           <ButtonLink href="/login" variant={isScrolled ? "primary" : "light"}>

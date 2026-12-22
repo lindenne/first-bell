@@ -10,11 +10,8 @@ import {
   type ReactNode,
 } from "react";
 import { getDictionary } from "./dictionaries";
-import {
-  LOCALE_COOKIE_NAME,
-  type Dictionary,
-  type Locale,
-} from "./types";
+import { saveLocaleCookie } from "./locale-cookie";
+import type { Dictionary, Locale } from "./types";
 
 interface LocaleContextValue {
   locale: Locale;
@@ -45,7 +42,7 @@ export function LocaleProvider({
       setLocaleState(nextLocale);
       document.documentElement.lang = nextLocale;
       // Store locale in a cookie and refresh so server components also switch language.
-      document.cookie = `${LOCALE_COOKIE_NAME}=${nextLocale}; path=/; max-age=31536000; samesite=lax`;
+      saveLocaleCookie(nextLocale);
       router.refresh();
     },
     [locale, router],

@@ -4,6 +4,19 @@ export type Locale = "en" | "id";
 
 export const LOCALE_COOKIE_NAME = "school_si_locale";
 export const DEFAULT_LOCALE: Locale = "en";
+export const LOCALES: Locale[] = ["id", "en"];
+export const LOCALE_NAMES: Record<Locale, string> = {
+  en: "English",
+  id: "Bahasa Indonesia",
+};
+
+export function isLocale(value: string | undefined): value is Locale {
+  return value === "en" || value === "id";
+}
+
+export function getLandingPath(locale: Locale): string {
+  return `/${locale}`;
+}
 
 interface LandingMenuCopy {
   title: string;
@@ -38,6 +51,11 @@ export interface Dictionary {
     };
   };
   landing: {
+    seo: {
+      title: string;
+      description: string;
+      shareTitle: string;
+    };
     navStudents: string;
     navTeachers: string;
     navExams: string;

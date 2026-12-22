@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { getDictionary } from "./dictionaries";
 import {
   DEFAULT_LOCALE,
+  isLocale,
   LOCALE_COOKIE_NAME,
   type Dictionary,
   type Locale,
@@ -11,11 +12,7 @@ export async function getServerLocale(): Promise<Locale> {
   const cookieStore = await cookies();
   const savedLocale = cookieStore.get(LOCALE_COOKIE_NAME)?.value;
 
-  if (savedLocale === "id" || savedLocale === "en") {
-    return savedLocale;
-  }
-
-  return DEFAULT_LOCALE;
+  return isLocale(savedLocale) ? savedLocale : DEFAULT_LOCALE;
 }
 
 export async function getServerI18n(): Promise<{

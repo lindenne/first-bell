@@ -111,7 +111,7 @@ export function LandingClasswork({ copy }: LandingSectionProps) {
               </div>
 
               <div>
-                <Copy tone="primary" emphasis>
+                <Copy as="h3" tone="primary" emphasis>
                   {tile.title}
                 </Copy>
 

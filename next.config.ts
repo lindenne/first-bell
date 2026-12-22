@@ -50,14 +50,13 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   allowedDevOrigins: IS_DEV ? DEV_TUNNEL_ORIGINS : undefined,
-  experimental:
-    ALLOWED_ACTION_ORIGINS.length > 0
-      ? {
-          serverActions: {
-            allowedOrigins: ALLOWED_ACTION_ORIGINS,
-          },
-        }
-      : undefined,
+  experimental: {
+    // The landing pages and the app have separate root layouts, so 404 needs its own.
+    globalNotFound: true,
+    ...(ALLOWED_ACTION_ORIGINS.length > 0
+      ? { serverActions: { allowedOrigins: ALLOWED_ACTION_ORIGINS } }
+      : {}),
+  },
   async headers() {
     return [
       {

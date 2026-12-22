@@ -8,8 +8,9 @@ export interface LandingSectionProps {
 
 export interface LandingBrandedProps extends LandingSectionProps {
   appName: string;
+  locale: Locale;
 }
 
-export interface LandingPageProps extends LandingBrandedProps {
+export interface LandingPageProps {
   locale: Locale;
 }

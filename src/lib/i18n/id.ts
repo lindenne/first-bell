@@ -28,6 +28,12 @@ export const idDictionary: Dictionary = {
     },
   },
   landing: {
+    seo: {
+      title: "Aplikasi Sekolah SMP: Absensi & Ujian Online | First Bell",
+      description:
+        "Jadwal, absensi, tugas, nilai, dan ujian online untuk SMP dalam satu aplikasi. Siswa juga bisa melaporkan perundungan tanpa menyebut nama.",
+      shareTitle: "First Bell: dari bel pertama sampai nilai terakhir",
+    },
     navStudents: "Siswa",
     navTeachers: "Guru",
     navExams: "Ujian",

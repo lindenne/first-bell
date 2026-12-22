@@ -83,6 +83,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | --- | --- | --- |
 | `DATABASE_URL` | Yes | PostgreSQL connection string |
 | `UPLOAD_DIR` | No | Local directory for uploaded files and school logo (defaults to `./uploads`) |
+| `SITE_URL` | Public site | Full address of the public landing page. Set it before `pnpm build` to allow search indexing. Leave it empty on school copies so they stay out of search results |
 | `ALLOWED_ACTION_ORIGINS` | Prod | Comma-separated domain(s) allowed for Next.js Server Actions behind a proxy |
 | `CRON_SECRET` | Optional | Bearer secret protecting `/api/cron/reminders` |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | Optional | Web Push VAPID public key |

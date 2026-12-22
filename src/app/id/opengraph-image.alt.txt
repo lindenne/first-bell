@@ -1,0 +1,1 @@
+First Bell, aplikasi untuk SMP. Dari bel pertama sampai nilai terakhir.

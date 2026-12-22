@@ -23,7 +23,7 @@ export function LandingCountdown() {
   const seconds = String(secondsLeft % 60).padStart(2, "0");
 
   return (
-    <EditorialTitle role="presentation">
+    <EditorialTitle as="p">
       {`${minutes}:${seconds}`}
     </EditorialTitle>
   );

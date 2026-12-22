@@ -23,6 +23,7 @@ export {
   NavLink,
   TextLink,
 } from "./Link";
+export { LocaleLink } from "./LocaleLink";
 export { LocaleSwitch } from "./LocaleSwitch";
 export { NavMenu } from "./NavMenu";
 export { Notice } from "./Notice";

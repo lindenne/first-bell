@@ -41,7 +41,7 @@ export function LandingRoleCard({
         </div>
 
         <div>
-          <Copy tone="primary" emphasis>
+          <Copy as="h3" tone="primary" emphasis>
             {title}
           </Copy>
 

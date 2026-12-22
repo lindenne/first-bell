@@ -5,15 +5,20 @@ import {
   ButtonLink,
   Caption,
   Headline,
-  LocaleSwitch,
+  LocaleLink,
   Reveal,
   RosterMark,
   TextLink,
 } from "@/components/foundations";
+import { getLandingPath } from "@/lib/i18n/types";
 import { LandingContainer } from "./LandingContainer";
 import type { LandingBrandedProps } from "./types";
 
-export function LandingClosing({ copy, appName }: LandingBrandedProps) {
+export function LandingClosing({
+  copy,
+  appName,
+  locale,
+}: LandingBrandedProps) {
   return (
     <footer className="relative isolate overflow-hidden bg-brand-shade text-brand-on-navy">
       <Image
@@ -37,7 +42,7 @@ export function LandingClosing({ copy, appName }: LandingBrandedProps) {
         </Reveal>
 
         <div className="flex flex-wrap items-center justify-between gap-6">
-          <BrandLink href="/">
+          <BrandLink href={getLandingPath(locale)}>
             <RosterMark />
 
             <Caption tone="inherit" emphasis>
@@ -46,7 +51,7 @@ export function LandingClosing({ copy, appName }: LandingBrandedProps) {
           </BrandLink>
 
           <div className="flex items-center gap-7 text-brand-haze">
-            <LocaleSwitch />
+            <LocaleLink locale={locale} />
 
             <TextLink href="/login">{copy.logIn}</TextLink>
           </div>

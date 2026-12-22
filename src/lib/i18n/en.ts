@@ -28,6 +28,12 @@ export const enDictionary: Dictionary = {
     },
   },
   landing: {
+    seo: {
+      title: "Middle School App: Attendance & Online Exams | First Bell",
+      description:
+        "Timetables, attendance, assignments, grades and online exams for middle schools (SMP) in one calm app. Students can also report bullying without giving a name.",
+      shareTitle: "First Bell: from the first bell to the last grade",
+    },
     navStudents: "Students",
     navTeachers: "Teachers",
     navExams: "Exams",

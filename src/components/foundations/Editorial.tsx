@@ -88,22 +88,27 @@ export function LeadText({
   );
 }
 
+interface CopyProps extends TonedTextProps {
+  as?: "p" | "h3";
+}
+
 export function Copy({
   children,
   tone = "secondary",
+  as: TextElement = "p",
   emphasis = false,
   className = "",
   ...restProps
-}: TonedTextProps) {
+}: CopyProps) {
   return (
-    <p
+    <TextElement
       className={`text-copy ${TONE_CLASSES[tone]} ${
         emphasis ? "font-medium" : ""
       } ${className}`}
       {...restProps}
     >
       {children}
-    </p>
+    </TextElement>
   );
 }
 

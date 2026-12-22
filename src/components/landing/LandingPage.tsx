@@ -1,17 +1,32 @@
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import { getLandingStructuredData } from "@/lib/seo/structured-data";
 import { LandingClasswork } from "./LandingClasswork";
 import { LandingClosing } from "./LandingClosing";
 import { LandingExams } from "./LandingExams";
 import { LandingHero } from "./LandingHero";
+import { LandingLocaleMemory } from "./LandingLocaleMemory";
 import { LandingReel } from "./LandingReel";
 import { LandingReports } from "./LandingReports";
 import { LandingRoles } from "./LandingRoles";
 import { LandingTopBar } from "./LandingTopBar";
 import type { LandingPageProps } from "./types";
 
-export function LandingPage({ copy, appName, locale }: LandingPageProps) {
+export function LandingPage({ locale }: LandingPageProps) {
+  const { common, landing: copy } = getDictionary(locale);
+  const structuredData = getLandingStructuredData(locale);
+
   return (
     <div className="min-h-screen bg-canvas text-ink-primary">
-      <LandingTopBar copy={copy} appName={appName} />
+      {structuredData ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: structuredData }}
+        />
+      ) : null}
+
+      <LandingLocaleMemory locale={locale} />
+
+      <LandingTopBar copy={copy} appName={common.appName} locale={locale} />
 
       <main>
         <LandingHero copy={copy} />
@@ -27,7 +42,7 @@ export function LandingPage({ copy, appName, locale }: LandingPageProps) {
         <LandingReports copy={copy} />
       </main>
 
-      <LandingClosing copy={copy} appName={appName} />
+      <LandingClosing copy={copy} appName={common.appName} locale={locale} />
     </div>
   );
 }
