@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { and, eq } from "drizzle-orm";
 import { hashPassword } from "../lib/password";
+import { assertLocalDatabase } from "./demo-guard";
 import { db, postgresPool } from "./index";
 import {
   academicYears,
@@ -69,6 +70,8 @@ async function upsertUser(input: {
 }
 
 async function seed() {
+  assertLocalDatabase(process.env.DATABASE_URL);
+
   console.log("Seeding First Bell database...");
 
   const adminUser = await upsertUser({

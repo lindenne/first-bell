@@ -56,8 +56,8 @@ cp .env.example .env
 # 3. Install dependencies
 pnpm install
 
-# 4. Push schema and seed demo data
-pnpm db:push
+# 4. Create the tables and seed demo data
+pnpm db:migrate
 pnpm db:seed
 
 # 5. Start the dev server
@@ -68,7 +68,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ### Demo Accounts (Local Development Only)
 
-> Do **not** run `pnpm db:seed` in production.
+> `pnpm db:seed` refuses to run on anything but a local database, because these passwords are public.
 
 | Role | Username | Password |
 | --- | --- | --- |
@@ -76,6 +76,27 @@ Open [http://localhost:3000](http://localhost:3000).
 | Teacher (7A–7C Math) | `guru.hendra` | `teacher123` |
 | Counselor (BK) | `guru.bk` | `teacher123` |
 | Student (7A) | `260714` | `student123` |
+
+## Setting Up a New School
+
+Run these once against the empty production database, with `DATABASE_URL` set:
+
+```bash
+pnpm db:migrate
+pnpm db:create-admin --username kepala.tu --name "Full Name"
+```
+
+The second command prints a random password once. Sign in, then change it from the account menu.
+
+On every later deploy, run `pnpm db:migrate` before the new version starts.
+
+### Changing the Database
+
+1. Edit `src/db/schema.ts`.
+2. Run `pnpm db:generate --name what_changed` and read the SQL it writes in `drizzle/`.
+3. Run `pnpm db:migrate`, then commit the schema and the migration together.
+
+A database made earlier with `drizzle-kit push` needs `pnpm db:migrate --adopt` once.
 
 ## Environment Variables
 
@@ -98,6 +119,8 @@ pnpm build      # Create production build
 pnpm start      # Start production server
 pnpm lint       # Run ESLint
 pnpm test       # Run Vitest unit & Postgres integration tests
-pnpm db:push    # Push Drizzle schema to PostgreSQL
-pnpm db:seed    # Seed local demo data
+pnpm db:generate      # Write a migration after changing src/db/schema.ts
+pnpm db:migrate       # Apply new migrations
+pnpm db:create-admin  # Create the first admin of a new school
+pnpm db:seed          # Seed local demo data
 ```

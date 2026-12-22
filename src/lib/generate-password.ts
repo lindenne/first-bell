@@ -3,8 +3,8 @@ const PASSWORD_LENGTH = 8;
 const PASSWORD_CHARACTERS = "abcdefghjkmnpqrstuvwxyz23456789";
 
 /** Runs in the browser and on the server. */
-export function generatePassword(): string {
-  const randomNumbers = crypto.getRandomValues(new Uint32Array(PASSWORD_LENGTH));
+export function generatePassword(length = PASSWORD_LENGTH): string {
+  const randomNumbers = crypto.getRandomValues(new Uint32Array(length));
 
   return Array.from(
     randomNumbers,
