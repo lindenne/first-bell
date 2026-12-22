@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const STORAGE_KEY = "school_si_anonymous_report_codes";
+const STORAGE_KEY = "first_bell_anonymous_report_codes";
 const MAX_CODES = 10;
 
 function readCodes(): string[] {

@@ -1,21 +1,24 @@
+# Keeps the database volume the same, whatever this folder is called.
+name: first-bell
+
 services:
   postgres:
     image: postgres:17-alpine
-    container_name: school_si_db
+    container_name: first_bell_db
     restart: unless-stopped
     environment:
-      POSTGRES_USER: school_si
-      POSTGRES_PASSWORD: school_si_dev_password
-      POSTGRES_DB: school_si
+      POSTGRES_USER: first_bell
+      POSTGRES_PASSWORD: first_bell_dev_password
+      POSTGRES_DB: first_bell
     ports:
       - "5432:5432"
     volumes:
-      - school_si_pgdata:/var/lib/postgresql/data
+      - first_bell_pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U school_si -d school_si"]
+      test: ["CMD-SHELL", "pg_isready -U first_bell -d first_bell"]
       interval: 5s
       timeout: 5s
       retries: 5
 
 volumes:
-  school_si_pgdata:
+  first_bell_pgdata:

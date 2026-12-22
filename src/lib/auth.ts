@@ -6,7 +6,7 @@ import { cache } from "react";
 import { db } from "@/db";
 import { sessions, users } from "@/db/schema";
 
-const SESSION_COOKIE_NAME = "school_si_session";
+const SESSION_COOKIE_NAME = "first_bell_session";
 const SESSION_TTL_SECONDS = 7 * 24 * 60 * 60;
 const SESSION_TOKEN_BYTES = 32;
 

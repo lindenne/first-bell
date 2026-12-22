@@ -69,7 +69,7 @@ export function useExamSession(
 ) {
   const router = useRouter();
   const copy = useLocale().dictionary.exams.student;
-  const draftStorageKey = `school_si_exam_draft:${attempt.attemptId}`;
+  const draftStorageKey = `first_bell_exam_draft:${attempt.attemptId}`;
 
   const [answers, setAnswers] = useState<AnswerMap>(() =>
     Object.fromEntries(

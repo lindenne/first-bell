@@ -2,7 +2,7 @@ import type { DayPart } from "@/lib/date";
 
 export type Locale = "en" | "id";
 
-export const LOCALE_COOKIE_NAME = "school_si_locale";
+export const LOCALE_COOKIE_NAME = "first_bell_locale";
 export const DEFAULT_LOCALE: Locale = "en";
 export const LOCALES: Locale[] = ["id", "en"];
 export const LOCALE_NAMES: Record<Locale, string> = {
