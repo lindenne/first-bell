@@ -56,16 +56,47 @@ function resolveClasses(
   return { found, unknownName };
 }
 
+// Never matches a usable password, because those have at least 6 characters.
+const CLASS_LIKE_PATTERN = /^(\d{1,2}|[ivx]{1,3})[\s.-]?[a-z0-9]?$/i;
+
+// In a list with commas, "7A, 7B" without quotes arrives as two columns.
+function joinSplitClasses(cells: string[], classes: AdminOption[]): string[] {
+  const [username = "", fullName = "", subject = "", firstClass = ""] = cells;
+  const extraCells = cells.slice(4);
+
+  if (!firstClass) {
+    return cells;
+  }
+
+  const firstOtherIndex = extraCells.findIndex(
+    (cell) => !findByName(classes, cell) && !CLASS_LIKE_PATTERN.test(cell),
+  );
+  const classCount =
+    firstOtherIndex === -1 ? extraCells.length : firstOtherIndex;
+
+  return [
+    username,
+    fullName,
+    subject,
+    [firstClass, ...extraCells.slice(0, classCount)].join(", "),
+    ...extraCells.slice(classCount),
+  ];
+}
+
 function planRow(
   kind: ImportKind,
   line: TableLine,
   snapshot: ImportSnapshot,
   usernamesAbove: Set<string>,
 ): ImportPlanRow {
-  const [username = "", fullName = ""] = line.cells;
-  const subjectCell = kind === "teacher" ? (line.cells[2] ?? "") : "";
-  const classCell = line.cells[kind === "teacher" ? 3 : 2] ?? "";
-  const password = line.cells[kind === "teacher" ? 4 : 3] || null;
+  const cells =
+    kind === "teacher"
+      ? joinSplitClasses(line.cells, snapshot.classes)
+      : line.cells;
+  const [username = "", fullName = ""] = cells;
+  const subjectCell = kind === "teacher" ? (cells[2] ?? "") : "";
+  const classCell = cells[kind === "teacher" ? 3 : 2] ?? "";
+  const password = cells[kind === "teacher" ? 4 : 3] || null;
 
   const existingUser = snapshot.users.find(
     (user) => user.username.toLowerCase() === username.toLowerCase(),

@@ -11,7 +11,10 @@ const SNAPSHOT: ImportSnapshot = {
     { id: "class-7a", name: "7A" },
     { id: "class-7b", name: "7B" },
   ],
-  subjects: [{ id: "math", code: "MTK", name: "Matematika" }],
+  subjects: [
+    { id: "math", code: "MTK", name: "Matematika" },
+    { id: "science", code: "IPA", name: "Ilmu Pengetahuan Alam" },
+  ],
   classIdByStudentId: { raka: "class-7a" },
   lessons: [
     {
@@ -84,6 +87,36 @@ describe("what an import would do", () => {
     });
     expect(plan("teacher", "guru.budi\tBudi\tMatematika\t7A 7B")[0].classIds)
       .toHaveLength(2);
+  });
+
+  it("accepts classes with commas between them, in any letter case", () => {
+    const rows = plan(
+      "teacher",
+      [
+        "Username, Full name, Subject, Classes",
+        "guru.sari, Sari Wulandari, matematika, 7a, 7b",
+        "guru.budi, Budi Santoso, IPA, 7A",
+        "guru.test, Testing, ipa, 7A, 7B, rahasia1",
+      ].join("\n"),
+    );
+
+    expect(rows.map((row) => row.problem)).toEqual([null, null, null]);
+    expect(rows.map((row) => row.classNames.join(" "))).toEqual([
+      "7A 7B",
+      "7A",
+      "7A 7B",
+    ]);
+    expect(rows.map((row) => row.password)).toEqual([null, null, "rahasia1"]);
+  });
+
+  it("names a missing class instead of blaming the password", () => {
+    expect(plan("teacher", "guru.budi,Budi,IPA,7A,9Z")[0]).toMatchObject({
+      problem: "unknownClass",
+      problemValue: "9Z",
+    });
+    expect(plan("teacher", "guru.budi,Budi,IPA,7A,abc")[0].problem).toBe(
+      "shortPassword",
+    );
   });
 
   it("lets a new teacher fill one row for each subject", () => {
