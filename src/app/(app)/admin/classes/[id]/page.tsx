@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AdminClass } from "@/components/admin/classes/AdminClass";
+import { SetupStep } from "@/components/admin/guide/SetupStep";
 import { RouteLoading } from "@/components/foundations";
 import { getAdminClassDetail } from "@/features/admin/class-queries";
 import { requireRole } from "@/lib/auth";
@@ -17,7 +18,13 @@ async function AdminClassDetailContent({
     notFound();
   }
 
-  return <AdminClass key={detail.id} detail={detail} />;
+  return (
+    <>
+      <SetupStep kind="lessons" />
+
+      <AdminClass key={detail.id} detail={detail} />
+    </>
+  );
 }
 
 export default function AdminClassDetailPage(

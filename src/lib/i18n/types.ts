@@ -587,34 +587,47 @@ export interface Dictionary {
       lead: string;
       done: string;
       start: string;
+      back: string;
+      position: string;
+      stepDone: string;
+      next: string;
+      allDone: string;
+      openHome: string;
       steps: {
         year: {
           title: string;
           hint: string;
+          how: string[];
         };
         subjects: {
           title: string;
           hint: string;
+          how: string[];
         };
         classes: {
           title: string;
           hint: string;
+          how: string[];
         };
         teachers: {
           title: string;
           hint: string;
+          how: string[];
         };
         students: {
           title: string;
           hint: string;
+          how: string[];
         };
         lessons: {
           title: string;
           hint: string;
+          how: string[];
         };
         timetable: {
           title: string;
           hint: string;
+          how: string[];
         };
       };
     };

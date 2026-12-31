@@ -7,18 +7,9 @@ import {
   RowLink,
   RowList,
 } from "@/components/foundations";
-import type { GuideStep, GuideStepKind } from "@/features/admin/types";
+import type { GuideStep } from "@/features/admin/types";
 import { useLocale } from "@/lib/i18n/context";
-
-const STEP_LINKS: Record<GuideStepKind, string> = {
-  year: "/admin/academic-years",
-  subjects: "/admin/subjects",
-  classes: "/admin/classes",
-  teachers: "/admin/users/import?kind=teacher",
-  students: "/admin/users/import?kind=student",
-  lessons: "/admin/classes",
-  timetable: "/admin/schedule",
-};
+import { STEP_LINKS } from "../guide/step-links";
 
 interface SetupGuideProps {
   steps: GuideStep[];

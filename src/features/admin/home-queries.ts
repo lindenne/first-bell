@@ -8,27 +8,34 @@ import {
 } from "@/db/schema";
 import { getDatabaseCurrentDate } from "@/features/attendance/queries";
 import { getAdminScheduleData } from "@/features/schedule/queries";
+import { getSetupSteps } from "./guide-queries";
 import {
   getDoubleBookedTeachers,
-  getGuideSteps,
   getSetupChecks,
 } from "./setup-checks";
 import type { AdminHomeData } from "./types";
 
 export async function getAdminHome(): Promise<AdminHomeData> {
-  const [activeYear, scheduleData, activeUsers, subjectList, { todayDate }] =
-    await Promise.all([
-      db.query.academicYears.findFirst({
-        where: eq(academicYears.isActive, true),
-      }),
-      getAdminScheduleData(),
-      db.query.users.findMany({
-        where: eq(users.isActive, true),
-        columns: { id: true, fullName: true, role: true, isCounselor: true },
-      }),
-      db.query.subjects.findMany({ columns: { id: true } }),
-      getDatabaseCurrentDate(),
-    ]);
+  const [
+    activeYear,
+    scheduleData,
+    activeUsers,
+    subjectList,
+    { todayDate },
+    guideSteps,
+  ] = await Promise.all([
+    db.query.academicYears.findFirst({
+      where: eq(academicYears.isActive, true),
+    }),
+    getAdminScheduleData(),
+    db.query.users.findMany({
+      where: eq(users.isActive, true),
+      columns: { id: true, fullName: true, role: true, isCounselor: true },
+    }),
+    db.query.subjects.findMany({ columns: { id: true } }),
+    getDatabaseCurrentDate(),
+    getSetupSteps(),
+  ]);
 
   const today = new Date(`${todayDate}T00:00:00Z`).getUTCDay();
   const todaySlots = scheduleData.slots.filter(
@@ -102,16 +109,7 @@ export async function getAdminHome(): Promise<AdminHomeData> {
           })),
         })),
     }),
-    guideSteps: getGuideSteps({
-      hasActiveYear: Boolean(activeYear),
-      subjects: subjectList.length,
-      classes: classList.length,
-      teachers: activeTeachers.length,
-      students: enrolledIds.size,
-      lessons: classList.flatMap((schoolClass) => schoolClass.classSubjects)
-        .length,
-      timetableSlots: scheduleData.slots.length,
-    }),
+    guideSteps,
     totals: {
       classes: classList.length,
       students: activeStudents.length,

@@ -612,34 +612,78 @@ export const idDictionary: Dictionary = {
         "Ikuti langkah ini dari atas. Setelah langkah terakhir, guru dan siswa sudah bisa mulai.",
       done: "Selesai",
       start: "Mulai",
+      back: "Kembali ke panduan",
+      position: "Langkah {number} dari {total}",
+      stepDone: "Langkah ini selesai. Bisa dibuka lagi kapan saja.",
+      next: "Lanjut: {step}",
+      allDone: "Semua langkah selesai. Masih bisa ditambah lagi.",
+      openHome: "Buka ringkasan",
       steps: {
         year: {
           title: "Mulai tahun ajaran",
           hint: "Kelas dan jadwal dibuat untuk satu tahun ajaran.",
+          how: [
+            'Tekan "Tahun atau semester baru".',
+            "Ketik namanya, misalnya 2026/2027 - Semester 1.",
+            'Tekan "Simpan".',
+          ],
         },
         subjects: {
           title: "Tambah mata pelajaran",
           hint: "Misalnya Matematika, IPA, dan Bahasa Indonesia.",
+          how: [
+            'Tekan "Tambah mata pelajaran".',
+            "Ketik nama dan kode singkatnya, misalnya Matematika dan MTK.",
+            'Tekan "Simpan", lalu ulangi untuk semua mata pelajaran di sekolah.',
+          ],
         },
         classes: {
           title: "Buat kelas",
           hint: "Ketik 7A, 7B, 7C untuk membuat beberapa sekaligus.",
+          how: [
+            'Tekan "Tambah kelas", lalu pilih tingkatnya.',
+            "Ketik semua nama kelas di tingkat itu, pisahkan dengan koma, misalnya 7A, 7B, 7C.",
+            "Ulangi untuk tingkat lainnya.",
+          ],
         },
         teachers: {
           title: "Masukkan guru",
           hint: "Tempel dari Excel, boleh langsung dengan mapel dan kelasnya.",
+          how: [
+            "Salin daftar guru dari Excel, dengan urutan kolom seperti contoh di bawah.",
+            'Tempel di kotak "Tempel di sini", lalu tekan "Periksa daftar".',
+            "Periksa hasilnya, lalu simpan.",
+            "Langsung unduh sandinya, karena hanya ditampilkan sekali.",
+          ],
         },
         students: {
           title: "Masukkan siswa ke kelasnya",
           hint: "Tempel dari Excel, lengkap dengan kelasnya.",
+          how: [
+            "Salin daftar siswa dari Excel: NIS, nama lengkap, dan kelas.",
+            'Tempel di kotak "Tempel di sini", lalu tekan "Periksa daftar".',
+            "Periksa hasilnya, lalu simpan.",
+            "Langsung unduh sandinya, karena hanya ditampilkan sekali.",
+          ],
         },
         lessons: {
           title: "Pilih guru untuk tiap kelas",
           hint: "Atur satu kelas dulu, lalu salin ke kelas lain.",
+          how: [
+            "Buka satu kelas dari daftar.",
+            "Pilih wali kelasnya, lalu guru untuk tiap mata pelajaran.",
+            'Tekan "Simpan".',
+            'Di kelas berikutnya, pakai "Salin guru dari" supaya tidak mengisi dari awal.',
+          ],
         },
         timetable: {
           title: "Isi jadwal",
           hint: "Guru mengisi absensi dari jadwal ini.",
+          how: [
+            "Pilih kelas.",
+            'Tekan "Tambah pelajaran", lalu isi hari, mata pelajaran, dan jamnya.',
+            'Pakai "Simpan dan tambah lagi" untuk lanjut, lalu ulangi untuk kelas lainnya.',
+          ],
         },
       },
     },

@@ -606,34 +606,78 @@ export const enDictionary: Dictionary = {
         "Follow these steps in order. After the last one, teachers and students can start.",
       done: "Done",
       start: "Start",
+      back: "Back to setup guide",
+      position: "Step {number} of {total}",
+      stepDone: "This step is done. You can come back to it any time.",
+      next: "Next: {step}",
+      allDone: "Every step is done. You can still add more.",
+      openHome: "Go to overview",
       steps: {
         year: {
           title: "Start a school year",
           hint: "Classes and the timetable belong to a year.",
+          how: [
+            'Press "New year or semester".',
+            "Type a name, such as 2026/2027 - Semester 1.",
+            'Press "Save".',
+          ],
         },
         subjects: {
           title: "Add subjects",
           hint: "Such as Maths, Science and Indonesian.",
+          how: [
+            'Press "Add subject".',
+            "Type the name and a short code, such as Mathematics and MATH.",
+            'Press "Save", then repeat for every subject your school teaches.',
+          ],
         },
         classes: {
           title: "Make the classes",
           hint: "Type 7A, 7B, 7C to make several at once.",
+          how: [
+            'Press "Add classes" and choose the grade.',
+            "Type all class names of that grade with a comma between them, such as 7A, 7B, 7C.",
+            "Do the same for the other grades.",
+          ],
         },
         teachers: {
           title: "Add teachers",
           hint: "Paste them from Excel, with their subjects and classes if you like.",
+          how: [
+            "Copy your teacher list from Excel, with the columns in the order shown below.",
+            'Paste it under "Paste here", then press "Check the list".',
+            "Look through the result and save it.",
+            "Download the passwords right away, because they are shown only once.",
+          ],
         },
         students: {
           title: "Add students to their classes",
           hint: "Paste them from Excel, with their class.",
+          how: [
+            "Copy your student list from Excel: NIS, full name and class.",
+            'Paste it under "Paste here", then press "Check the list".',
+            "Look through the result and save it.",
+            "Download the passwords right away, because they are shown only once.",
+          ],
         },
         lessons: {
           title: "Choose who teaches each class",
           hint: "Set one class, then copy it to the others.",
+          how: [
+            "Open a class from the list.",
+            "Choose its homeroom teacher, and a teacher for each subject.",
+            'Press "Save".',
+            'In the next class, use "Copy teachers from" to start from the one you finished.',
+          ],
         },
         timetable: {
           title: "Fill in the timetable",
           hint: "Teachers take attendance from the timetable.",
+          how: [
+            "Choose a class.",
+            'Press "Add lesson" and fill in the day, the subject and the time.',
+            'Use "Save and add another" to keep going, then do the same for the other classes.',
+          ],
         },
       },
     },
