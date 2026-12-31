@@ -3,19 +3,16 @@ import type { ReactNode, SelectHTMLAttributes } from "react";
 
 interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   children: ReactNode;
-  compact?: boolean;
   fullWidth?: boolean;
 }
 
 export function Select({
   children,
-  compact = false,
   fullWidth = true,
   className = "",
   style,
   ...restProps
 }: SelectProps) {
-  const sizeClass = compact ? "min-h-9 py-1.5" : "min-h-11 py-2.5";
   const widthClass = fullWidth ? "w-full" : "w-auto";
 
   return (
@@ -27,7 +24,7 @@ export function Select({
           MozAppearance: "none",
           ...style,
         }}
-        className={`${sizeClass} w-full appearance-none rounded-control border border-border-strong bg-surface pl-3.5 pr-10 text-sm text-ink-primary transition-colors focus:border-focus focus:outline-none disabled:opacity-50`}
+        className="min-h-(--control-height) w-full appearance-none rounded-control border border-border-strong bg-surface pl-3.5 pr-10 text-control text-ink-primary sm:text-sm transition-colors focus:border-focus focus:outline-none disabled:opacity-50"
         {...restProps}
       >
         {children}

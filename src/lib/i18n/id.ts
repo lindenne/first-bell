@@ -290,6 +290,13 @@ export const idDictionary: Dictionary = {
       filterLabel: "Saring siswa",
       filterMissing: "Ada yang belum",
       filterBelowKkm: "Di bawah KKM",
+      missingOfTotal: "{missing} dari {total} belum dikumpulkan",
+      sortLabel: "Urutkan",
+      sortOptions: {
+        name: "Nama",
+        lowest_average: "Rata-rata terendah",
+        most_missing: "Paling banyak belum",
+      },
       empty: "Nilai akan tampil setelah kelas ini memiliki siswa dan tugas.",
     },
     navToday: "Hari ini",

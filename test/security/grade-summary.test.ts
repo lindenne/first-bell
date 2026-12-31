@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   isCellBelowKkm,
   isRowBelowKkm,
+  sortGradebook,
   summarizeGradebook,
 } from "@/features/teacher/grade-summary";
 import type {
@@ -53,6 +54,31 @@ describe("grade summary", () => {
       missingCount: 1,
     });
     expect(isRowBelowKkm(buildRow(null, []), 75)).toBe(false);
+  });
+
+  it("puts students who need help first and ungraded students last", () => {
+    const rows = [
+      { ...buildRow(null, []), fullName: "Alya", missingCount: 2 },
+      { ...buildRow(90, []), fullName: "Bima", missingCount: 0 },
+      { ...buildRow(null, []), fullName: "Citra", missingCount: 0 },
+      { ...buildRow(60, []), fullName: "Dian", missingCount: 2 },
+    ];
+    const getNames = (sort: Parameters<typeof sortGradebook>[1]) =>
+      sortGradebook(rows, sort).map((row) => row.fullName);
+
+    expect(getNames("name")).toEqual(["Alya", "Bima", "Citra", "Dian"]);
+    expect(getNames("lowest_average")).toEqual([
+      "Dian",
+      "Bima",
+      "Alya",
+      "Citra",
+    ]);
+    expect(getNames("most_missing")).toEqual([
+      "Alya",
+      "Dian",
+      "Bima",
+      "Citra",
+    ]);
   });
 
   it("fills named gaps and leaves unknown ones alone", () => {

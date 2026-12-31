@@ -4,9 +4,24 @@ import type { ReactNode } from "react";
 const FLUSH_EDGES_CLASS =
   "[&_:is(th,td):first-child]:pl-0 [&_:is(th,td):last-child]:pr-0";
 
-export function DataTable({ children }: { children: ReactNode }) {
+// The app header is 4rem tall. The line is an inset shadow because a table border
+// scrolls away from a pinned cell.
+const PINNED_HEAD_CLASS =
+  "md:overflow-visible md:[&_th]:sticky md:[&_th]:top-16 md:[&_th]:z-10 " +
+  "md:[&_th]:bg-canvas md:[&_th]:shadow-[inset_0_-1px_0_var(--border-default)] " +
+  "md:[&_thead_tr]:border-b-0";
+
+interface DataTableProps {
+  children: ReactNode;
+  /** Keeps the column titles in view while a long table scrolls with the page. */
+  isHeadPinned?: boolean;
+}
+
+export function DataTable({ children, isHeadPinned = false }: DataTableProps) {
+  const pinnedClass = isHeadPinned ? PINNED_HEAD_CLASS : "";
+
   return (
-    <div className={`overflow-x-auto ${FLUSH_EDGES_CLASS}`}>
+    <div className={`overflow-x-auto ${FLUSH_EDGES_CLASS} ${pinnedClass}`}>
       <table className="w-full border-collapse text-left">{children}</table>
     </div>
   );

@@ -88,13 +88,13 @@ export function TaskList({ tasks, now, showSubject = true }: TaskListProps) {
           onChange={setStatus}
         />
 
-        <div className="flex gap-3 md:w-96">
+        <div className="flex flex-wrap gap-3 md:w-112">
           {showSubject && subjects.length > 1 ? (
             <Select
-              compact
               aria-label={copy.work.subjectLabel}
               value={subjectId}
               onChange={(event) => setSubjectId(event.target.value)}
+              className="shrink-0 grow basis-46"
             >
               <option value={ALL_SUBJECTS}>{copy.work.allSubjects}</option>
 
@@ -108,11 +108,11 @@ export function TaskList({ tasks, now, showSubject = true }: TaskListProps) {
 
           <Input
             type="search"
-            compact
             aria-label={copy.searchAssignmentsPlaceholder}
             value={searchText}
             onChange={(event) => setSearchText(event.target.value)}
             placeholder={copy.searchAssignmentsPlaceholder}
+            className="min-w-32 flex-1"
           />
         </div>
       </div>

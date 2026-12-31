@@ -110,3 +110,5 @@ export const TEACHER_CLASS_TABS = [
 ] as const;
 
 export type TeacherClassTab = (typeof TEACHER_CLASS_TABS)[number];
+
+export type GradebookSort = "name" | "lowest_average" | "most_missing";

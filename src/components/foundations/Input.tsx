@@ -7,7 +7,7 @@ import { Caption } from "./Editorial";
 import { Label } from "./Typography";
 
 const SHARED_INPUT_CLASS =
-  "w-full rounded-control border border-border-strong bg-surface px-3.5 text-control text-ink-primary placeholder:text-ink-secondary transition-colors autofill:shadow-[inset_0_0_0_100rem_var(--bg-surface)] autofill:[-webkit-text-fill-color:var(--ink-primary)] focus:border-focus focus:outline-none aria-invalid:border-accent-danger disabled:opacity-50";
+  "w-full rounded-control border border-border-strong bg-surface px-3.5 text-control text-ink-primary sm:text-sm placeholder:text-ink-secondary transition-colors autofill:shadow-[inset_0_0_0_100rem_var(--bg-surface)] autofill:[-webkit-text-fill-color:var(--ink-primary)] focus:border-focus focus:outline-none aria-invalid:border-accent-danger disabled:opacity-50";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   compact?: boolean;
@@ -18,7 +18,7 @@ export function Input({
   className = "",
   ...restProps
 }: InputProps) {
-  const sizeClass = compact ? "min-h-9 py-1.5" : "min-h-(--control-height) py-2.5";
+  const sizeClass = compact ? "min-h-9 py-1.5" : "min-h-(--control-height) py-2";
 
   return (
     <input

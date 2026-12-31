@@ -1,4 +1,5 @@
 import type { DayPart } from "@/lib/date";
+import type { GradebookSort } from "@/features/teacher/types";
 
 export type Locale = "en" | "id";
 
@@ -285,6 +286,9 @@ export interface Dictionary {
       filterLabel: string;
       filterMissing: string;
       filterBelowKkm: string;
+      missingOfTotal: string;
+      sortLabel: string;
+      sortOptions: Record<GradebookSort, string>;
       empty: string;
     };
     navToday: string;

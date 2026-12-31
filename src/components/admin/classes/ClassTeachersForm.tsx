@@ -115,7 +115,6 @@ export function ClassTeachersForm({ detail }: ClassTeachersFormProps) {
           <Caption>{copy.copyFrom}</Caption>
 
           <Select
-            compact
             fullWidth={false}
             aria-label={copy.copyFrom}
             value=""

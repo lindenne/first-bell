@@ -1,5 +1,9 @@
 import { getScorePercent } from "@/features/grading/average";
-import type { TeacherGradebookCell, TeacherGradebookRow } from "./types";
+import type {
+  GradebookSort,
+  TeacherGradebookCell,
+  TeacherGradebookRow,
+} from "./types";
 
 export function isCellBelowKkm(
   cell: TeacherGradebookCell | undefined,
@@ -18,6 +22,28 @@ export function isRowBelowKkm(row: TeacherGradebookRow, kkm: number): boolean {
 export function getWaitingCount(row: TeacherGradebookRow): number {
   return Object.values(row.cells).filter((cell) => cell.status === "submitted")
     .length;
+}
+
+/** Rows arrive in name order, and students who tie stay in that order. */
+export function sortGradebook(
+  rows: TeacherGradebookRow[],
+  sort: GradebookSort,
+): TeacherGradebookRow[] {
+  if (sort === "lowest_average") {
+    // No average means nothing is graded yet, which is not the same as a low score.
+    return rows.toSorted(
+      (first, second) =>
+        (first.averageScore ?? Infinity) - (second.averageScore ?? Infinity) || 0,
+    );
+  }
+
+  if (sort === "most_missing") {
+    return rows.toSorted(
+      (first, second) => second.missingCount - first.missingCount,
+    );
+  }
+
+  return rows;
 }
 
 export function summarizeGradebook(rows: TeacherGradebookRow[]) {

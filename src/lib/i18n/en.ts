@@ -287,6 +287,13 @@ export const enDictionary: Dictionary = {
       filterLabel: "Filter students",
       filterMissing: "Missing work",
       filterBelowKkm: "Below KKM",
+      missingOfTotal: "{missing} of {total} not turned in",
+      sortLabel: "Sort by",
+      sortOptions: {
+        name: "Name",
+        lowest_average: "Lowest average",
+        most_missing: "Most missing",
+      },
       empty: "Scores appear here once this class has students and an assignment.",
     },
     navToday: "Today",

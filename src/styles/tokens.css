@@ -23,7 +23,7 @@
 
   --overlay-backdrop: rgba(20, 20, 19, 0.45);
   --focus-ring: var(--ink-primary);
-  --control-height: 3rem;
+  --control-height: 2.75rem;
 }
 
 [data-theme="dark"] {

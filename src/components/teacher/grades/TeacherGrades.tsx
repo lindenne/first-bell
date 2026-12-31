@@ -11,12 +11,15 @@ import {
   Notice,
   RowButton,
   RowList,
+  Select,
 } from "@/components/foundations";
 import {
   isRowBelowKkm,
+  sortGradebook,
   summarizeGradebook,
 } from "@/features/teacher/grade-summary";
 import type {
+  GradebookSort,
   TeacherAssignmentSummary,
   TeacherGradebookRow,
 } from "@/features/teacher/types";
@@ -39,6 +42,12 @@ interface TeacherGradesProps {
 
 type GradesFilter = "all" | "missing" | "below_kkm";
 
+const SORT_OPTIONS: GradebookSort[] = [
+  "name",
+  "lowest_average",
+  "most_missing",
+];
+
 const DEFAULT_KKM = 75;
 
 export function TeacherGrades({
@@ -52,6 +61,7 @@ export function TeacherGrades({
   const copy = teacherCopy.grades;
 
   const [filter, setFilter] = useState<GradesFilter>("all");
+  const [sort, setSort] = useState<GradebookSort>("name");
   const [kkmText, setKkmText] = useState(String(DEFAULT_KKM));
   const [openRow, setOpenRow] = useState<TeacherGradebookRow | null>(null);
 
@@ -62,7 +72,7 @@ export function TeacherGrades({
     missing: rows.filter((row) => row.missingCount > 0),
     below_kkm: rows.filter((row) => isRowBelowKkm(row, kkm)),
   };
-  const visibleRows = rowsByFilter[filter];
+  const visibleRows = sortGradebook(rowsByFilter[filter], sort);
 
   function handleExport() {
     const csvContent = buildGradebookCsv({
@@ -125,24 +135,43 @@ export function TeacherGrades({
         </div>
       </div>
 
-      <FilterRow
-        label={copy.filterLabel}
-        options={[
-          { value: "all", label: dictionary.common.all, count: rows.length },
-          {
-            value: "missing",
-            label: copy.filterMissing,
-            count: rowsByFilter.missing.length,
-          },
-          {
-            value: "below_kkm",
-            label: copy.filterBelowKkm,
-            count: rowsByFilter.below_kkm.length,
-          },
-        ]}
-        value={filter}
-        onChange={setFilter}
-      />
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <FilterRow
+          label={copy.filterLabel}
+          options={[
+            { value: "all", label: dictionary.common.all, count: rows.length },
+            {
+              value: "missing",
+              label: copy.filterMissing,
+              count: rowsByFilter.missing.length,
+            },
+            {
+              value: "below_kkm",
+              label: copy.filterBelowKkm,
+              count: rowsByFilter.below_kkm.length,
+            },
+          ]}
+          value={filter}
+          onChange={setFilter}
+        />
+
+        <div className="flex items-center gap-3">
+          <Label htmlFor="grades-sort">{copy.sortLabel}</Label>
+
+          <Select
+            id="grades-sort"
+            value={sort}
+            onChange={(event) => setSort(event.target.value as GradebookSort)}
+            className="min-w-0"
+          >
+            {SORT_OPTIONS.map((sortOption) => (
+              <option key={sortOption} value={sortOption}>
+                {copy.sortOptions[sortOption]}
+              </option>
+            ))}
+          </Select>
+        </div>
+      </div>
 
       {visibleRows.length === 0 ? (
         <Notice>{teacherCopy.noMatchingStudents}</Notice>
@@ -167,10 +196,15 @@ export function TeacherGrades({
                       </Caption>
 
                       <Caption className="block">
-                        {fillCopy(copy.gradedOfTotal, {
-                          graded: row.gradedCount,
-                          total: assignments.length,
-                        })}
+                        {sort === "most_missing"
+                          ? fillCopy(copy.missingOfTotal, {
+                              missing: row.missingCount,
+                              total: assignments.length,
+                            })
+                          : fillCopy(copy.gradedOfTotal, {
+                              graded: row.gradedCount,
+                              total: assignments.length,
+                            })}
                       </Caption>
                     </span>
 
