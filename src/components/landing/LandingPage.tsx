@@ -1,5 +1,7 @@
+import { StaticThemeSwitch } from "@/components/foundations";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { getLandingStructuredData } from "@/lib/seo/structured-data";
+import { LandingBrand } from "./LandingBrand";
 import { LandingClasswork } from "./LandingClasswork";
 import { LandingClosing } from "./LandingClosing";
 import { LandingExams } from "./LandingExams";
@@ -14,6 +16,12 @@ import type { LandingPageProps } from "./types";
 export function LandingPage({ locale }: LandingPageProps) {
   const { common, landing: copy } = getDictionary(locale);
   const structuredData = getLandingStructuredData(locale);
+  const themeSwitch = (
+    <StaticThemeSwitch
+      darkLabel={common.switchToDark}
+      lightLabel={common.switchToLight}
+    />
+  );
 
   return (
     <div className="min-h-screen bg-canvas text-ink-primary">
@@ -26,7 +34,12 @@ export function LandingPage({ locale }: LandingPageProps) {
 
       <LandingLocaleMemory locale={locale} />
 
-      <LandingTopBar copy={copy} appName={common.appName} locale={locale} />
+      <LandingTopBar
+        copy={copy}
+        brand={<LandingBrand locale={locale} />}
+        themeSwitch={themeSwitch}
+        locale={locale}
+      />
 
       <main>
         <LandingHero copy={copy} />
@@ -42,7 +55,12 @@ export function LandingPage({ locale }: LandingPageProps) {
         <LandingReports copy={copy} />
       </main>
 
-      <LandingClosing copy={copy} appName={common.appName} locale={locale} />
+      <LandingClosing
+        copy={copy}
+        brand={<LandingBrand locale={locale} hasDetails />}
+        themeSwitch={themeSwitch}
+        locale={locale}
+      />
     </div>
   );
 }

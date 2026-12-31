@@ -90,8 +90,9 @@ Build hierarchy with size and space, not with bold weights or a second typeface.
 
 ## Landing page
 
-The landing page introduces the School SI app, not a school. Every feature it mentions
-must exist in the product. School details belong in the school profile.
+The landing page introduces the First Bell app. Every feature it mentions must exist in
+the product. The top bar and footer carry the school's logo and name from the school
+profile, and the footer adds the NPSN and address. All other text stays about the app.
 
 ## Motion
 

@@ -10,6 +10,7 @@ import {
   ThemeSwitch,
 } from "@/components/foundations";
 import { RosterWall } from "@/components/wall/RosterWall";
+import { getSchoolDetailsLine } from "@/features/school/school-details";
 import type { SchoolProfileData } from "@/features/school/types";
 import type { Dictionary } from "@/lib/i18n/types";
 import { LoginForm } from "./LoginForm";
@@ -21,10 +22,7 @@ interface LoginScreenProps {
 
 export function LoginScreen({ dictionary, schoolProfile }: LoginScreenProps) {
   const { appName } = dictionary.common;
-  const schoolDetails = [
-    schoolProfile.npsn ? `NPSN ${schoolProfile.npsn}` : null,
-    schoolProfile.address,
-  ].filter(Boolean);
+  const detailsLine = getSchoolDetailsLine(schoolProfile);
 
   return (
     <div
@@ -58,8 +56,8 @@ export function LoginScreen({ dictionary, schoolProfile }: LoginScreenProps) {
                 {schoolProfile.schoolName}
               </EditorialTitle>
 
-              {schoolDetails.length > 0 ? (
-                <Caption tone="onNavy">{schoolDetails.join(", ")}</Caption>
+              {detailsLine ? (
+                <Caption tone="onNavy">{detailsLine}</Caption>
               ) : null}
             </div>
           </div>

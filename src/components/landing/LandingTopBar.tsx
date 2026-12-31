@@ -2,24 +2,21 @@
 
 import { useEffect, useState } from "react";
 import {
-  BrandLink,
   ButtonLink,
-  Caption,
   LocaleLink,
   NavMenu,
-  RosterMark,
   TextLink,
 } from "@/components/foundations";
-import { getLandingPath } from "@/lib/i18n/types";
-import type { LandingBrandedProps } from "./types";
+import type { LandingFrameProps } from "./types";
 
 const COMPACT_AFTER_PX = 12;
 
 export function LandingTopBar({
   copy,
-  appName,
+  brand,
+  themeSwitch,
   locale,
-}: LandingBrandedProps) {
+}: LandingFrameProps) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -39,16 +36,10 @@ export function LandingTopBar({
     <header className="fixed inset-x-0 top-0 z-50 text-brand-on-navy">
       <div
         data-scrolled={isScrolled}
-        className="top-bar mx-auto flex items-center justify-between gap-6 [--top-bar-width:22rem] md:[--top-bar-width:54rem]"
+        className="top-bar mx-auto flex items-center justify-between gap-6 [--top-bar-width:22rem] md:[--top-bar-width:54rem] lg:[--top-bar-width:62rem]"
       >
-        <div className="flex flex-1">
-          <BrandLink href={getLandingPath(locale)}>
-            <RosterMark />
-
-            <Caption tone="inherit" emphasis>
-              {appName}
-            </Caption>
-          </BrandLink>
+        <div className="flex min-w-0 flex-1">
+          {brand}
         </div>
 
         <nav className="hidden items-center gap-7 md:flex">
@@ -73,8 +64,11 @@ export function LandingTopBar({
           <TextLink href="#exams">{copy.navExams}</TextLink>
         </nav>
 
-        <div className="flex flex-1 items-center justify-end gap-5 whitespace-nowrap">
-          <div className="hidden md:block">
+        <div className="flex items-center justify-end md:flex-1 gap-5 whitespace-nowrap">
+          <div className="hidden items-center gap-5 md:flex">
+            {/* A tablet has no room beside the school name, so the footer has it there. */}
+            <div className="hidden lg:block">{themeSwitch}</div>
+
             <LocaleLink locale={locale} />
           </div>
 

@@ -1,24 +1,21 @@
 import Image from "next/image";
 import duskPhoto from "@/assets/landing/dusk.jpg";
 import {
-  BrandLink,
   ButtonLink,
-  Caption,
   Headline,
   LocaleLink,
   Reveal,
-  RosterMark,
   TextLink,
 } from "@/components/foundations";
-import { getLandingPath } from "@/lib/i18n/types";
 import { LandingContainer } from "./LandingContainer";
-import type { LandingBrandedProps } from "./types";
+import type { LandingFrameProps } from "./types";
 
 export function LandingClosing({
   copy,
-  appName,
+  brand,
+  themeSwitch,
   locale,
-}: LandingBrandedProps) {
+}: LandingFrameProps) {
   return (
     <footer className="relative isolate overflow-hidden bg-brand-shade text-brand-on-navy">
       <Image
@@ -42,15 +39,11 @@ export function LandingClosing({
         </Reveal>
 
         <div className="flex flex-wrap items-center justify-between gap-6">
-          <BrandLink href={getLandingPath(locale)}>
-            <RosterMark />
-
-            <Caption tone="inherit" emphasis>
-              {appName}
-            </Caption>
-          </BrandLink>
+          {brand}
 
           <div className="flex items-center gap-7 text-brand-haze">
+            {themeSwitch}
+
             <LocaleLink locale={locale} />
 
             <TextLink href="/login">{copy.logIn}</TextLink>

@@ -8,7 +8,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { THEME_COOKIE_NAME, type ThemeMode } from "./types";
+import { applyTheme } from "./theme-choice";
+import type { ThemeMode } from "./types";
 
 interface ThemeContextValue {
   theme: ThemeMode;
@@ -32,9 +33,7 @@ export function ThemeProvider({ initialTheme, children }: ThemeProviderProps) {
 
   const setTheme = useCallback((nextTheme: ThemeMode) => {
     setThemeState(nextTheme);
-    document.documentElement.dataset.theme = nextTheme;
-    // Persist theme in a cookie so server rendered pages match on next load without a flash.
-    document.cookie = `${THEME_COOKIE_NAME}=${nextTheme}; path=/; max-age=31536000; samesite=lax`;
+    applyTheme(nextTheme);
   }, []);
 
   const toggleTheme = useCallback(() => {

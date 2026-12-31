@@ -42,6 +42,7 @@ export {
 } from "./Row";
 export { RouteLoading } from "./RouteLoading";
 export { Select } from "./Select";
+export { StaticThemeSwitch } from "./StaticThemeSwitch";
 export { Divider, PageContainer } from "./Surface";
 export {
   DataTable,
