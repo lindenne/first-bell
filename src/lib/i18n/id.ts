@@ -618,6 +618,9 @@ export const idDictionary: Dictionary = {
       next: "Lanjut: {step}",
       allDone: "Semua langkah selesai. Masih bisa ditambah lagi.",
       openHome: "Buka ringkasan",
+      showHow: "Lihat caranya",
+      finishedLead:
+        "Sekolah sudah siap. Buka langkah mana pun untuk menambah data atau melihat caranya.",
       steps: {
         year: {
           title: "Mulai tahun ajaran",
@@ -723,6 +726,8 @@ export const idDictionary: Dictionary = {
     nav: {
       overview: "Ringkasan",
       setup: "Pengaturan",
+      guide: "Panduan",
+      guideHint: "Semua langkah dan caranya",
       subjectsHint: "Pelajaran yang diajarkan",
       academicYearsHint: "Mulai semester baru",
       schoolHint: "Nama, logo, dan alamat",

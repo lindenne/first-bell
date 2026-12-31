@@ -28,6 +28,11 @@ function useAdminNavigation() {
 
   const setupItems = [
     {
+      href: "/admin/setup",
+      title: copy.nav.guide,
+      description: copy.nav.guideHint,
+    },
+    {
       href: "/admin/subjects",
       title: copy.subjects,
       description: copy.nav.subjectsHint,

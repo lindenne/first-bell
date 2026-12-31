@@ -1,7 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { ButtonLink, Caption, TextLink } from "@/components/foundations";
+import {
+  ButtonLink,
+  Caption,
+  TextButton,
+  TextLink,
+} from "@/components/foundations";
 import type { GuideStep, GuideStepKind } from "@/features/admin/types";
 import { useLocale } from "@/lib/i18n/context";
 import { fillCopy } from "@/lib/i18n/fill-copy";
@@ -15,13 +20,19 @@ interface SetupStepBarProps {
 export function SetupStepBar({ kind, steps }: SetupStepBarProps) {
   const copy = useLocale().dictionary.admin.guide;
   const nextStep = steps.find((step) => !step.isDone);
-  const [wasSettingUp] = useState(nextStep !== undefined);
+  // After setup the instructions stay one press away instead of in the way.
+  const [isOpen, setIsOpen] = useState(nextStep !== undefined);
   const stepIndex = steps.findIndex((step) => step.kind === kind);
   const isDone = steps[stepIndex]?.isDone ?? false;
 
-  // The last step must not make the way back vanish while someone is using it.
-  if (!nextStep && !wasSettingUp) {
-    return null;
+  if (!isOpen) {
+    return (
+      <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-ink-secondary">
+        <TextLink href="/admin/setup">{copy.back}</TextLink>
+
+        <TextButton onClick={() => setIsOpen(true)}>{copy.showHow}</TextButton>
+      </div>
+    );
   }
 
   return (
@@ -30,7 +41,7 @@ export function SetupStepBar({ kind, steps }: SetupStepBarProps) {
       className="mb-10 space-y-5 border-b border-border-default pb-8"
     >
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-        <TextLink href="/admin">{copy.back}</TextLink>
+        <TextLink href="/admin/setup">{copy.back}</TextLink>
 
         <Caption>
           {fillCopy(copy.position, {

@@ -612,6 +612,9 @@ export const enDictionary: Dictionary = {
       next: "Next: {step}",
       allDone: "Every step is done. You can still add more.",
       openHome: "Go to overview",
+      showHow: "Show how this works",
+      finishedLead:
+        "Setup is finished. Open any step to add more or to see how it works.",
       steps: {
         year: {
           title: "Start a school year",
@@ -717,6 +720,8 @@ export const enDictionary: Dictionary = {
     nav: {
       overview: "Overview",
       setup: "Setup",
+      guide: "Setup guide",
+      guideHint: "Every step, explained",
       subjectsHint: "What the school teaches",
       academicYearsHint: "Start a new semester",
       schoolHint: "Name, logo and address",

@@ -4,6 +4,7 @@ import {
   Caption,
   Copy,
   EditorialTitle,
+  PageHeader,
   RowLink,
   RowList,
 } from "@/components/foundations";
@@ -13,20 +14,29 @@ import { STEP_LINKS } from "../guide/step-links";
 
 interface SetupGuideProps {
   steps: GuideStep[];
+  /** On its own page the title is the main heading. */
+  isPage?: boolean;
 }
 
 /** Leads a new school, or a new school year, through the setup in order. */
-export function SetupGuide({ steps }: SetupGuideProps) {
+export function SetupGuide({ steps, isPage = false }: SetupGuideProps) {
   const copy = useLocale().dictionary.admin.guide;
   const nextStep = steps.find((step) => !step.isDone);
 
   return (
     <section className="space-y-6">
-      <div className="space-y-2">
-        <EditorialTitle>{copy.title}</EditorialTitle>
+      {isPage ? (
+        <PageHeader
+          title={copy.title}
+          meta={nextStep ? copy.lead : copy.finishedLead}
+        />
+      ) : (
+        <div className="space-y-2">
+          <EditorialTitle>{copy.title}</EditorialTitle>
 
-        <Copy>{copy.lead}</Copy>
-      </div>
+          <Copy>{copy.lead}</Copy>
+        </div>
+      )}
 
       <RowList>
         {steps.map((step, stepIndex) => {

@@ -593,6 +593,8 @@ export interface Dictionary {
       next: string;
       allDone: string;
       openHome: string;
+      showHow: string;
+      finishedLead: string;
       steps: {
         year: {
           title: string;
@@ -665,6 +667,8 @@ export interface Dictionary {
     nav: {
       overview: string;
       setup: string;
+      guide: string;
+      guideHint: string;
       subjectsHint: string;
       academicYearsHint: string;
       schoolHint: string;
