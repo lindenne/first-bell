@@ -1,6 +1,6 @@
 "use client";
 
-import { Caption } from "@/components/foundations";
+import { PreviewLine } from "@/components/admin/import/PreviewLine";
 import type { ImportRow } from "@/features/admin/types";
 import { useLocale } from "@/lib/i18n/context";
 import { fillCopy } from "@/lib/i18n/fill-copy";
@@ -37,25 +37,12 @@ export function ImportPreviewRow({ row }: ImportPreviewRowProps) {
   }
 
   return (
-    <li className="grid gap-x-6 gap-y-0.5 py-3.5 sm:grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,1.3fr)]">
-      <Caption>{fillCopy(copy.line, { number: row.lineNumber })}</Caption>
-
-      <span className="min-w-0">
-        <Caption tone="primary" emphasis className="block wrap-break-word">
-          {row.fullName || row.username || "–"}
-        </Caption>
-
-        {row.fullName ? (
-          <Caption className="block wrap-break-word">{row.username}</Caption>
-        ) : null}
-      </span>
-
-      <Caption
-        tone={row.problem ? "danger" : "secondary"}
-        className="min-w-0 wrap-break-word"
-      >
-        {describeOutcome()}
-      </Caption>
-    </li>
+    <PreviewLine
+      line={fillCopy(copy.line, { number: row.lineNumber })}
+      title={row.fullName || row.username || "–"}
+      subtitle={row.fullName ? row.username : undefined}
+      outcome={describeOutcome()}
+      isProblem={row.problem !== null}
+    />
   );
 }

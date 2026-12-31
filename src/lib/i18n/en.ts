@@ -678,7 +678,7 @@ export const enDictionary: Dictionary = {
           title: "Fill in the timetable",
           hint: "Teachers take attendance from the timetable.",
           how: [
-            "Choose a class.",
+            'For many lessons at once, press "Add from Excel". To add them one by one, choose a class.',
             'Press "Add lesson" and fill in the day, the subject and the time.',
             'Use "Save and add another" to keep going, then do the same for the other classes.',
           ],
@@ -942,6 +942,29 @@ export const enDictionary: Dictionary = {
     emptyDayDescription: "No timetable slots have been added for this day yet.",
     noMappedSubjectsHint:
       "Assign subjects and teachers to this class first before adding schedule slots.",
+    importList: {
+      title: "Add from Excel",
+      lead: "One row for each lesson. Copy the cells from Excel or Google Sheets and paste them here.",
+      columns: ["Class", "Day", "Start", "End", "Subject", "Room"],
+      columnsHint:
+        "Keep the columns in this order. The room may be empty. The teacher is the one chosen for that subject in that class.",
+      newLessons: "{count:new lesson:new lessons}",
+      saved: "{count:lesson:lessons} added to the timetable",
+      open: "See the timetable",
+      problems: {
+        missingClass: "The class is missing.",
+        unknownClass:
+          "There is no class called {value} this year. Check the spelling, or add it under Classes first.",
+        unknownDay: "Write a day from Monday to Saturday.",
+        badTime: "Write the times like 07:30, with the end after the start.",
+        missingSubject: "The subject is missing.",
+        notTaught:
+          "Nobody teaches {value} in this class yet. Choose a teacher under Classes first.",
+        longRoom: "The room name is too long.",
+        classBusy: "This class already has {value} at that time.",
+        teacherBusy: "The teacher is already in {value} at that time.",
+      },
+    },
     days: {
       1: "Monday",
       2: "Tuesday",

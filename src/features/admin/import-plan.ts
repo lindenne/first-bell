@@ -20,15 +20,15 @@ const HEADER_WORDS = new Set([
   "nomor induk",
 ]);
 
-function normalize(value: string): string {
+export function normalizeName(value: string): string {
   return value.toLowerCase().replace(/\s+/g, "");
 }
 
-function findByName<Item extends { name: string }>(
+export function findByName<Item extends { name: string }>(
   items: Item[],
   name: string,
 ): Item | undefined {
-  return items.find((item) => normalize(item.name) === normalize(name));
+  return items.find((item) => normalizeName(item.name) === normalizeName(name));
 }
 
 /** Drops the title row that most spreadsheets start with. */
@@ -107,8 +107,8 @@ function planRow(
   );
   const subject = snapshot.subjects.find(
     (candidate) =>
-      normalize(candidate.code) === normalize(subjectCell) ||
-      normalize(candidate.name) === normalize(subjectCell),
+      normalizeName(candidate.code) === normalizeName(subjectCell) ||
+      normalizeName(candidate.name) === normalizeName(subjectCell),
   );
   const isRepeated = usernamesAbove.has(username.toLowerCase());
 

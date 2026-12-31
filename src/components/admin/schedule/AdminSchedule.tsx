@@ -125,7 +125,11 @@ export function AdminSchedule({ data, initialClassId }: AdminScheduleProps) {
       <PageHeader
         title={dictionary.admin.schedule}
         meta={data.academicYearName}
-      />
+      >
+        <ButtonLink href="/admin/schedule/import">
+          {copy.importList.title}
+        </ButtonLink>
+      </PageHeader>
 
       {clashes.length > 0 ? (
         <ClashList clashes={clashes} onOpen={openSlot} />

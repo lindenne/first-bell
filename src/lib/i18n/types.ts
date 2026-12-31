@@ -875,6 +875,26 @@ export interface Dictionary {
     noClassesToday: string;
     emptyDayDescription: string;
     noMappedSubjectsHint: string;
+    importList: {
+      title: string;
+      lead: string;
+      columns: string[];
+      columnsHint: string;
+      newLessons: string;
+      saved: string;
+      open: string;
+      problems: {
+        missingClass: string;
+        unknownClass: string;
+        unknownDay: string;
+        badTime: string;
+        missingSubject: string;
+        notTaught: string;
+        longRoom: string;
+        classBusy: string;
+        teacherBusy: string;
+      };
+    };
     days: {
       1: string;
       2: string;

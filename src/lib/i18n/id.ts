@@ -684,7 +684,7 @@ export const idDictionary: Dictionary = {
           title: "Isi jadwal",
           hint: "Guru mengisi absensi dari jadwal ini.",
           how: [
-            "Pilih kelas.",
+            'Untuk banyak pelajaran sekaligus, tekan "Tambah dari Excel". Untuk satu per satu, pilih kelas.',
             'Tekan "Tambah pelajaran", lalu isi hari, mata pelajaran, dan jamnya.',
             'Pakai "Simpan dan tambah lagi" untuk lanjut, lalu ulangi untuk kelas lainnya.',
           ],
@@ -949,6 +949,29 @@ export const idDictionary: Dictionary = {
     emptyDayDescription: "Belum ada jadwal pelajaran untuk hari ini.",
     noMappedSubjectsHint:
       "Atur mapel dan guru pengajar di kelas ini dulu sebelum mengisi jadwal.",
+    importList: {
+      title: "Tambah dari Excel",
+      lead: "Satu baris untuk satu pelajaran. Salin sel dari Excel atau Google Sheets, lalu tempel di sini.",
+      columns: ["Kelas", "Hari", "Mulai", "Selesai", "Mata pelajaran", "Ruang"],
+      columnsHint:
+        "Urutan kolomnya seperti ini. Ruang boleh dikosongkan. Gurunya mengikuti guru mapel yang sudah dipilih di kelas itu.",
+      newLessons: "{count} pelajaran baru",
+      saved: "{count} pelajaran masuk ke jadwal",
+      open: "Lihat jadwal",
+      problems: {
+        missingClass: "Kelasnya kosong.",
+        unknownClass:
+          "Tidak ada kelas {value} di tahun ajaran ini. Periksa ejaannya, atau tambahkan dulu di halaman Kelas.",
+        unknownDay: "Tulis hari dari Senin sampai Sabtu.",
+        badTime: "Tulis jam seperti 07:30, dan jam selesai setelah jam mulai.",
+        missingSubject: "Mata pelajarannya kosong.",
+        notTaught:
+          "Belum ada guru {value} di kelas ini. Pilih gurunya dulu di halaman Kelas.",
+        longRoom: "Nama ruangnya terlalu panjang.",
+        classBusy: "Kelas ini sudah ada pelajaran {value} di jam itu.",
+        teacherBusy: "Gurunya sudah mengajar di {value} di jam itu.",
+      },
+    },
     days: {
       1: "Senin",
       2: "Selasa",

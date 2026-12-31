@@ -202,6 +202,8 @@ export const importPeopleSchema = z.object({
   text: z.string().trim().min(1, "Paste the list or choose a CSV file."),
 });
 
+export const importScheduleSchema = importPeopleSchema.pick({ text: true });
+
 export const runImportSchema = importPeopleSchema.extend({
   sharedPassword: z
     .string()
