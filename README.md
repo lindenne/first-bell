@@ -90,6 +90,34 @@ The second command prints a random password once. Sign in, then change it from t
 
 On every later deploy, run `pnpm db:migrate` before the new version starts.
 
+### Backups
+
+`pnpm backup` saves an encrypted copy of the database and every uploaded file outside the
+server. It needs the PostgreSQL client tools, version 17 or newer.
+
+1. Create a private bucket on any S3 compatible service, such as Cloudflare R2, with a key
+   that can read and write only that bucket.
+2. Run `pnpm backup:key` and set it as `BACKUP_KEY`. **Keep a second copy in a password
+   manager.** Nobody can open the backups without it.
+3. Set `BACKUP_BUCKET_URL`, `BACKUP_ACCESS_KEY_ID` and `BACKUP_SECRET_ACCESS_KEY`.
+4. Schedule `pnpm backup` once a night, for example `0 18 * * *`, which is 01:00 in Jakarta
+   on a server that uses UTC.
+5. Add rules in the bucket to delete `daily/` after 30 days and `monthly/` after 12 months.
+   Do not add one for `files/`, because each upload is stored there only once.
+
+Set `BACKUP_PING_URL` to a monitor such as healthchecks.io to get an email when backups stop.
+
+**To restore**, create a new empty database and run:
+
+```bash
+RESTORE_DATABASE_URL="postgresql://..." RESTORE_UPLOAD_DIR="./restored" pnpm backup:restore
+```
+
+It uses the newest backup. Choose another with `pnpm backup:list` and `--name daily/...`. It
+refuses a database that already has tables, so it cannot overwrite a school in use. Point
+`DATABASE_URL` and `UPLOAD_DIR` at the restored copies when you have checked them. Practise
+this once before the school starts, and once a term after that.
+
 ### Changing the Database
 
 1. Edit `src/db/schema.ts`.
@@ -107,6 +135,7 @@ A database made earlier with `drizzle-kit push` needs `pnpm db:migrate --adopt` 
 | `SITE_URL` | Public site | Full address of the public landing page. Set it before `pnpm build` to allow search indexing. Leave it empty on school copies so they stay out of search results |
 | `ALLOWED_ACTION_ORIGINS` | Prod | Comma-separated domain(s) allowed for Next.js Server Actions behind a proxy |
 | `CRON_SECRET` | Optional | Bearer secret protecting `/api/cron/reminders` |
+| `BACKUP_KEY` and other `BACKUP_` values | Prod | Where encrypted backups go. See [Backups](#backups) |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | Optional | Web Push VAPID public key |
 | `VAPID_PRIVATE_KEY` | Optional | Web Push VAPID private key |
 | `VAPID_SUBJECT` | Optional | Contact URI for Web Push (e.g. `mailto:admin@school.sch.id`) |
@@ -123,4 +152,8 @@ pnpm db:generate      # Write a migration after changing src/db/schema.ts
 pnpm db:migrate       # Apply new migrations
 pnpm db:create-admin  # Create the first admin of a new school
 pnpm db:seed          # Seed local demo data
+pnpm backup           # Save an encrypted backup off the server
+pnpm backup:list      # Show the saved backups
+pnpm backup:restore   # Restore into a new, empty database
+pnpm backup:key       # Create a backup key
 ```
